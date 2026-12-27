@@ -1,0 +1,14 @@
+{
+  "meta": {
+    "dataset": "<path/name of source dataset>",
+    "report_file": "narrative-output/report.md",
+    "generated_at": "<ISO 8601 UTC timestamp>",
+    "roles": {
+      "detective": "narrative-output/detective.json",
+      "analyst": "narrative-output/analyst.json",
+      "editor": "narrative-output/editor.md"
+    }
+  },
+  "claims": [],
+  "summary": null
+}

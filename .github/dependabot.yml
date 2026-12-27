@@ -1,0 +1,27 @@
+---
+# yaml-language-server: $schema=https://json.schemastore.org/dependabot-2.0.json
+# Keeps the SHA-pinned actions and the two uv lock files current.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+  - package-ecosystem: uv
+    directories:
+      - /
+      - /mcp/tag-data-privacy
+    schedule:
+      interval: weekly
+    # The MCP server's build backend is not in its lock file, and Dependabot stops on that.
+    # Update the version in mcp/tag-data-privacy/pyproject.toml by hand.
+    ignore:
+      - dependency-name: uv-build
+    groups:
+      python:
+        patterns:
+          - "*"

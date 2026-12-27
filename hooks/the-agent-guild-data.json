@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "hooks": {
+    "preToolUse": [
+      {
+        "type": "command",
+        "matcher": "^(?:mssql_run_query|mssql-.+|mcp_mssql_.+|(?:mcp_)?(?:[a-z0-9]+[-_]){0,2}(?:azure-sql|bigquery|clickhouse|databricks|dbhub|duckdb|mariadb|mongo|mongodb|mysql|oracle|postgres|postgresql|redshift|snowflake|sqlite|sqlserver|sql-server|supabase)(?:[-_](?:mcp|server|db))*[-_].+)$",
+        "powershell": "$r = $(if ($env:COPILOT_HOME) { $env:COPILOT_HOME } elseif ($env:USERPROFILE) { Join-Path $env:USERPROFILE '.copilot' } else { Join-Path $HOME '.copilot' }); try { $p = Join-Path -Path $r -ChildPath 'hooks' -AdditionalChildPath 'the-agent-guild-data', 'db-call-guard.ps1'; if (Test-Path -LiteralPath $p) { & $p; exit 0 } } catch { $null = $_ }; $o = '{}'; try { if (Test-Path -LiteralPath (Join-Path $r 'tag-data-privacy' 'block-mssql-tool')) { $o = '{\"permissionDecision\":\"deny\",\"permissionDecisionReason\":\"TAG data privacy mode is on, but its database guard could not run. Do not retry. Ask the user to reinstall TAG or to check it with tag-observe doctor.\"}' } } catch { $null = $_ }; $o; exit 0",
+        "timeoutSec": 5
+      }
+    ]
+  }
+}

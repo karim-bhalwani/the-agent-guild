@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" role="img" aria-labelledby="t d" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<title id="t">Observe: silence is not health</title>
+<desc id="d">Each hook run writes one line without prompts, code, paths, or passwords. The lines give a status: healthy, warning, critical, or unknown.</desc>
+<defs><marker id="a91A3BA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#91A3BA"/></marker><marker id="a56C7DC" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#56C7DC"/></marker><marker id="aF5A04A" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#F5A04A"/></marker><marker id="a4CC38A" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4CC38A"/></marker><marker id="aF2656B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#F2656B"/></marker></defs>
+<rect width="1920" height="1080" fill="#1E293B"/>
+<rect width="1920" height="10" fill="#56C7DC"/>
+<text x="100" y="104" font-size="24" font-weight="700" fill="#56C7DC" text-anchor="start" letter-spacing="4">OBSERVE</text>
+<text x="100" y="178" font-size="60" font-weight="700" fill="#FFFFFF" text-anchor="start">Silence is not health</text>
+<rect x="100" y="202" width="150" height="6" rx="3" fill="#F5A04A"/>
+<text x="100" y="258" font-size="30" font-weight="400" fill="#C6D2E1" text-anchor="start">A guard that quietly stopped looks the same as a guard with nothing to do. Observe shows the difference.</text>
+<rect x="100" y="340" width="270" height="190" rx="20" fill="#263449" stroke="#F5A04A" stroke-width="4"/>
+<text x="235" y="418" font-size="30" font-weight="700" fill="#FFFFFF" text-anchor="middle">A hook runs</text>
+<text x="235" y="460" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="middle">and writes</text>
+<text x="235" y="494" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="middle">one line</text>
+<path d="M382 435 L432 435" fill="none" stroke="#91A3BA" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a91A3BA)"/>
+<rect x="446" y="340" width="620" height="190" rx="14" fill="#111A28" stroke="#3B4C66" stroke-width="3"/>
+<text x="478" y="380" font-size="22" font-weight="400" fill="#91A3BA" text-anchor="start">The line from a refused forced push, shortened</text>
+<text x="478" y="422" font-size="24" font-weight="400" fill="#56C7DC" text-anchor="start" font-family="Consolas, Menlo, 'Courier New', monospace">hook</text>
+<text x="640" y="422" font-size="24" font-weight="600" fill="#FFFFFF" text-anchor="start" font-family="Consolas, Menlo, 'Courier New', monospace">command-guard</text>
+<text x="478" y="458" font-size="24" font-weight="400" fill="#56C7DC" text-anchor="start" font-family="Consolas, Menlo, 'Courier New', monospace">decision</text>
+<text x="640" y="458" font-size="24" font-weight="600" fill="#FFFFFF" text-anchor="start" font-family="Consolas, Menlo, 'Courier New', monospace">deny</text>
+<text x="478" y="494" font-size="24" font-weight="400" fill="#56C7DC" text-anchor="start" font-family="Consolas, Menlo, 'Courier New', monospace">category</text>
+<text x="640" y="494" font-size="24" font-weight="600" fill="#FFFFFF" text-anchor="start" font-family="Consolas, Menlo, 'Courier New', monospace">History</text>
+<text x="890" y="494" font-size="24" font-weight="400" fill="#56C7DC" text-anchor="start" font-family="Consolas, Menlo, 'Courier New', monospace">ms</text>
+<text x="940" y="494" font-size="24" font-weight="600" fill="#FFFFFF" text-anchor="start" font-family="Consolas, Menlo, 'Courier New', monospace">89</text>
+<path d="M1078 435 L1128 435" fill="none" stroke="#91A3BA" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a91A3BA)"/>
+<rect x="1142" y="340" width="678" height="390" rx="20" fill="#263449" stroke="#56C7DC" stroke-width="4"/>
+<text x="1176" y="392" font-size="30" font-weight="700" fill="#FFFFFF" text-anchor="start">One status for each hook</text>
+<rect x="1176" y="418" width="610" height="60" rx="12" fill="#1E293B" stroke="#3B4C66" stroke-width="2"/>
+<circle cx="1206" cy="448" r="10" fill="#4CC38A" stroke="none" stroke-width="0"/>
+<text x="1230" y="457" font-size="26" font-weight="600" fill="#FFFFFF" text-anchor="start">healthy</text>
+<text x="1390" y="457" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="start">It runs, and nothing is wrong</text>
+<rect x="1176" y="490" width="610" height="60" rx="12" fill="#1E293B" stroke="#3B4C66" stroke-width="2"/>
+<circle cx="1206" cy="520" r="10" fill="#F5A04A" stroke="none" stroke-width="0"/>
+<text x="1230" y="529" font-size="26" font-weight="600" fill="#FFFFFF" text-anchor="start">warning</text>
+<text x="1390" y="529" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="start">Too many errors, or too slow</text>
+<rect x="1176" y="562" width="610" height="60" rx="12" fill="#1E293B" stroke="#3B4C66" stroke-width="2"/>
+<circle cx="1206" cy="592" r="10" fill="#F2656B" stroke="none" stroke-width="0"/>
+<text x="1230" y="601" font-size="26" font-weight="600" fill="#FFFFFF" text-anchor="start">critical</text>
+<text x="1390" y="601" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="start">Its file or its setup is broken</text>
+<rect x="1176" y="634" width="610" height="60" rx="12" fill="#1E293B" stroke="#3B4C66" stroke-width="2"/>
+<circle cx="1206" cy="664" r="10" fill="#91A3BA" stroke="none" stroke-width="0"/>
+<text x="1230" y="673" font-size="26" font-weight="600" fill="#FFFFFF" text-anchor="start">unknown</text>
+<text x="1390" y="673" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="start">Too few records to say</text>
+<text x="100" y="590" font-size="28" font-weight="700" fill="#FFFFFF" text-anchor="start">What is never in a line</text>
+<rect x="100" y="612" width="476" height="52" rx="12" fill="#263449" stroke="#3B4C66" stroke-width="2"/>
+<path d="M126.0 630.0 l16.0 16.0 M142.0 630.0 l-16.0 16.0" fill="none" stroke="#F2656B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="166" y="647" font-size="26" font-weight="400" fill="#FFFFFF" text-anchor="start">your prompts</text>
+<rect x="590" y="612" width="476" height="52" rx="12" fill="#263449" stroke="#3B4C66" stroke-width="2"/>
+<path d="M616.0 630.0 l16.0 16.0 M632.0 630.0 l-16.0 16.0" fill="none" stroke="#F2656B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="656" y="647" font-size="26" font-weight="400" fill="#FFFFFF" text-anchor="start">your code or SQL</text>
+<rect x="100" y="676" width="476" height="52" rx="12" fill="#263449" stroke="#3B4C66" stroke-width="2"/>
+<path d="M126.0 694.0 l16.0 16.0 M142.0 694.0 l-16.0 16.0" fill="none" stroke="#F2656B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="166" y="711" font-size="26" font-weight="400" fill="#FFFFFF" text-anchor="start">file names and paths</text>
+<rect x="590" y="676" width="476" height="52" rx="12" fill="#263449" stroke="#3B4C66" stroke-width="2"/>
+<path d="M616.0 694.0 l16.0 16.0 M632.0 694.0 l-16.0 16.0" fill="none" stroke="#F2656B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="656" y="711" font-size="26" font-weight="400" fill="#FFFFFF" text-anchor="start">passwords</text>
+<text x="100" y="790" font-size="28" font-weight="700" fill="#FFFFFF" text-anchor="start">Where you see it</text>
+<rect x="100" y="812" width="560" height="88" rx="14" fill="#263449" stroke="#3B4C66" stroke-width="2"/>
+<rect x="100" y="828" width="7" height="56" fill="#56C7DC"/>
+<text x="132" y="865" font-size="28" font-weight="700" fill="#FFFFFF" text-anchor="start" font-family="Consolas, Menlo, 'Courier New', monospace">report</text>
+<text x="330" y="865" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="start">a short summary</text>
+<rect x="680" y="812" width="560" height="88" rx="14" fill="#263449" stroke="#3B4C66" stroke-width="2"/>
+<rect x="680" y="828" width="7" height="56" fill="#56C7DC"/>
+<text x="712" y="865" font-size="28" font-weight="700" fill="#FFFFFF" text-anchor="start" font-family="Consolas, Menlo, 'Courier New', monospace">doctor</text>
+<text x="910" y="865" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="start">checks every hook now</text>
+<rect x="1260" y="812" width="560" height="88" rx="14" fill="#263449" stroke="#3B4C66" stroke-width="2"/>
+<rect x="1260" y="828" width="7" height="56" fill="#56C7DC"/>
+<text x="1292" y="865" font-size="28" font-weight="700" fill="#FFFFFF" text-anchor="start" font-family="Consolas, Menlo, 'Courier New', monospace">dashboard</text>
+<text x="1490" y="865" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="start">one page, 90 days</text>
+<text x="960" y="960" font-size="28" font-weight="600" fill="#F5A04A" text-anchor="middle">No records means &quot;unknown&quot;. It never means &quot;healthy&quot;. Everything stays on your computer.</text>
+<line x1="100" y1="1000" x2="1820" y2="1000" stroke="#3B4C66" stroke-width="2"/>
+<text x="100" y="1042" font-size="22" font-weight="400" fill="#91A3BA" text-anchor="start">TAG 2.0 design tour</text>
+<text x="960" y="1042" font-size="22" font-weight="400" fill="#91A3BA" text-anchor="middle">Go deeper: architecture guide, section 12</text>
+<text x="1820" y="1042" font-size="22" font-weight="400" fill="#91A3BA" text-anchor="end">11 / 13</text>
+</svg>

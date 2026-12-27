@@ -1,0 +1,21 @@
+{
+  "dataset": "<dataset path or name>",
+  "generated_at": "<ISO 8601 UTC>",
+  "context_items": [
+    {
+      "context_id": "ctx-001",
+      "category": "definition|background|event|methodology|reference|coverage_gap",
+      "topic": "Short label for what this item covers",
+      "summary": "1-3 sentence plain-English summary of what this source says",
+      "excerpt": "Verbatim passage from the source",
+      "source_url": "https://..."
+    }
+  ],
+  "coverage_gaps": [
+    {
+      "gap_id": "gap-001",
+      "description": "What context was sought but not found",
+      "search_attempted": "What was searched for"
+    }
+  ]
+}

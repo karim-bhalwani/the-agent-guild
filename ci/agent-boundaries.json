@@ -1,0 +1,218 @@
+{
+  "agents": {
+    "ai-engineer": {
+      "tools": [
+        "read",
+        "search",
+        "edit",
+        "execute",
+        "web",
+        "todo",
+        "agent"
+      ],
+      "agents": [
+        "researcher"
+      ],
+      "skills": [
+        "llm-app-patterns",
+        "tdd-standards"
+      ]
+    },
+    "architect": {
+      "tools": [
+        "read",
+        "search",
+        "edit",
+        "web",
+        "execute",
+        "todo",
+        "agent"
+      ],
+      "agents": [
+        "researcher"
+      ],
+      "skills": [
+        "architect"
+      ]
+    },
+    "brownfield-discovery": {
+      "tools": [
+        "read",
+        "search",
+        "edit",
+        "execute",
+        "web",
+        "todo",
+        "agent"
+      ],
+      "agents": [
+        "researcher"
+      ],
+      "skills": [
+        "context-engineer",
+        "security-boundaries"
+      ]
+    },
+    "data-analyst": {
+      "tools": [
+        "read",
+        "search",
+        "edit",
+        "web",
+        "todo",
+        "agent",
+        "tag-data-privacy/list_sources",
+        "tag-data-privacy/list_tables",
+        "tag-data-privacy/describe_table",
+        "tag-data-privacy/list_relationships",
+        "tag-data-privacy/check_query",
+        "tag-data-privacy/list_extracts",
+        "tag-data-privacy/read_extract",
+        "tag-data-privacy/create_synthetic",
+        "tag-data-privacy/query_synthetic"
+      ],
+      "agents": [
+        "researcher"
+      ],
+      "skills": [
+        "data-analyst",
+        "security-boundaries"
+      ]
+    },
+    "data-engineer": {
+      "tools": [
+        "read",
+        "search",
+        "edit",
+        "execute",
+        "web",
+        "todo",
+        "agent"
+      ],
+      "agents": [
+        "researcher"
+      ],
+      "skills": [
+        "data-engineering",
+        "tdd-standards"
+      ]
+    },
+    "data-scientist": {
+      "tools": [
+        "read",
+        "search",
+        "edit",
+        "execute",
+        "web",
+        "todo",
+        "agent"
+      ],
+      "agents": [
+        "researcher"
+      ],
+      "skills": [
+        "data-science"
+      ]
+    },
+    "debug-detective": {
+      "tools": [
+        "read",
+        "search",
+        "execute",
+        "web",
+        "agent"
+      ],
+      "agents": [
+        "researcher"
+      ],
+      "skills": [
+        "systematic-debugging",
+        "security-boundaries"
+      ]
+    },
+    "greenfield-interview": {
+      "tools": [
+        "read",
+        "search",
+        "execute",
+        "edit",
+        "todo",
+        "agent"
+      ],
+      "agents": [
+        "researcher"
+      ],
+      "skills": [
+        "context-engineer"
+      ]
+    },
+    "guardian": {
+      "tools": [
+        "read",
+        "search",
+        "web"
+      ],
+      "skills": [
+        "guardian",
+        "core-guidance"
+      ]
+    },
+    "prompt-builder": {
+      "tools": [
+        "read",
+        "search"
+      ],
+      "agents": [],
+      "skills": [
+        "prompt-library"
+      ]
+    },
+    "release-manager": {
+      "tools": [
+        "read",
+        "search",
+        "edit",
+        "execute",
+        "web",
+        "todo",
+        "agent"
+      ],
+      "agents": [
+        "researcher"
+      ],
+      "skills": [
+        "ops"
+      ]
+    },
+    "researcher": {
+      "tools": [
+        "web",
+        "search",
+        "read"
+      ],
+      "skills": [
+        "core-guidance",
+        "security-boundaries"
+      ]
+    },
+    "senior-developer": {
+      "tools": [
+        "read",
+        "search",
+        "edit",
+        "execute",
+        "web",
+        "todo",
+        "agent"
+      ],
+      "agents": [
+        "researcher",
+        "guardian"
+      ],
+      "skills": [
+        "implementer",
+        "tdd-standards"
+      ]
+    }
+  }
+}

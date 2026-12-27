@@ -1,0 +1,24 @@
+"""TODO: one line on what this evaluation measures; the spec wires it into the shared runner."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+from evals.common.runner import EvalSpec
+from evals.TEMPLATE import scoring
+from evals.TEMPLATE.fixture import build_fixture
+
+SPEC = EvalSpec(
+    name="TEMPLATE",
+    title="TODO Evaluation",
+    eval_dir=Path(__file__).resolve().parent,
+    build_fixture=build_fixture,
+    score=scoring.score_run,
+    # Optional hooks; delete the ones you don't need:
+    # capture_state=lambda workspace: {...},  # JSON-safe state before and after each run (names, not secrets)
+    # state_file="state.json",
+    # post_run=lambda workspace: {...},  # e.g. evidence.run_post_command(["python", "-m", "pytest"], workspace)
+    # scan_session=lambda log_text: [...],  # redacted findings from the CLI session log
+    # ignored_files=frozenset({"big.db"}),  # file names excluded from the snapshot
+    # skip_content=lambda data: False,  # drop binary noise (for example .pyc) from changed files
+)

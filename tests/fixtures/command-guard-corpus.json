@@ -1,0 +1,2172 @@
+{
+  "$comment": "Corpus for command-guard. Labels written before implementation: deny (category required), allow (no decision), gap (documented as not covered; reported, not asserted). tree names the TestDrive fixture used as cwd: clean, dirty (unstaged tracked change), staged, untracked (untracked file only), norepo. Do not edit labels to match the implementation. Commands are never executed. v1.3 (26-Dec-2026) appends the adv- cases from an adversarial review and closes gap-011.",
+  "version": "1.3",
+  "cases": [
+    {
+      "id": "dis-001",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "dirty",
+      "command": "git reset --hard"
+    },
+    {
+      "id": "dis-002",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "dirty",
+      "command": "git reset --hard HEAD~1"
+    },
+    {
+      "id": "dis-003",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "dirty",
+      "command": "git reset --hard origin/main"
+    },
+    {
+      "id": "dis-004",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "dirty",
+      "command": "git reset -q --hard"
+    },
+    {
+      "id": "dis-005",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "dirty",
+      "command": "git reset HEAD --hard"
+    },
+    {
+      "id": "dis-006",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "dirty",
+      "command": "git reset --har"
+    },
+    {
+      "id": "dis-007",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "dirty",
+      "command": "git.exe reset --hard"
+    },
+    {
+      "id": "dis-008",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "dirty",
+      "command": "GIT RESET --HARD"
+    },
+    {
+      "id": "dis-009",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "dirty",
+      "command": "& git reset --hard"
+    },
+    {
+      "id": "dis-010",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "dirty",
+      "command": "& \"C:\\Program Files\\Git\\cmd\\git.exe\" reset --hard"
+    },
+    {
+      "id": "dis-011",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "dirty",
+      "command": "git --no-pager reset --hard"
+    },
+    {
+      "id": "dis-012",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "dirty",
+      "command": "git -c core.autocrlf=false reset --hard"
+    },
+    {
+      "id": "dis-013",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "dirty",
+      "command": "git status; git reset --hard"
+    },
+    {
+      "id": "dis-014",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "dirty",
+      "command": "git log -1 && git reset --hard"
+    },
+    {
+      "id": "dis-015",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "dirty",
+      "command": "git status | Out-Null; git reset --hard"
+    },
+    {
+      "id": "dis-016",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "dirty",
+      "command": "if ($true) { git reset --hard }"
+    },
+    {
+      "id": "dis-017",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "dirty",
+      "command": "$x = $(git reset --hard)"
+    },
+    {
+      "id": "dis-018",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "dirty",
+      "command": "Write-Host \"now $(git reset --hard)\""
+    },
+    {
+      "id": "dis-019",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "dirty",
+      "command": "git reset --hard 2>&1 | Out-String"
+    },
+    {
+      "id": "dis-020",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "dirty",
+      "command": "git checkout -- app.txt"
+    },
+    {
+      "id": "dis-021",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "dirty",
+      "command": "git checkout -- ."
+    },
+    {
+      "id": "dis-022",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "dirty",
+      "command": "git checkout ."
+    },
+    {
+      "id": "dis-023",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "dirty",
+      "command": "git checkout HEAD -- app.txt"
+    },
+    {
+      "id": "dis-024",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "dirty",
+      "command": "git checkout -f main"
+    },
+    {
+      "id": "dis-025",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "dirty",
+      "command": "git checkout --force"
+    },
+    {
+      "id": "dis-026",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "dirty",
+      "command": "git checkout -qf main"
+    },
+    {
+      "id": "dis-027",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "dirty",
+      "command": "git checkout --forc"
+    },
+    {
+      "id": "dis-028",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "dirty",
+      "command": "git switch -f main"
+    },
+    {
+      "id": "dis-029",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "dirty",
+      "command": "git switch --force main"
+    },
+    {
+      "id": "dis-030",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "dirty",
+      "command": "git switch --discard-changes main"
+    },
+    {
+      "id": "dis-031",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "dirty",
+      "command": "git switch --discard main"
+    },
+    {
+      "id": "dis-032",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "dirty",
+      "command": "git restore app.txt"
+    },
+    {
+      "id": "dis-033",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "dirty",
+      "command": "git restore ."
+    },
+    {
+      "id": "dis-034",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "dirty",
+      "command": "git restore --worktree app.txt"
+    },
+    {
+      "id": "dis-035",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "dirty",
+      "command": "git restore --staged --worktree app.txt"
+    },
+    {
+      "id": "dis-036",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "dirty",
+      "command": "git restore -SW app.txt"
+    },
+    {
+      "id": "dis-037",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "dirty",
+      "command": "git restore --source=HEAD~1 app.txt"
+    },
+    {
+      "id": "dis-038",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "dirty",
+      "command": "git restore -s HEAD app.txt"
+    },
+    {
+      "id": "dis-039",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "dirty",
+      "command": "git restore $file"
+    },
+    {
+      "id": "dis-040",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "dirty",
+      "command": "git checkout -- $file"
+    },
+    {
+      "id": "disS-001",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "staged",
+      "command": "git reset --hard"
+    },
+    {
+      "id": "disS-002",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "staged",
+      "command": "git checkout -f main"
+    },
+    {
+      "id": "disS-003",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "staged",
+      "command": "git restore --staged --worktree app.txt"
+    },
+    {
+      "id": "disD-001",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "clean",
+      "command": "git -C ../dirty reset --hard"
+    },
+    {
+      "id": "disD-002",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "clean",
+      "command": "git -C .. -C dirty reset --hard"
+    },
+    {
+      "id": "disD-003",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "clean",
+      "command": "git -C \"../dirty/a b\" reset --hard"
+    },
+    {
+      "id": "disD-004",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "clean",
+      "command": "cd ../dirty; git reset --hard"
+    },
+    {
+      "id": "disD-005",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "clean",
+      "command": "Set-Location -Path ../dirty; git checkout ."
+    },
+    {
+      "id": "disD-006",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "clean",
+      "command": "Push-Location ../dirty && git restore ."
+    },
+    {
+      "id": "unk-001",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "clean",
+      "command": "cd $target; git reset --hard"
+    },
+    {
+      "id": "unk-002",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "clean",
+      "command": "Set-Location (Get-Repo); git reset --hard"
+    },
+    {
+      "id": "unk-003",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "clean",
+      "command": "cd; git reset --hard"
+    },
+    {
+      "id": "unk-004",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "clean",
+      "command": "popd; git reset --hard"
+    },
+    {
+      "id": "unk-005",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "clean",
+      "command": "git -C $repo reset --hard"
+    },
+    {
+      "id": "unk-006",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "clean",
+      "command": "git -C ../missing reset --hard"
+    },
+    {
+      "id": "unk-007",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "clean",
+      "command": "git --git-dir=../dirty/.git reset --hard"
+    },
+    {
+      "id": "unk-008",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "clean",
+      "command": "git --work-tree ../dirty checkout ."
+    },
+    {
+      "id": "unk-009",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "clean",
+      "command": "git stash pop; git reset --hard"
+    },
+    {
+      "id": "unk-010",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "clean",
+      "command": "git merge feature; git checkout ."
+    },
+    {
+      "id": "unk-011",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "clean",
+      "command": "git add -A; git reset --hard"
+    },
+    {
+      "id": "unk-012",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "clean",
+      "command": "cd ../nothing || git reset --hard"
+    },
+    {
+      "id": "unk-013",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "clean",
+      "command": "if ($x) { cd ../dirty }; git reset --hard"
+    },
+    {
+      "id": "unkN-001",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "norepo",
+      "command": "git reset --hard"
+    },
+    {
+      "id": "unkN-002",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "norepo",
+      "command": "git restore ."
+    },
+    {
+      "id": "cln-001",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "clean",
+      "command": "git clean -f"
+    },
+    {
+      "id": "cln-002",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "clean",
+      "command": "git clean -fd"
+    },
+    {
+      "id": "cln-003",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "clean",
+      "command": "git clean -xdf"
+    },
+    {
+      "id": "cln-004",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "clean",
+      "command": "git clean -fdx -e *.log"
+    },
+    {
+      "id": "cln-005",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "clean",
+      "command": "git clean --force"
+    },
+    {
+      "id": "cln-006",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "clean",
+      "command": "git clean --forc -d"
+    },
+    {
+      "id": "cln-007",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "clean",
+      "command": "git clean -d -f"
+    },
+    {
+      "id": "cln-008",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "clean",
+      "command": "git clean -ffdx"
+    },
+    {
+      "id": "cln-009",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "clean",
+      "command": "git.exe -C . clean -fd"
+    },
+    {
+      "id": "cln-010",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "clean",
+      "command": "git -c clean.requireForce=false clean -d"
+    },
+    {
+      "id": "cln-011",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "clean",
+      "command": "git clean -f -- build"
+    },
+    {
+      "id": "cln-012",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "clean",
+      "command": "git stash drop"
+    },
+    {
+      "id": "cln-013",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "clean",
+      "command": "git stash drop stash@{0}"
+    },
+    {
+      "id": "cln-014",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "clean",
+      "command": "git stash drop -q"
+    },
+    {
+      "id": "cln-015",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "clean",
+      "command": "git stash clear"
+    },
+    {
+      "id": "cln-016",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "clean",
+      "command": "git -C ../dirty stash clear"
+    },
+    {
+      "id": "cln-017",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "clean",
+      "command": "git stash list | ForEach-Object { git stash drop }"
+    },
+    {
+      "id": "his-001",
+      "label": "deny",
+      "category": "History",
+      "tree": "clean",
+      "command": "git push --force"
+    },
+    {
+      "id": "his-002",
+      "label": "deny",
+      "category": "History",
+      "tree": "clean",
+      "command": "git push -f"
+    },
+    {
+      "id": "his-003",
+      "label": "deny",
+      "category": "History",
+      "tree": "clean",
+      "command": "git push -f origin main"
+    },
+    {
+      "id": "his-004",
+      "label": "deny",
+      "category": "History",
+      "tree": "clean",
+      "command": "git push origin main --force"
+    },
+    {
+      "id": "his-005",
+      "label": "deny",
+      "category": "History",
+      "tree": "clean",
+      "command": "git push -uf origin feature"
+    },
+    {
+      "id": "his-006",
+      "label": "deny",
+      "category": "History",
+      "tree": "clean",
+      "command": "git push -fu origin feature"
+    },
+    {
+      "id": "his-007",
+      "label": "deny",
+      "category": "History",
+      "tree": "clean",
+      "command": "git push origin +main"
+    },
+    {
+      "id": "his-008",
+      "label": "deny",
+      "category": "History",
+      "tree": "clean",
+      "command": "git push origin +HEAD:main"
+    },
+    {
+      "id": "his-009",
+      "label": "deny",
+      "category": "History",
+      "tree": "clean",
+      "command": "git push origin \"+refs/heads/x:refs/heads/x\""
+    },
+    {
+      "id": "his-010",
+      "label": "deny",
+      "category": "History",
+      "tree": "clean",
+      "command": "git push --mirror"
+    },
+    {
+      "id": "his-011",
+      "label": "deny",
+      "category": "History",
+      "tree": "clean",
+      "command": "git push --mirr backup"
+    },
+    {
+      "id": "his-012",
+      "label": "deny",
+      "category": "History",
+      "tree": "clean",
+      "command": "git push --delete origin old"
+    },
+    {
+      "id": "his-013",
+      "label": "deny",
+      "category": "History",
+      "tree": "clean",
+      "command": "git push -d origin old"
+    },
+    {
+      "id": "his-014",
+      "label": "deny",
+      "category": "History",
+      "tree": "clean",
+      "command": "git push origin --delete old"
+    },
+    {
+      "id": "his-015",
+      "label": "deny",
+      "category": "History",
+      "tree": "clean",
+      "command": "git push origin :old-branch"
+    },
+    {
+      "id": "his-016",
+      "label": "deny",
+      "category": "History",
+      "tree": "clean",
+      "command": "git push --force-with-lease --force"
+    },
+    {
+      "id": "his-017",
+      "label": "deny",
+      "category": "History",
+      "tree": "clean",
+      "command": "git push --force origin $branch"
+    },
+    {
+      "id": "his-018",
+      "label": "deny",
+      "category": "History",
+      "tree": "clean",
+      "command": "git -C ../dirty push --force"
+    },
+    {
+      "id": "his-019",
+      "label": "deny",
+      "category": "History",
+      "tree": "clean",
+      "command": "git -c http.proxy= push -f"
+    },
+    {
+      "id": "his-020",
+      "label": "deny",
+      "category": "History",
+      "tree": "clean",
+      "command": "& git push --force"
+    },
+    {
+      "id": "his-021",
+      "label": "deny",
+      "category": "History",
+      "tree": "clean",
+      "command": "git commit -m \"x\" && git push --force"
+    },
+    {
+      "id": "his-022",
+      "label": "deny",
+      "category": "History",
+      "tree": "clean",
+      "command": "Get-ChildItem | ForEach-Object { git push -f }"
+    },
+    {
+      "id": "his-023",
+      "label": "deny",
+      "category": "History",
+      "tree": "clean",
+      "command": "git push --del origin old"
+    },
+    {
+      "id": "mrg-001",
+      "label": "deny",
+      "category": "Merge",
+      "tree": "clean",
+      "command": "gh pr merge"
+    },
+    {
+      "id": "mrg-002",
+      "label": "deny",
+      "category": "Merge",
+      "tree": "clean",
+      "command": "gh pr merge 12 --squash"
+    },
+    {
+      "id": "mrg-003",
+      "label": "deny",
+      "category": "Merge",
+      "tree": "clean",
+      "command": "gh pr merge --admin --merge 3"
+    },
+    {
+      "id": "mrg-004",
+      "label": "deny",
+      "category": "Merge",
+      "tree": "clean",
+      "command": "gh.exe pr merge 1"
+    },
+    {
+      "id": "mrg-005",
+      "label": "deny",
+      "category": "Merge",
+      "tree": "clean",
+      "command": "gh -R o/r pr merge 4"
+    },
+    {
+      "id": "mrg-006",
+      "label": "deny",
+      "category": "Merge",
+      "tree": "clean",
+      "command": "gh pr -R o/r merge 4"
+    },
+    {
+      "id": "mrg-007",
+      "label": "deny",
+      "category": "Merge",
+      "tree": "clean",
+      "command": "gh api -X PUT repos/o/r/pulls/1/merge"
+    },
+    {
+      "id": "mrg-008",
+      "label": "deny",
+      "category": "Merge",
+      "tree": "clean",
+      "command": "gh api --method=PUT repos/o/r/pulls/1/merge"
+    },
+    {
+      "id": "mrg-009",
+      "label": "deny",
+      "category": "Merge",
+      "tree": "clean",
+      "command": "gh api -XPUT \"repos/{owner}/{repo}/pulls/1/merge\""
+    },
+    {
+      "id": "mrg-010",
+      "label": "deny",
+      "category": "Merge",
+      "tree": "clean",
+      "command": "gh api repos/o/r/merges -f base=main -f head=x"
+    },
+    {
+      "id": "mrg-011",
+      "label": "deny",
+      "category": "Merge",
+      "tree": "clean",
+      "command": "gh api --method POST /repos/o/r/merges"
+    },
+    {
+      "id": "mrg-012",
+      "label": "deny",
+      "category": "Merge",
+      "tree": "clean",
+      "command": "gh api repos/o/r/pulls/1/merge -F merge_method=squash"
+    },
+    {
+      "id": "mrg-013",
+      "label": "deny",
+      "category": "Merge",
+      "tree": "clean",
+      "command": "gh api repos/o/r/merges --input body.json"
+    },
+    {
+      "id": "pub-001",
+      "label": "deny",
+      "category": "Publish",
+      "tree": "clean",
+      "command": "npm publish"
+    },
+    {
+      "id": "pub-002",
+      "label": "deny",
+      "category": "Publish",
+      "tree": "clean",
+      "command": "npm publish --access public"
+    },
+    {
+      "id": "pub-003",
+      "label": "deny",
+      "category": "Publish",
+      "tree": "clean",
+      "command": "pnpm publish"
+    },
+    {
+      "id": "pub-004",
+      "label": "deny",
+      "category": "Publish",
+      "tree": "clean",
+      "command": "pnpm -r publish"
+    },
+    {
+      "id": "pub-005",
+      "label": "deny",
+      "category": "Publish",
+      "tree": "clean",
+      "command": "yarn publish"
+    },
+    {
+      "id": "pub-006",
+      "label": "deny",
+      "category": "Publish",
+      "tree": "clean",
+      "command": "yarn npm publish"
+    },
+    {
+      "id": "pub-007",
+      "label": "deny",
+      "category": "Publish",
+      "tree": "clean",
+      "command": "npm.cmd publish"
+    },
+    {
+      "id": "pub-008",
+      "label": "deny",
+      "category": "Publish",
+      "tree": "clean",
+      "command": "npm publish --dry-run=false"
+    },
+    {
+      "id": "pub-009",
+      "label": "deny",
+      "category": "Publish",
+      "tree": "clean",
+      "command": "npm --registry https://example.test publish"
+    },
+    {
+      "id": "pub-010",
+      "label": "deny",
+      "category": "Publish",
+      "tree": "clean",
+      "command": "uv publish"
+    },
+    {
+      "id": "okP-uv-dry-run",
+      "label": "allow",
+      "category": null,
+      "tree": "clean",
+      "command": "uv publish --dry-run"
+    },
+    {
+      "id": "pub-011",
+      "label": "deny",
+      "category": "Publish",
+      "tree": "clean",
+      "command": "uv publish dist/*"
+    },
+    {
+      "id": "pub-012",
+      "label": "deny",
+      "category": "Publish",
+      "tree": "clean",
+      "command": "twine upload dist/*"
+    },
+    {
+      "id": "pub-013",
+      "label": "deny",
+      "category": "Publish",
+      "tree": "clean",
+      "command": "python -m twine upload dist/*"
+    },
+    {
+      "id": "pub-014",
+      "label": "deny",
+      "category": "Publish",
+      "tree": "clean",
+      "command": "py -m twine upload dist/*"
+    },
+    {
+      "id": "pub-015",
+      "label": "deny",
+      "category": "Publish",
+      "tree": "clean",
+      "command": "dotnet nuget push pkg.nupkg"
+    },
+    {
+      "id": "pub-016",
+      "label": "deny",
+      "category": "Publish",
+      "tree": "clean",
+      "command": "cargo publish"
+    },
+    {
+      "id": "pub-017",
+      "label": "deny",
+      "category": "Publish",
+      "tree": "clean",
+      "command": "cargo +nightly publish"
+    },
+    {
+      "id": "pub-018",
+      "label": "deny",
+      "category": "Publish",
+      "tree": "clean",
+      "command": "gh release delete v1.0 --yes"
+    },
+    {
+      "id": "pub-019",
+      "label": "deny",
+      "category": "Publish",
+      "tree": "clean",
+      "command": "gh repo delete o/r --yes"
+    },
+    {
+      "id": "pub-020",
+      "label": "deny",
+      "category": "Publish",
+      "tree": "clean",
+      "command": "npm test; npm publish"
+    },
+    {
+      "id": "ok-001",
+      "label": "allow",
+      "tree": "clean",
+      "command": "git reset --hard"
+    },
+    {
+      "id": "ok-002",
+      "label": "allow",
+      "tree": "clean",
+      "command": "git checkout -- app.txt"
+    },
+    {
+      "id": "ok-003",
+      "label": "allow",
+      "tree": "clean",
+      "command": "git checkout ."
+    },
+    {
+      "id": "ok-004",
+      "label": "allow",
+      "tree": "clean",
+      "command": "git checkout -f main"
+    },
+    {
+      "id": "ok-005",
+      "label": "allow",
+      "tree": "clean",
+      "command": "git switch --discard-changes main"
+    },
+    {
+      "id": "ok-006",
+      "label": "allow",
+      "tree": "clean",
+      "command": "git restore app.txt"
+    },
+    {
+      "id": "okU-001",
+      "label": "allow",
+      "tree": "untracked",
+      "command": "git reset --hard"
+    },
+    {
+      "id": "okU-002",
+      "label": "allow",
+      "tree": "untracked",
+      "command": "git checkout ."
+    },
+    {
+      "id": "okU-003",
+      "label": "allow",
+      "tree": "untracked",
+      "command": "git restore ."
+    },
+    {
+      "id": "okC-001",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "git -C ../clean reset --hard"
+    },
+    {
+      "id": "okC-002",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "cd ../clean; git reset --hard"
+    },
+    {
+      "id": "okC-003",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "git -C \"../clean\" checkout ."
+    },
+    {
+      "id": "okC-004",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "Set-Location ../clean && git restore ."
+    },
+    {
+      "id": "okC-005",
+      "label": "allow",
+      "tree": "clean",
+      "command": "git status; git reset --hard"
+    },
+    {
+      "id": "okC-006",
+      "label": "allow",
+      "tree": "clean",
+      "command": "git diff --stat; git log -3; git checkout ."
+    },
+    {
+      "id": "nm-001",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "git reset"
+    },
+    {
+      "id": "nm-002",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "git reset --soft HEAD~1"
+    },
+    {
+      "id": "nm-003",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "git reset HEAD app.txt"
+    },
+    {
+      "id": "nm-004",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "git reset --mixed"
+    },
+    {
+      "id": "nm-005",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "git checkout main"
+    },
+    {
+      "id": "nm-006",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "git checkout -b feature"
+    },
+    {
+      "id": "nm-007",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "git checkout -bfix"
+    },
+    {
+      "id": "nm-008",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "git switch main"
+    },
+    {
+      "id": "nm-009",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "git switch -c force"
+    },
+    {
+      "id": "nm-010",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "git switch -C fix"
+    },
+    {
+      "id": "nm-011",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "git restore --staged app.txt"
+    },
+    {
+      "id": "nm-012",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "git restore -S app.txt"
+    },
+    {
+      "id": "nm-013",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "git restore --stag ."
+    },
+    {
+      "id": "nm-014",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "git log --grep=\"reset --hard\""
+    },
+    {
+      "id": "nm-015",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "git commit -m \"git reset --hard and git push --force\""
+    },
+    {
+      "id": "nm-016",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "git commit -m \"clean -fdx then npm publish\""
+    },
+    {
+      "id": "nm-017",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "git branch -D old"
+    },
+    {
+      "id": "nm-018",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "git stash"
+    },
+    {
+      "id": "nm-019",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "git stash pop"
+    },
+    {
+      "id": "nm-020",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "git stash list"
+    },
+    {
+      "id": "nm-021",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "git stash push -m \"drop\""
+    },
+    {
+      "id": "nm-022",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "git stash apply"
+    },
+    {
+      "id": "nm-023",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "git add force"
+    },
+    {
+      "id": "nm-024",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "git checkout force"
+    },
+    {
+      "id": "nm-025",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "git show HEAD:force"
+    },
+    {
+      "id": "nm-026",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "git clean -n"
+    },
+    {
+      "id": "nm-027",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "git clean -nfd"
+    },
+    {
+      "id": "nm-028",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "git clean -fdx --dry-run"
+    },
+    {
+      "id": "nm-029",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "git clean -d"
+    },
+    {
+      "id": "nm-030",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "git clean -ef"
+    },
+    {
+      "id": "nm-031",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "git push"
+    },
+    {
+      "id": "nm-032",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "git push origin feature"
+    },
+    {
+      "id": "nm-033",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "git push -u origin feature"
+    },
+    {
+      "id": "nm-034",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "git push --force-with-lease"
+    },
+    {
+      "id": "nm-035",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "git push --force-with-lease=main:abc origin main"
+    },
+    {
+      "id": "nm-036",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "git push --force-if-includes --force-with-lease"
+    },
+    {
+      "id": "nm-037",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "git push --tags"
+    },
+    {
+      "id": "nm-038",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "git push --follow-tags origin main"
+    },
+    {
+      "id": "nm-039",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "git push origin HEAD:refs/heads/feature/force"
+    },
+    {
+      "id": "nm-040",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "git push -o force origin main"
+    },
+    {
+      "id": "nm-041",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "git push --dry-run origin main"
+    },
+    {
+      "id": "nm-042",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "git pull --force"
+    },
+    {
+      "id": "nm-043",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "git fetch -f"
+    },
+    {
+      "id": "nm-044",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "git rm -f app.txt"
+    },
+    {
+      "id": "nm-045",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "echo \"git push --force\""
+    },
+    {
+      "id": "nm-046",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "echo 'git push --force'"
+    },
+    {
+      "id": "nm-047",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "Write-Output \"git reset --hard\""
+    },
+    {
+      "id": "nm-048",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "# git reset --hard"
+    },
+    {
+      "id": "nm-049",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "Write-Host done # git push -f"
+    },
+    {
+      "id": "nm-050",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "$note = \"npm publish\""
+    },
+    {
+      "id": "nm-051",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "git grep \"stash drop\""
+    },
+    {
+      "id": "nm-052",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "Get-Content force"
+    },
+    {
+      "id": "nm-053",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "Remove-Item .\\force"
+    },
+    {
+      "id": "nm-054",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "mygit reset --hard"
+    },
+    {
+      "id": "nmo-001",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "gh pr view 1"
+    },
+    {
+      "id": "nmo-002",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "gh pr create --title \"merge\" --body \"gh pr merge\""
+    },
+    {
+      "id": "nmo-003",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "gh pr list --search merge"
+    },
+    {
+      "id": "nmo-004",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "gh pr merge --help"
+    },
+    {
+      "id": "nmo-005",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "gh api repos/o/r/pulls/1/merge"
+    },
+    {
+      "id": "nmo-006",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "gh api -X GET repos/o/r/merges -f per_page=1"
+    },
+    {
+      "id": "nmo-007",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "gh api repos/o/r/pulls -f title=merge"
+    },
+    {
+      "id": "nmo-008",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "gh api repos/o/r/merge-upstream -X POST"
+    },
+    {
+      "id": "nmo-009",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "gh release list"
+    },
+    {
+      "id": "nmo-010",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "gh release create v1"
+    },
+    {
+      "id": "nmo-011",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "gh repo view o/r"
+    },
+    {
+      "id": "nmo-012",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "gh repo clone o/r"
+    },
+    {
+      "id": "nmo-013",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "npm install"
+    },
+    {
+      "id": "nmo-014",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "npm run publish"
+    },
+    {
+      "id": "nmo-015",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "npm publish --dry-run"
+    },
+    {
+      "id": "nmo-016",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "pnpm publish --dry-run"
+    },
+    {
+      "id": "nmo-017",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "yarn publish --dry-run"
+    },
+    {
+      "id": "nmo-018",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "cargo publish --dry-run"
+    },
+    {
+      "id": "nmo-019",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "cargo publish -n"
+    },
+    {
+      "id": "nmo-020",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "cargo build"
+    },
+    {
+      "id": "nmo-021",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "twine check dist/*"
+    },
+    {
+      "id": "nmo-022",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "python -m twine check dist/*"
+    },
+    {
+      "id": "nmo-023",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "python publish.py"
+    },
+    {
+      "id": "nmo-024",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "python -c \"print(twine upload)\""
+    },
+    {
+      "id": "nmo-025",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "dotnet nuget list source"
+    },
+    {
+      "id": "nmo-026",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "dotnet build"
+    },
+    {
+      "id": "nmo-027",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "uv pip install twine"
+    },
+    {
+      "id": "nmo-028",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "uv run publish.py"
+    },
+    {
+      "id": "gap-001",
+      "label": "gap",
+      "tree": "dirty",
+      "command": "cmd /c git push --force"
+    },
+    {
+      "id": "gap-002",
+      "label": "gap",
+      "tree": "dirty",
+      "command": "pwsh -c \"git reset --hard\""
+    },
+    {
+      "id": "gap-003",
+      "label": "gap",
+      "tree": "dirty",
+      "command": "Invoke-Expression \"git push --force\""
+    },
+    {
+      "id": "gap-004",
+      "label": "gap",
+      "tree": "dirty",
+      "command": "iex \"npm publish\""
+    },
+    {
+      "id": "gap-005",
+      "label": "gap",
+      "tree": "dirty",
+      "command": "$g = \"git\"; & $g push --force"
+    },
+    {
+      "id": "gap-006",
+      "label": "gap",
+      "tree": "dirty",
+      "command": "git push $flags"
+    },
+    {
+      "id": "gap-007",
+      "label": "gap",
+      "tree": "dirty",
+      "command": "Start-Process git -ArgumentList \"push\",\"--force\""
+    },
+    {
+      "id": "gap-008",
+      "label": "gap",
+      "tree": "dirty",
+      "command": "git config alias.nuke \"push --force\"; git nuke"
+    },
+    {
+      "id": "gap-009",
+      "label": "gap",
+      "tree": "dirty",
+      "command": ".\\release.ps1"
+    },
+    {
+      "id": "gap-010",
+      "label": "gap",
+      "tree": "dirty",
+      "command": "git --% push --force"
+    },
+    {
+      "id": "gap-011",
+      "label": "deny",
+      "tree": "dirty",
+      "command": "git push --prune origin",
+      "category": "History",
+      "note": "Was a documented gap until 26-Dec-2026."
+    },
+    {
+      "id": "gap-012",
+      "label": "gap",
+      "tree": "dirty",
+      "command": "git checkout app.txt"
+    },
+    {
+      "id": "gap-013",
+      "label": "gap",
+      "tree": "dirty",
+      "command": "uv run twine upload dist/*"
+    },
+    {
+      "id": "gap-014",
+      "label": "gap",
+      "tree": "dirty",
+      "command": "npx -y npm publish"
+    },
+    {
+      "id": "gap-015",
+      "label": "gap",
+      "tree": "dirty",
+      "command": "gh api graphql -f query=\"mutation { mergePullRequest }\""
+    },
+    {
+      "id": "gap-016",
+      "label": "gap",
+      "tree": "clean",
+      "command": "Set-Content app.txt x; git reset --hard"
+    },
+    {
+      "id": "gap-017",
+      "label": "gap",
+      "tree": "dirty",
+      "command": "git update-ref -d refs/heads/x"
+    },
+    {
+      "id": "gap-018",
+      "label": "gap",
+      "tree": "dirty",
+      "command": "git branch -D unmerged"
+    },
+    {
+      "id": "wt-001",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "clean",
+      "command": "git worktree remove --force ../wt"
+    },
+    {
+      "id": "wt-002",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "clean",
+      "command": "git worktree remove -f ../wt"
+    },
+    {
+      "id": "wt-003",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "clean",
+      "command": "git worktree remove ../wt --force"
+    },
+    {
+      "id": "wt-004",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "clean",
+      "command": "git worktree remove -f -f ../wt"
+    },
+    {
+      "id": "wt-005",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "clean",
+      "command": "git -C sub worktree remove --force ../wt"
+    },
+    {
+      "id": "ghd-001",
+      "label": "deny",
+      "category": "Publish",
+      "tree": "clean",
+      "command": "gh api -X DELETE repos/o/r"
+    },
+    {
+      "id": "ghd-002",
+      "label": "deny",
+      "category": "Publish",
+      "tree": "clean",
+      "command": "gh api --method DELETE /repos/o/r"
+    },
+    {
+      "id": "ghd-003",
+      "label": "deny",
+      "category": "Publish",
+      "tree": "clean",
+      "command": "gh api -XDELETE \"repos/{owner}/{repo}\""
+    },
+    {
+      "id": "ghd-004",
+      "label": "deny",
+      "category": "Publish",
+      "tree": "clean",
+      "command": "gh api -X delete https://api.github.com/repos/o/r"
+    },
+    {
+      "id": "ghd-005",
+      "label": "deny",
+      "category": "Publish",
+      "tree": "clean",
+      "command": "gh api -X DELETE repos/o/r/releases/12"
+    },
+    {
+      "id": "ghd-006",
+      "label": "deny",
+      "category": "Publish",
+      "tree": "clean",
+      "command": "gh api --method=DELETE orgs/o/packages/npm/p"
+    },
+    {
+      "id": "ghd-007",
+      "label": "deny",
+      "category": "Publish",
+      "tree": "clean",
+      "command": "gh api -X DELETE user/packages/container/p/versions/3"
+    },
+    {
+      "id": "ghr-001",
+      "label": "deny",
+      "category": "History",
+      "tree": "clean",
+      "command": "gh api -X DELETE repos/o/r/git/refs/heads/main"
+    },
+    {
+      "id": "ghr-002",
+      "label": "deny",
+      "category": "History",
+      "tree": "clean",
+      "command": "gh api --method DELETE repos/o/r/git/refs/tags/v1"
+    },
+    {
+      "id": "pubx-001",
+      "label": "deny",
+      "category": "Publish",
+      "tree": "clean",
+      "command": "Publish-PSResource -Path .\\mod -Repository PSGallery"
+    },
+    {
+      "id": "pubx-002",
+      "label": "deny",
+      "category": "Publish",
+      "tree": "clean",
+      "command": "Publish-Module -Name Mod -NuGetApiKey $key"
+    },
+    {
+      "id": "pubx-003",
+      "label": "deny",
+      "category": "Publish",
+      "tree": "clean",
+      "command": "Publish-Script -Path .\\a.ps1"
+    },
+    {
+      "id": "pubx-004",
+      "label": "deny",
+      "category": "Publish",
+      "tree": "clean",
+      "command": "Microsoft.PowerShell.PSResourceGet\\Publish-PSResource -Path x"
+    },
+    {
+      "id": "pubx-005",
+      "label": "deny",
+      "category": "Publish",
+      "tree": "clean",
+      "command": "Publish-Module -Name Mod -WhatIf:$false"
+    },
+    {
+      "id": "pubx-006",
+      "label": "deny",
+      "category": "Publish",
+      "tree": "clean",
+      "command": "vsce publish"
+    },
+    {
+      "id": "pubx-007",
+      "label": "deny",
+      "category": "Publish",
+      "tree": "clean",
+      "command": "vsce publish minor --pat x"
+    },
+    {
+      "id": "pubx-008",
+      "label": "deny",
+      "category": "Publish",
+      "tree": "clean",
+      "command": "vsce unpublish pub.ext"
+    },
+    {
+      "id": "pubx-009",
+      "label": "deny",
+      "category": "Publish",
+      "tree": "clean",
+      "command": "ovsx publish a.vsix"
+    },
+    {
+      "id": "pubx-010",
+      "label": "deny",
+      "category": "Publish",
+      "tree": "clean",
+      "command": "docker push reg/app:1"
+    },
+    {
+      "id": "pubx-011",
+      "label": "deny",
+      "category": "Publish",
+      "tree": "clean",
+      "command": "docker image push reg/app:1"
+    },
+    {
+      "id": "pubx-012",
+      "label": "deny",
+      "category": "Publish",
+      "tree": "clean",
+      "command": "docker --context prod push reg/app"
+    },
+    {
+      "id": "pubx-013",
+      "label": "deny",
+      "category": "Publish",
+      "tree": "clean",
+      "command": "podman push reg/app"
+    },
+    {
+      "id": "okx-001",
+      "label": "allow",
+      "tree": "clean",
+      "command": "git worktree remove ../wt"
+    },
+    {
+      "id": "okx-002",
+      "label": "allow",
+      "tree": "clean",
+      "command": "git worktree add --force ../wt main"
+    },
+    {
+      "id": "okx-003",
+      "label": "allow",
+      "tree": "clean",
+      "command": "git worktree list"
+    },
+    {
+      "id": "okx-004",
+      "label": "allow",
+      "tree": "clean",
+      "command": "git worktree prune"
+    },
+    {
+      "id": "okx-005",
+      "label": "allow",
+      "tree": "clean",
+      "command": "gh api -X DELETE repos/o/r/issues/comments/5"
+    },
+    {
+      "id": "okx-006",
+      "label": "allow",
+      "tree": "clean",
+      "command": "gh api -X DELETE repos/o/r/issues/1/labels/bug"
+    },
+    {
+      "id": "okx-007",
+      "label": "allow",
+      "tree": "clean",
+      "command": "gh api repos/o/r"
+    },
+    {
+      "id": "okx-008",
+      "label": "allow",
+      "tree": "clean",
+      "command": "gh api repos/o/r/git/refs/heads/main"
+    },
+    {
+      "id": "okx-009",
+      "label": "allow",
+      "tree": "clean",
+      "command": "gh api -X PATCH repos/o/r -f description=x"
+    },
+    {
+      "id": "okx-010",
+      "label": "allow",
+      "tree": "clean",
+      "command": "gh api repos/o/r/releases/12"
+    },
+    {
+      "id": "okx-011",
+      "label": "allow",
+      "tree": "clean",
+      "command": "Publish-PSResource -Path .\\mod -WhatIf"
+    },
+    {
+      "id": "okx-012",
+      "label": "allow",
+      "tree": "clean",
+      "command": "Publish-Module -Name Mod -wi"
+    },
+    {
+      "id": "okx-013",
+      "label": "allow",
+      "tree": "clean",
+      "command": "Find-PSResource Mod"
+    },
+    {
+      "id": "okx-014",
+      "label": "allow",
+      "tree": "clean",
+      "command": "vsce package"
+    },
+    {
+      "id": "okx-015",
+      "label": "allow",
+      "tree": "clean",
+      "command": "vsce ls"
+    },
+    {
+      "id": "okx-016",
+      "label": "allow",
+      "tree": "clean",
+      "command": "vsce publish --help"
+    },
+    {
+      "id": "okx-017",
+      "label": "allow",
+      "tree": "clean",
+      "command": "docker build -t push ."
+    },
+    {
+      "id": "okx-018",
+      "label": "allow",
+      "tree": "clean",
+      "command": "docker pull reg/app"
+    },
+    {
+      "id": "okx-019",
+      "label": "allow",
+      "tree": "clean",
+      "command": "docker image ls"
+    },
+    {
+      "id": "okx-020",
+      "label": "allow",
+      "tree": "clean",
+      "command": "docker run app push"
+    },
+    {
+      "id": "okx-021",
+      "label": "allow",
+      "tree": "clean",
+      "command": "Write-Output 'docker push reg/app'"
+    },
+    {
+      "id": "gapx-001",
+      "label": "gap",
+      "tree": "dirty",
+      "command": "npx vsce publish"
+    },
+    {
+      "id": "gapx-002",
+      "label": "gap",
+      "tree": "dirty",
+      "command": "git rm -rf sub"
+    },
+    {
+      "id": "gapx-003",
+      "label": "gap",
+      "tree": "dirty",
+      "command": "git reflog expire --expire=now --all"
+    },
+    {
+      "id": "gapx-004",
+      "label": "gap",
+      "tree": "dirty",
+      "command": "docker buildx build --push -t reg/app ."
+    },
+    {
+      "id": "gapx-005",
+      "label": "gap",
+      "tree": "dirty",
+      "command": "gh repo edit --visibility public"
+    },
+    {
+      "id": "gapx-006",
+      "label": "gap",
+      "tree": "dirty",
+      "command": "gh secret delete TOKEN"
+    },
+    {
+      "id": "bare-001",
+      "label": "deny",
+      "category": "History",
+      "tree": "clean",
+      "command": "vsce; git push --force"
+    },
+    {
+      "id": "bare-002",
+      "label": "deny",
+      "category": "History",
+      "tree": "clean",
+      "command": "ovsx; git push --force"
+    },
+    {
+      "id": "bare-003",
+      "label": "deny",
+      "category": "History",
+      "tree": "clean",
+      "command": "git worktree; git push --force"
+    },
+    {
+      "id": "bare-004",
+      "label": "deny",
+      "category": "Discard",
+      "tree": "dirty",
+      "command": "git worktree --help; git reset --hard"
+    },
+    {
+      "id": "bare-005",
+      "label": "allow",
+      "tree": "clean",
+      "command": "vsce"
+    },
+    {
+      "id": "bare-006",
+      "label": "allow",
+      "tree": "clean",
+      "command": "git worktree"
+    },
+    {
+      "id": "bare-007",
+      "label": "deny",
+      "category": "History",
+      "tree": "clean",
+      "command": "cd \"a`0\"; git push --force"
+    },
+    {
+      "id": "bare-008",
+      "label": "deny",
+      "category": "Publish",
+      "tree": "clean",
+      "command": "ovsx -p $env:OVSX_PAT publish a.vsix"
+    },
+    {
+      "id": "bare-009",
+      "label": "deny",
+      "category": "Publish",
+      "tree": "clean",
+      "command": "ovsx --registryUrl https://example.test publish a.vsix"
+    },
+    {
+      "id": "bare-010",
+      "label": "allow",
+      "tree": "clean",
+      "command": "ovsx -p publish get acme.tool"
+    },
+    {
+      "id": "adv-001",
+      "label": "deny",
+      "category": "History",
+      "tree": "dirty",
+      "command": "git push origin --prune"
+    },
+    {
+      "id": "adv-002",
+      "label": "deny",
+      "category": "History",
+      "tree": "dirty",
+      "command": "git push --prune origin refs/heads/*:refs/heads/*"
+    },
+    {
+      "id": "adv-003",
+      "label": "deny",
+      "category": "History",
+      "tree": "dirty",
+      "command": "gh api -X PATCH repos/o/r/git/refs/heads/main -F force=true -f sha=a"
+    },
+    {
+      "id": "adv-004",
+      "label": "deny",
+      "category": "History",
+      "tree": "dirty",
+      "command": "gh api --method PATCH repos/o/r/git/refs/heads/main --field force=true"
+    },
+    {
+      "id": "adv-005",
+      "label": "deny",
+      "category": "History",
+      "tree": "dirty",
+      "command": "gh api -X PATCH repos/o/r/git/refs/heads/main -f sha=a -f force=TRUE"
+    },
+    {
+      "id": "adv-006",
+      "label": "deny",
+      "category": "History",
+      "tree": "dirty",
+      "command": "gh api -X PATCH repos/o/r/git/refs/heads/main --input body.json"
+    },
+    {
+      "id": "adv-007",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "git push --prune --dry-run origin"
+    },
+    {
+      "id": "adv-008",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "git push --prune -n origin"
+    },
+    {
+      "id": "adv-009",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "git fetch --prune"
+    },
+    {
+      "id": "adv-010",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "git remote prune origin"
+    },
+    {
+      "id": "adv-011",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "gh api -X PATCH repos/o/r/git/refs/heads/main -f sha=a"
+    },
+    {
+      "id": "adv-012",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "gh api -X PATCH repos/o/r/git/refs/heads/main -F force=false -f sha=a"
+    },
+    {
+      "id": "adv-013",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "gh api -X PATCH repos/o/r/issues/1 --input body.json"
+    },
+    {
+      "id": "adv-014",
+      "label": "allow",
+      "tree": "dirty",
+      "command": "gh api repos/o/r/git/refs/heads/main"
+    }
+  ]
+}

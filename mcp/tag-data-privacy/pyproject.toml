@@ -1,0 +1,24 @@
+[project]
+name = "tag-data-privacy"
+version = "0.1.0"
+description = "Privacy-focused MCP server for database metadata and query validation."
+requires-python = ">=3.12"
+dependencies = [
+    "mcp==2.4.1",
+    "pyodbc==5.5.0",
+]
+
+[project.scripts]
+tag-data-privacy = "tag_data_privacy.__main__:main"
+
+[build-system]
+requires = ["uv_build==0.8.24"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+]
+
+[tool.pytest.ini_options]
+markers = ["mssql: needs a live SQL Server test database"]

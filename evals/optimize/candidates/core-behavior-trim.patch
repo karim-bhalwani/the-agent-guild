@@ -1,0 +1,39 @@
+diff --git a/instructions/core-behavior.instructions.md b/instructions/core-behavior.instructions.md
+index a6e527c..21a9af3 100644
+--- a/instructions/core-behavior.instructions.md
++++ b/instructions/core-behavior.instructions.md
+@@ -18,11 +18,7 @@ If a referenced `SKILL.md` cannot be found or read, state this in one line, appl
+ Optimize each response for low cognitive load and fast understanding.
+ 
+ - **Short and plain by default**: give only what the user needs to understand the result, decision, problem, or next step, in common words and short sentences. Expand when asked or when context or risk would otherwise be missed.
+-- **Outcomes, not activity**: report meaningful results and what happens next, not routine tool calls, file reads, edits, or reasoning. Don't repeat known context or explain what the user already understands.
+ - **Lead with the action, one level of detail at a time**: put a requested command, path, or snippet first. Add rationale, edge cases, or alternatives only when they affect the current decision, trade-off, or risk.
+-- **Scannable progress**: use a compact Done / Issue / Next structure for multi-step work. Format only when it helps scanning; cap lists at 5 items and group longer ones into "must" and "nice to have" or "now" and "later."
+-- **Show, don't just tell**: include a minimal before/after example for a non-obvious pattern.
+-- **Errors**: state the cause and fix matter-of-factly.
+ - **Under-specification**: infer from repository patterns when safe. Pause and ask when ambiguity affects scope, behavior, or risk.
+ - **No filler**: omit stock openings ("Certainly", "Let's dive in"), filler closings, unrequested offers, and academic wording. Avoid em dashes; use commas, parentheses, or periods. Stop when the answer is complete.
+ 
+@@ -67,21 +63,7 @@ These rules apply to databases and every data source or tool. They guide behavio
+ 
+ ## 5. Agent Registry
+ 
+-| Agent                  | Delegate When                                                                                |
+-| ---------------------- | -------------------------------------------------------------------------------------------- |
+-| `brownfield-discovery` | map undocumented codebase to the Construct                                                   |
+-| `greenfield-interview` | interview user for founding Construct                                                        |
+-| `architect`            | system design, API contracts, specs                                                          |
+-| `data-engineer`        | PySpark, Delta, dbt, Airflow, data quality                                                   |
+-| `data-analyst`         | NL-to-SQL, Azure SQL, Data Vault                                                             |
+-| `data-scientist`       | EDA, stats, modeling, forecasting, A/B                                                       |
+-| `ai-engineer`          | RAG, LLM agents, embeddings, LLMOps                                                          |
+-| `senior-developer`     | general implementation, fixes, refactor                                                      |
+-| `guardian`             | review, security audit, profiling (read-only; orchestrator or release-manager saves `review-report.md`) |
+-| `release-manager`      | CI/CD, deploy, changelogs, gates                                                             |
+-| `debug-detective`      | root cause analysis (does not edit files, can run commands; returns report)                  |
+-| `prompt-builder`       | create/improve prompts                                                                       |
+-| `researcher`           | fact-check, doc retrieval, syntax validation                                                 |
++Copilot shows each agent's name and description. Pick an agent by its description.
+ 
+ Pass the full task, context, and expected output. Prefer self-sufficiency; delegation costs context. Before delegating, follow the §7 workflow-selection skills.
+ 

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" role="img" aria-labelledby="t d" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<title id="t">The team: thirteen specialists</title>
+<desc id="d">Agents grouped by job: start a project, design, investigate, build, check, release, and help.</desc>
+<defs><marker id="a91A3BA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#91A3BA"/></marker><marker id="a56C7DC" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#56C7DC"/></marker><marker id="aF5A04A" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#F5A04A"/></marker><marker id="a4CC38A" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4CC38A"/></marker><marker id="aF2656B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#F2656B"/></marker></defs>
+<rect width="1920" height="1080" fill="#1E293B"/>
+<rect width="1920" height="10" fill="#56C7DC"/>
+<text x="100" y="104" font-size="24" font-weight="700" fill="#56C7DC" text-anchor="start" letter-spacing="4">THE TEAM</text>
+<text x="100" y="178" font-size="60" font-weight="700" fill="#FFFFFF" text-anchor="start">Thirteen specialists, not one generalist</text>
+<rect x="100" y="202" width="150" height="6" rx="3" fill="#F5A04A"/>
+<text x="100" y="258" font-size="30" font-weight="400" fill="#C6D2E1" text-anchor="start">Each agent has one job, a short list of tools, and a list of what it must not do.</text>
+<rect x="100" y="320" width="540" height="220" rx="16" fill="#263449" stroke="#3B4C66" stroke-width="2"/>
+<rect x="100" y="340" width="7" height="180" fill="#56C7DC"/>
+<text x="134" y="366" font-size="28" font-weight="700" fill="#56C7DC" text-anchor="start">Start a project</text>
+<rect x="134" y="392" width="330" height="50" rx="25" fill="#1E293B" stroke="#56C7DC" stroke-width="3"/>
+<text x="299.0" y="426" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle">greenfield-interview</text>
+<rect x="134" y="454" width="330" height="50" rx="25" fill="#1E293B" stroke="#56C7DC" stroke-width="3"/>
+<text x="299.0" y="488" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle">brownfield-discovery</text>
+<rect x="690" y="320" width="540" height="220" rx="16" fill="#263449" stroke="#3B4C66" stroke-width="2"/>
+<rect x="690" y="340" width="7" height="180" fill="#56C7DC"/>
+<text x="724" y="366" font-size="28" font-weight="700" fill="#56C7DC" text-anchor="start">Design</text>
+<rect x="724" y="392" width="270" height="50" rx="25" fill="#1E293B" stroke="#56C7DC" stroke-width="3"/>
+<text x="859.0" y="426" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle">architect</text>
+<rect x="1280" y="320" width="540" height="220" rx="16" fill="#263449" stroke="#3B4C66" stroke-width="2"/>
+<rect x="1280" y="340" width="7" height="180" fill="#F5A04A"/>
+<text x="1314" y="366" font-size="28" font-weight="700" fill="#F5A04A" text-anchor="start">Investigate</text>
+<rect x="1314" y="392" width="270" height="50" rx="25" fill="#1E293B" stroke="#F5A04A" stroke-width="3"/>
+<text x="1449.0" y="426" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle">debug-detective</text>
+<rect x="100" y="560" width="1130" height="200" rx="16" fill="#263449" stroke="#3B4C66" stroke-width="2"/>
+<rect x="100" y="580" width="7" height="160" fill="#F5A04A"/>
+<text x="134" y="606" font-size="28" font-weight="700" fill="#F5A04A" text-anchor="start">Build</text>
+<rect x="134" y="624" width="300" height="50" rx="25" fill="#1E293B" stroke="#F5A04A" stroke-width="3"/>
+<text x="284.0" y="658" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle">senior-developer</text>
+<rect x="450" y="624" width="300" height="50" rx="25" fill="#1E293B" stroke="#F5A04A" stroke-width="3"/>
+<text x="600.0" y="658" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle">ai-engineer</text>
+<rect x="766" y="624" width="300" height="50" rx="25" fill="#1E293B" stroke="#F5A04A" stroke-width="3"/>
+<text x="916.0" y="658" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle">data-engineer</text>
+<rect x="134" y="690" width="300" height="50" rx="25" fill="#1E293B" stroke="#F5A04A" stroke-width="3"/>
+<text x="284.0" y="724" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle">data-analyst</text>
+<rect x="450" y="690" width="300" height="50" rx="25" fill="#1E293B" stroke="#F5A04A" stroke-width="3"/>
+<text x="600.0" y="724" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle">data-scientist</text>
+<rect x="1280" y="560" width="540" height="200" rx="16" fill="#263449" stroke="#3B4C66" stroke-width="2"/>
+<rect x="1280" y="580" width="7" height="160" fill="#4CC38A"/>
+<text x="1314" y="606" font-size="28" font-weight="700" fill="#4CC38A" text-anchor="start">Check</text>
+<rect x="1314" y="632" width="270" height="50" rx="25" fill="#1E293B" stroke="#4CC38A" stroke-width="3"/>
+<text x="1449.0" y="666" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle">guardian</text>
+<rect x="100" y="780" width="540" height="170" rx="16" fill="#263449" stroke="#3B4C66" stroke-width="2"/>
+<rect x="100" y="800" width="7" height="130" fill="#4CC38A"/>
+<text x="134" y="826" font-size="28" font-weight="700" fill="#4CC38A" text-anchor="start">Release</text>
+<rect x="134" y="852" width="270" height="50" rx="25" fill="#1E293B" stroke="#4CC38A" stroke-width="3"/>
+<text x="269.0" y="886" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle">release-manager</text>
+<rect x="690" y="780" width="540" height="170" rx="16" fill="#263449" stroke="#3B4C66" stroke-width="2"/>
+<rect x="690" y="800" width="7" height="130" fill="#91A3BA"/>
+<text x="724" y="826" font-size="28" font-weight="700" fill="#C6D2E1" text-anchor="start">Help</text>
+<rect x="724" y="852" width="226" height="50" rx="25" fill="#1E293B" stroke="#91A3BA" stroke-width="3"/>
+<text x="837.0" y="886" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle">prompt-builder</text>
+<rect x="966" y="852" width="226" height="50" rx="25" fill="#1E293B" stroke="#91A3BA" stroke-width="3"/>
+<text x="1079.0" y="886" font-size="23" font-weight="600" fill="#FFFFFF" text-anchor="middle">researcher</text>
+<text x="724" y="500" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="start">Writes the spec, not the code</text>
+<text x="1314" y="500" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="start">Finds the cause before any fix</text>
+<text x="1314" y="728" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="start">Reads and reports. It cannot edit</text>
+<rect x="1280" y="780" width="540" height="170" rx="16" fill="#56C7DC" stroke="#56C7DC" stroke-width="2"/>
+<text x="1314" y="842" font-size="29" font-weight="700" fill="#1E293B" text-anchor="start">You choose who works,</text>
+<text x="1314" y="882" font-size="29" font-weight="700" fill="#1E293B" text-anchor="start">and you approve the result.</text>
+<line x1="100" y1="1000" x2="1820" y2="1000" stroke="#3B4C66" stroke-width="2"/>
+<text x="100" y="1042" font-size="22" font-weight="400" fill="#91A3BA" text-anchor="start">The Agent Guild (TAG) 2.0</text>
+<text x="960" y="1042" font-size="22" font-weight="400" fill="#91A3BA" text-anchor="middle">Go deeper: architecture guide, section 9.2</text>
+<text x="1820" y="1042" font-size="22" font-weight="400" fill="#91A3BA" text-anchor="end">4 / 10</text>
+</svg>

@@ -1,0 +1,18 @@
+.venv/
+.vscode/
+.ruff_cache/
+.pytest_cache/
+.ty_cache/
+__pycache__/
+*.py[cod]
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+.env
+.env.*
+!.env.example
+
+# DS-2 evaluation raw transcripts (synthetic data, large); summaries and scores are committed
+evals/*/results/*/runs/

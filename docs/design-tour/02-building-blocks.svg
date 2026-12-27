@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" role="img" aria-labelledby="t d" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<title id="t">Four building blocks</title>
+<desc id="d">Agent: who does the work. Skill: how it is done well. Instruction: what applies to this file. Hook: what must never slip. The first three are advice, the last is code.</desc>
+<defs><marker id="a91A3BA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#91A3BA"/></marker><marker id="a56C7DC" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#56C7DC"/></marker><marker id="aF5A04A" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#F5A04A"/></marker><marker id="a4CC38A" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4CC38A"/></marker><marker id="aF2656B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#F2656B"/></marker></defs>
+<rect width="1920" height="1080" fill="#1E293B"/>
+<rect width="1920" height="10" fill="#56C7DC"/>
+<text x="100" y="104" font-size="24" font-weight="700" fill="#56C7DC" text-anchor="start" letter-spacing="4">THE BUILDING BLOCKS</text>
+<text x="100" y="178" font-size="60" font-weight="700" fill="#FFFFFF" text-anchor="start">Four kinds of file, four jobs</text>
+<rect x="100" y="202" width="150" height="6" rx="3" fill="#F5A04A"/>
+<text x="100" y="258" font-size="30" font-weight="400" fill="#C6D2E1" text-anchor="start">If you know which question a file answers, you know where a new rule belongs.</text>
+<rect x="100" y="310" width="412" height="440" rx="20" fill="#263449" stroke="#56C7DC" stroke-width="4"/>
+<text x="132" y="378" font-size="44" font-weight="700" fill="#56C7DC" text-anchor="start">Agent</text>
+<text x="132" y="424" font-size="27" font-weight="600" fill="#FFFFFF" text-anchor="start">Who does the work?</text>
+<rect x="124" y="450" width="364" height="54" rx="10" fill="#1E293B" stroke="#3B4C66" stroke-width="2"/>
+<text x="306" y="485" font-size="22" font-weight="400" fill="#C6D2E1" text-anchor="middle" font-family="Consolas, Menlo, 'Courier New', monospace">guardian.agent.md</text>
+<text x="132" y="552" font-size="26" font-weight="400" fill="#C6D2E1" text-anchor="start">A role, with its own tools</text>
+<text x="132" y="590" font-size="26" font-weight="400" fill="#C6D2E1" text-anchor="start">and limits.</text>
+<text x="132" y="628" font-size="26" font-weight="400" fill="#FFFFFF" text-anchor="start"></text>
+<text x="132" y="666" font-size="26" font-weight="400" fill="#FFFFFF" text-anchor="start">&quot;You review the code.</text>
+<text x="132" y="704" font-size="26" font-weight="400" fill="#FFFFFF" text-anchor="start">You cannot edit it.&quot;</text>
+<rect x="536" y="310" width="412" height="440" rx="20" fill="#263449" stroke="#56C7DC" stroke-width="4"/>
+<text x="568" y="378" font-size="44" font-weight="700" fill="#56C7DC" text-anchor="start">Skill</text>
+<text x="568" y="424" font-size="27" font-weight="600" fill="#FFFFFF" text-anchor="start">How is it done well?</text>
+<rect x="560" y="450" width="364" height="54" rx="10" fill="#1E293B" stroke="#3B4C66" stroke-width="2"/>
+<text x="742" y="485" font-size="22" font-weight="400" fill="#C6D2E1" text-anchor="middle" font-family="Consolas, Menlo, 'Courier New', monospace">tdd-standards/SKILL.md</text>
+<text x="568" y="552" font-size="26" font-weight="400" fill="#C6D2E1" text-anchor="start">A method that any agent</text>
+<text x="568" y="590" font-size="26" font-weight="400" fill="#C6D2E1" text-anchor="start">can follow.</text>
+<text x="568" y="628" font-size="26" font-weight="400" fill="#FFFFFF" text-anchor="start"></text>
+<text x="568" y="666" font-size="26" font-weight="400" fill="#FFFFFF" text-anchor="start">&quot;Write the test, and see it</text>
+<text x="568" y="704" font-size="26" font-weight="400" fill="#FFFFFF" text-anchor="start">fail, before the code.&quot;</text>
+<rect x="972" y="310" width="412" height="440" rx="20" fill="#263449" stroke="#56C7DC" stroke-width="4"/>
+<text x="1004" y="378" font-size="44" font-weight="700" fill="#56C7DC" text-anchor="start">Instruction</text>
+<text x="1004" y="424" font-size="27" font-weight="600" fill="#FFFFFF" text-anchor="start">What applies to this file?</text>
+<rect x="996" y="450" width="364" height="54" rx="10" fill="#1E293B" stroke="#3B4C66" stroke-width="2"/>
+<text x="1178" y="485" font-size="22" font-weight="400" fill="#C6D2E1" text-anchor="middle" font-family="Consolas, Menlo, 'Courier New', monospace">testing.instructions.md</text>
+<text x="1004" y="552" font-size="26" font-weight="400" fill="#C6D2E1" text-anchor="start">Rules that load with a</text>
+<text x="1004" y="590" font-size="26" font-weight="400" fill="#C6D2E1" text-anchor="start">type of file.</text>
+<text x="1004" y="628" font-size="26" font-weight="400" fill="#FFFFFF" text-anchor="start"></text>
+<text x="1004" y="666" font-size="26" font-weight="400" fill="#FFFFFF" text-anchor="start">&quot;This is how we write</text>
+<text x="1004" y="704" font-size="26" font-weight="400" fill="#FFFFFF" text-anchor="start">tests here.&quot;</text>
+<rect x="1408" y="310" width="412" height="440" rx="20" fill="#263449" stroke="#F5A04A" stroke-width="4"/>
+<text x="1440" y="378" font-size="44" font-weight="700" fill="#F5A04A" text-anchor="start">Hook</text>
+<text x="1440" y="424" font-size="27" font-weight="600" fill="#FFFFFF" text-anchor="start">What must never slip?</text>
+<rect x="1432" y="450" width="364" height="54" rx="10" fill="#1E293B" stroke="#3B4C66" stroke-width="2"/>
+<text x="1614" y="485" font-size="22" font-weight="400" fill="#C6D2E1" text-anchor="middle" font-family="Consolas, Menlo, 'Courier New', monospace">command-guard.ps1</text>
+<text x="1440" y="552" font-size="26" font-weight="400" fill="#C6D2E1" text-anchor="start">A small program that runs</text>
+<text x="1440" y="590" font-size="26" font-weight="400" fill="#C6D2E1" text-anchor="start">around a tool call.</text>
+<text x="1440" y="628" font-size="26" font-weight="400" fill="#FFFFFF" text-anchor="start"></text>
+<text x="1440" y="666" font-size="26" font-weight="400" fill="#FFFFFF" text-anchor="start">It does not ask Copilot to</text>
+<text x="1440" y="704" font-size="26" font-weight="400" fill="#FFFFFF" text-anchor="start">behave. It refuses.</text>
+<path d="M100 775 L100 795 L1384 795 L1384 775" fill="none" stroke="#56C7DC" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1408 775 L1408 795 L1820 795 L1820 775" fill="none" stroke="#F5A04A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="742" y="842" font-size="36" font-weight="700" fill="#56C7DC" text-anchor="middle">Advice</text>
+<text x="742" y="884" font-size="26" font-weight="400" fill="#C6D2E1" text-anchor="middle">Copilot reads it, and usually follows it. Good for judgment.</text>
+<text x="1614" y="842" font-size="36" font-weight="700" fill="#F5A04A" text-anchor="middle">Code</text>
+<text x="1614" y="884" font-size="26" font-weight="400" fill="#C6D2E1" text-anchor="middle">It does not forget. Good for limits.</text>
+<text x="960" y="955" font-size="28" font-weight="600" fill="#FFFFFF" text-anchor="middle">Start with advice. Move a rule into code when advice has failed twice.</text>
+<line x1="100" y1="1000" x2="1820" y2="1000" stroke="#3B4C66" stroke-width="2"/>
+<text x="100" y="1042" font-size="22" font-weight="400" fill="#91A3BA" text-anchor="start">TAG 2.0 design tour</text>
+<text x="960" y="1042" font-size="22" font-weight="400" fill="#91A3BA" text-anchor="middle">Go deeper: architecture guide, section 9.1</text>
+<text x="1820" y="1042" font-size="22" font-weight="400" fill="#91A3BA" text-anchor="end">2 / 13</text>
+</svg>

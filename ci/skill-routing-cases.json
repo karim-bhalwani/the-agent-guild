@@ -1,0 +1,473 @@
+{
+  "defaults": {
+    "collision_error": 0.9,
+    "collision_warning": 0.72,
+    "minimum_case_coverage_percent": 60,
+    "minimum_rank1_percent": 95,
+    "top_k": 3
+  },
+  "schema_version": 1,
+  "skills": [
+    {
+      "negative_prompts": [
+        {
+          "owner": "data-narrative",
+          "prompt": "Produce an evidence-grounded Markdown report from this dataset."
+        },
+        {
+          "owner": "brainstorming",
+          "prompt": "Explore fuzzy product ideas and identify non-goals before deciding what to build."
+        },
+        {
+          "owner": "data-narrative",
+          "prompt": "Analyze this dataset and produce an evidence-grounded report."
+        }
+      ],
+      "positive_prompts": [
+        "Draft a decision brief outline with options and evidence needed.",
+        "Create an unverified executive decision outline before research.",
+        "Sketch a decision brief with assumptions and unanswered questions.",
+        "Use decision-brief to outline options for leadership.",
+        "Leadership needs an unverified decision outline before we research the alternatives."
+      ],
+      "skill_name": "decision-brief"
+    },
+    {
+      "negative_prompts": [
+        {
+          "owner": "context-engineer",
+          "prompt": "Create the repository Construct and tiered context files."
+        },
+        {
+          "owner": "guardian",
+          "prompt": "Review this pull request for correctness and security."
+        },
+        {
+          "owner": "guardian",
+          "prompt": "Review this source code change for bugs and security issues."
+        }
+      ],
+      "positive_prompts": [
+        "Check whether these design documents have drifted from the current implementation.",
+        "Compare the README with the source code and report documentation drift.",
+        "Audit the existing specifications against current behavior for inconsistencies.",
+        "Use documentation-drift to check the README against the current source.",
+        "Before release, check whether this README and implementation still agree."
+      ],
+      "skill_name": "documentation-drift"
+    },
+    {
+      "negative_prompts": [
+        {
+          "owner": "brainstorming",
+          "prompt": "Help me explore several possible product ideas before deciding what to build."
+        },
+        {
+          "owner": "concise-planning",
+          "prompt": "Turn this approved design into an ordered implementation checklist."
+        },
+        {
+          "owner": "implementer",
+          "prompt": "Write the code for the endpoints already defined in SPEC.md."
+        }
+      ],
+      "positive_prompts": [
+        "Design the module boundaries and API contracts for this service.",
+        "Write a formal architecture specification with data models.",
+        "Revise SPEC.md to define the public interfaces.",
+        "Decide which module owns each responsibility and document the interface contracts."
+      ],
+      "skill_name": "architect"
+    },
+    {
+      "negative_prompts": [
+        {
+          "owner": "architect",
+          "prompt": "Write the formal SPEC.md and define API contracts."
+        },
+        {
+          "owner": "implementer",
+          "prompt": "Implement this already approved feature."
+        }
+      ],
+      "positive_prompts": [
+        "Explore alternatives for this fuzzy product idea.",
+        "Help frame the user problem and test assumptions before design.",
+        "I need to decide what to build and identify non-goals."
+      ],
+      "skill_name": "brainstorming"
+    },
+    {
+      "negative_prompts": [
+        {
+          "owner": "architect",
+          "prompt": "Define module boundaries and write an architectural specification."
+        },
+        {
+          "owner": "subagent-execution",
+          "prompt": "Dispatch this approved multi-task plan to several agents."
+        }
+      ],
+      "positive_prompts": [
+        "Turn this approved design into an atomic ordered checklist.",
+        "Sequence tasks and write an ordered implementation plan.",
+        "Write a concise implementation plan from the approved design."
+      ],
+      "skill_name": "concise-planning"
+    },
+    {
+      "negative_prompts": [
+        {
+          "owner": "guardian",
+          "prompt": "Review this pull request for correctness and security."
+        },
+        {
+          "owner": "systematic-debugging",
+          "prompt": "Investigate this unknown runtime failure and determine its root cause."
+        }
+      ],
+      "positive_prompts": [
+        "Implement this approved feature and add tests.",
+        "Fix this understood bug in the existing code.",
+        "Refactor this module while preserving behavior."
+      ],
+      "skill_name": "implementer"
+    },
+    {
+      "negative_prompts": [
+        {
+          "owner": "implementer",
+          "prompt": "Implement this approved feature, fix its bug, and add tests."
+        },
+        {
+          "owner": "owasp-security-assessment",
+          "prompt": "Threat model this agent system against the OWASP taxonomy."
+        },
+        {
+          "owner": "systematic-debugging",
+          "prompt": "Find the root cause of this failing test before any fix."
+        }
+      ],
+      "positive_prompts": [
+        "Review this code for bugs and quality risks.",
+        "Audit the pull request and propose a test strategy.",
+        "Profile this implementation and assess its performance.",
+        "Do a security audit of this code change and rate each finding by severity."
+      ],
+      "skill_name": "guardian"
+    },
+    {
+      "negative_prompts": [
+        {
+          "owner": "guardian",
+          "prompt": "Perform a general code review without a specific failure."
+        },
+        {
+          "owner": "performance-hints",
+          "prompt": "Estimate the latency budget for this proposed design."
+        }
+      ],
+      "positive_prompts": [
+        "Investigate this unexpected runtime error and find the root cause.",
+        "Investigate this pipeline failure and unexpected runtime behavior.",
+        "Trace why this service returns a 500 error."
+      ],
+      "skill_name": "systematic-debugging"
+    },
+    {
+      "negative_prompts": [
+        {
+          "owner": "guardian",
+          "prompt": "Perform a code review with a test strategy and performance check."
+        },
+        {
+          "owner": "llm-app-patterns",
+          "prompt": "Design a production RAG pipeline and evaluation strategy."
+        }
+      ],
+      "positive_prompts": [
+        "Assess this agent system against the OWASP taxonomy.",
+        "Threat model the security of this MCP integration.",
+        "Perform an evidence-driven GenAI security assessment."
+      ],
+      "skill_name": "owasp-security-assessment"
+    },
+    {
+      "negative_prompts": [
+        {
+          "owner": "task-routing",
+          "prompt": "Decide whether this task should be delegated or done directly."
+        },
+        {
+          "owner": "concise-planning",
+          "prompt": "Write the implementation checklist for this approved design."
+        }
+      ],
+      "positive_prompts": [
+        "Execute this approved plan by dispatching its independent tasks.",
+        "Orchestrate these planned tasks with isolated subagent contexts.",
+        "Run this multi-task plan through delegated agents and review their results."
+      ],
+      "skill_name": "subagent-execution"
+    },
+    {
+      "negative_prompts": [
+        {
+          "owner": "subagent-execution",
+          "prompt": "Execute this approved plan with multiple subagents."
+        },
+        {
+          "owner": "concise-planning",
+          "prompt": "Create a dependency-ordered implementation checklist."
+        }
+      ],
+      "positive_prompts": [
+        "Should I delegate this task or handle it directly?",
+        "Evaluate whether subagent coordination is worth the cost.",
+        "Choose an agent for this task using delegation checks."
+      ],
+      "skill_name": "task-routing"
+    },
+    {
+      "negative_prompts": [
+        {
+          "owner": "guardian",
+          "prompt": "Profile the completed code and review its performance defects."
+        },
+        {
+          "owner": "systematic-debugging",
+          "prompt": "Find the root cause of this unexpected latency regression."
+        }
+      ],
+      "positive_prompts": [
+        "Set latency, throughput, and cost targets for this specification.",
+        "Give performance guidance for throughput and cost targets.",
+        "Help make this proposed code faster before implementation."
+      ],
+      "skill_name": "performance-hints"
+    },
+    {
+      "negative_prompts": [
+        {
+          "owner": "data-engineering",
+          "prompt": "Build a PySpark ETL pipeline that writes a Medallion lakehouse."
+        },
+        {
+          "owner": "data-science",
+          "prompt": "Design an A/B experiment and interpret the hypothesis test."
+        },
+        {
+          "owner": "data-narrative",
+          "prompt": "Turn these query results into a cited report with provenance."
+        }
+      ],
+      "positive_prompts": [
+        "Write and optimize a T-SQL query for Azure SQL.",
+        "Explore this SQL Server schema and explain its Data Vault tables.",
+        "Tune this slow SQL query and recommend indexes.",
+        "Explain this SQL execution plan and why the query scans the whole table.",
+        "Two reports show different totals for the same metric. Reconcile the numbers and explain the gap."
+      ],
+      "skill_name": "data-analyst"
+    },
+    {
+      "negative_prompts": [
+        {
+          "owner": "data-analyst",
+          "prompt": "Write an ad-hoc T-SQL query for this Azure SQL database."
+        },
+        {
+          "owner": "ops",
+          "prompt": "Create a GitHub Actions CI pipeline and Docker deployment."
+        }
+      ],
+      "positive_prompts": [
+        "Build a PySpark ETL pipeline using a Medallion architecture.",
+        "Create dbt transformations and data quality checks.",
+        "Tune this Spark lakehouse pipeline for better performance."
+      ],
+      "skill_name": "data-engineering"
+    },
+    {
+      "negative_prompts": [
+        {
+          "owner": "data-analyst",
+          "prompt": "Optimize this SQL Server query and inspect its execution plan."
+        },
+        {
+          "owner": "data-narrative",
+          "prompt": "Turn this dataset into a cited Markdown report with provenance."
+        }
+      ],
+      "positive_prompts": [
+        "Perform EDA and hypothesis tests on this dataset.",
+        "Build and interpret an XGBoost forecasting model.",
+        "Design an A/B test and evaluate the hypothesis."
+      ],
+      "skill_name": "data-science"
+    },
+    {
+      "negative_prompts": [
+        {
+          "owner": "prompt-library",
+          "prompt": "Give me a reusable copy-ready prompt template for code review."
+        },
+        {
+          "owner": "owasp-security-assessment",
+          "prompt": "Threat model this MCP agent system against the OWASP taxonomy."
+        }
+      ],
+      "positive_prompts": [
+        "Design a production RAG pipeline with evaluation and caching.",
+        "Create an LLM agent architecture with tools and fallbacks.",
+        "Plan the LLMOps lifecycle for this generative AI application."
+      ],
+      "skill_name": "llm-app-patterns"
+    },
+    {
+      "negative_prompts": [
+        {
+          "owner": "llm-app-patterns",
+          "prompt": "Design a production RAG architecture with agents and evaluation."
+        },
+        {
+          "owner": "brainstorming",
+          "prompt": "Explore several product ideas before deciding what to build."
+        }
+      ],
+      "positive_prompts": [
+        "Give me a copy-ready prompt template for a code reviewer.",
+        "Find and adapt a reusable prompt for long-running agent work.",
+        "Show a role-based prompt template for a technical writer."
+      ],
+      "skill_name": "prompt-library"
+    },
+    {
+      "negative_prompts": [
+        {
+          "owner": "llm-mem",
+          "prompt": "Ingest these sources into a durable curated project knowledge mem."
+        },
+        {
+          "owner": "architect",
+          "prompt": "Design the service modules and public API contracts."
+        }
+      ],
+      "positive_prompts": [
+        "Create the Construct (project context files) for this existing repository.",
+        "Set up tiered project context and decision records.",
+        "Audit and refresh the repository context files."
+      ],
+      "skill_name": "context-engineer"
+    },
+    {
+      "negative_prompts": [
+        {
+          "owner": "context-engineer",
+          "prompt": "Create the repository Construct and tiered context files."
+        },
+        {
+          "owner": "llm-app-patterns",
+          "prompt": "Design a RAG application with agents and evaluation."
+        }
+      ],
+      "positive_prompts": [
+        "Ingest these sources into the project's durable knowledge mem.",
+        "Query the curated project mem for prior decisions.",
+        "Lint the LLM mem and report uncovered source material."
+      ],
+      "skill_name": "llm-mem"
+    },
+    {
+      "negative_prompts": [
+        {
+          "owner": "data-engineering",
+          "prompt": "Build an Airflow DAG for this PySpark data pipeline."
+        },
+        {
+          "owner": "architect",
+          "prompt": "Author SPEC.md with module boundaries and public API contracts."
+        }
+      ],
+      "positive_prompts": [
+        "Create a GitHub Actions CI/CD workflow.",
+        "Package this service in Docker and automate its deployment.",
+        "Build deployment automation with infrastructure as code and release workflows."
+      ],
+      "skill_name": "ops"
+    },
+    {
+      "negative_prompts": [
+        {
+          "owner": "data-science",
+          "prompt": "Run exploratory analysis and build a forecasting model."
+        },
+        {
+          "owner": "data-analyst",
+          "prompt": "Write a T-SQL query for this Azure SQL schema."
+        }
+      ],
+      "positive_prompts": [
+        "Turn this dataset into an evidence-grounded Markdown report.",
+        "Create report.md with every claim traced to code or sources.",
+        "Build an auditable dataset-to-report deliverable with report.md and inspector.json."
+      ],
+      "skill_name": "data-narrative"
+    },
+    {
+      "negative_prompts": [
+        {
+          "owner": "guardian",
+          "prompt": "Review this pull request for correctness and security."
+        },
+        {
+          "owner": "systematic-debugging",
+          "prompt": "Investigate this unknown runtime failure and determine its root cause."
+        }
+      ],
+      "positive_prompts": [
+        "Write a failing test first for this acceptance criterion and record Red, Green, Blue evidence.",
+        "Which native test runner should run the Red/Green/Blue cycle for this Pester or pytest suite?",
+        "Check these test changes for anti-gaming such as weakened assertions or skipped tests."
+      ],
+      "skill_name": "tdd-standards"
+    },
+    {
+      "negative_prompts": [
+        {
+          "owner": "prompt-library",
+          "prompt": "Give me a reusable prompt template for a code review role."
+        },
+        {
+          "owner": "context-engineer",
+          "prompt": "Set up the project context files and AGENTS.md for this repository."
+        }
+      ],
+      "positive_prompts": [
+        "Create a new agent skill with a SKILL.md and references folder.",
+        "My skill keeps loading for the wrong requests, fix its description and trigger wording.",
+        "Should this guidance be an instruction file, a custom agent, or a skill?"
+      ],
+      "skill_name": "skill-authoring"
+    },
+    {
+      "negative_prompts": [
+        {
+          "owner": "systematic-debugging",
+          "prompt": "Find the root cause of this failing test before proposing a fix."
+        },
+        {
+          "owner": "skill-authoring",
+          "prompt": "My skill keeps loading for the wrong requests, fix its description and trigger wording."
+        }
+      ],
+      "positive_prompts": [
+        "Use evolve to fix a problem that keeps coming back.",
+        "Which Evolve card is worth fixing first?",
+        "Did my accepted Evolve change help?",
+        "Undo the Evolve change for view/file-missing."
+      ],
+      "skill_name": "evolve"
+    }
+  ]
+}

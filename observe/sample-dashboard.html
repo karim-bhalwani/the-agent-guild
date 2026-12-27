@@ -1,0 +1,1297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TAG Dashboard</title>
+<style>
+:root { color-scheme: light dark; --bg: #f6f8fa; --panel: #fff; --text: #1f2328; --muted: #57606a; --border: #8c959f; --accent: #0550ae; --stripe: #f6f8fa; --track: #d0d7de; }
+@media (prefers-color-scheme: dark) { :root { --bg: #0d1117; --panel: #161b22; --text: #e6edf3; --muted: #b1bac4; --border: #6e7681; --accent: #79c0ff; --stripe: #21262d; --track: #484f58; } }
+* { box-sizing: border-box; }
+body { max-width: 1180px; margin: 0 auto; padding: 1rem; font-family: system-ui, sans-serif; line-height: 1.5; color: var(--text); background: var(--bg); }
+header, section, footer { margin-bottom: 1.5rem; }
+header { padding: 1rem 1.25rem; border: 1px solid var(--border); border-radius: .5rem; background: var(--panel); }
+h1 { margin: 0 0 .4rem; font-size: clamp(1.5rem, 3vw, 2rem); }
+h2 { margin: 0 0 .75rem; font-size: 1.25rem; }
+.meta { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; color: var(--muted); }
+.meta p { margin: 0; }
+.subtitle { margin: 0 0 .5rem; font-size: 1.1rem; }
+nav { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.25rem; }
+nav a { display: inline-flex; align-items: center; min-height: 2.25rem; padding: .25rem .75rem; border: 1px solid var(--border); border-radius: 2rem; color: var(--accent); background: var(--panel); }
+a:focus-visible, .table-wrap:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+#attention { padding: 1rem 1.25rem; border: 1px solid var(--border); border-left: .3rem solid var(--accent); border-radius: .5rem; background: var(--panel); }
+#attention h2 { margin-bottom: .4rem; }
+#attention p { margin: 0; }
+.attention-list { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin: 0; padding: 0; list-style: none; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); gap: 1rem; }
+.card { border: 1px solid var(--border); border-radius: .5rem; padding: 1rem; background: var(--panel); }
+.card h3 { margin: 0; }
+.card p { margin: .5rem 0; }
+.card h4 { margin: .75rem 0 0; color: var(--muted); }
+.card h4 + dl { margin-top: .25rem; }
+.badge { border-radius: 1rem; display: inline-block; font-weight: 600; padding: .2rem .65rem; }
+.status-healthy { background: #d7f0dd; color: #14532d; }
+.status-warning, .status-changed { background: #fff0c2; color: #713f12; }
+.status-critical, .status-missing { background: #fbd8d8; color: #7f1d1d; }
+.status-unknown, .status-off { background: #e8eaed; color: #3c4043; }
+dl { display: grid; grid-template-columns: 1fr auto; gap: .35rem 1rem; margin: .75rem 0 0; }
+dd { margin: 0; font-variant-numeric: tabular-nums; }
+.table-wrap { max-width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: .5rem; background: var(--panel); }
+table { border-collapse: collapse; width: 100%; min-width: 44rem; }
+th, td { border-bottom: 1px solid var(--border); padding: .5rem; text-align: left; vertical-align: top; }
+tbody tr:nth-child(even) { background: var(--stripe); }
+.bar { background: var(--track); height: .55rem; margin-top: .3rem; min-width: 4rem; }
+.bar > div { background: var(--accent); height: 100%; }
+code { overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header>
+<h1>TAG Dashboard</h1>
+<p class="subtitle">Observability, Safeguards, and Evolution</p>
+<div class="meta">
+<p>TAG version: 2.0</p>
+<p>Collection: on</p>
+<p>Usage recording: on</p>
+<p>Window: 7 days</p>
+<p>2 malformed lines skipped</p>
+<p>Generated 2026-12-25T13:38:39.9185823Z. Refresh: run <code>tag-observe.ps1 dashboard</code>.</p>
+</div>
+</header>
+<nav aria-label="Dashboard sections"><a href="#evolve">Evolve</a><a href="#history">History: 30, 60, 90 days</a><a href="#components">Components</a><a href="#usage">Usage</a><a href="#not-seen">Not seen</a><a href="#hook-health">Hook health</a><a href="#guard-decisions">Guard decisions</a><a href="#mcp-decisions">Data privacy server</a><a href="#daily-trend-section">Daily trend</a><a href="#latest-events">Latest events</a></nav>
+<section id="attention" aria-labelledby="attention-heading">
+<h2 id="attention-heading">Needs attention</h2>
+<ul class="attention-list">
+<li>session-start <span class="badge status-unknown">unknown</span></li>
+<li>file-advisors <span class="badge status-warning">warning</span></li>
+<li>instruction sql-standards <span class="badge status-changed">changed</span></li>
+</ul>
+</section>
+<section id="evolve" aria-labelledby="evolve-heading">
+<h2 id="evolve-heading">Problems that come back (Evolve)</h2>
+<h3>Ready: seen on 3 or more days in the last 30</h3><div class="cards">
+<article class="card"><p><strong>Copilot tried to open a file that does not exist, in a folder that does.</strong></p><p><code>view/file-missing</code></p>
+<dl><dt>Days per project</dt><dd>web-app: 4, reports: 2</dd>
+<dt>Suggested scope</dt><dd>all projects</dd><dt>Days 1-30</dt><dd>6 days, 7 records</dd><dt>Days 31-60</dt><dd>2 days</dd><dt>Days 61-90</dt><dd>1 day</dd></dl>
+<p>Help with a fix: type <code>/evolve view/file-missing</code> in Copilot</p><p>Changed something? <code>tag-evolve.ps1 accept view/file-missing</code></p><p>Not useful? <code>tag-evolve.ps1 dismiss view/file-missing</code></p></article>
+<article class="card"><p><strong>Ruff found F401 in a changed Python file.</strong></p><p><code>ruff/F401</code></p>
+<dl><dt>Days per project</dt><dd>reports: 3, data-jobs: 1</dd>
+<dt>Suggested scope</dt><dd>the reports project</dd><dt>Days 1-30</dt><dd>4 days, 5 records</dd><dt>Days 31-60</dt><dd>1 day</dd><dt>Days 61-90</dt><dd>0 days</dd></dl>
+<p>Help with a fix: type <code>/evolve ruff/F401</code> in Copilot</p><p>Changed something? <code>tag-evolve.ps1 accept ruff/F401</code></p><p>Not useful? <code>tag-evolve.ps1 dismiss ruff/F401</code></p></article>
+<article class="card"><p><strong>The check that you registered for this project failed when Copilot wanted to stop.</strong></p><p><code>gate/check-failed</code></p>
+<dl><dt>Days per project</dt><dd>web-app: 3</dd>
+<dt>Suggested scope</dt><dd>the web-app project</dd><dt>Days 1-30</dt><dd>3 days, 3 records</dd><dt>Days 31-60</dt><dd>0 days</dd><dt>Days 61-90</dt><dd>0 days</dd></dl>
+<p>Help with a fix: type <code>/evolve gate/check-failed</code> in Copilot</p><p>Changed something? <code>tag-evolve.ps1 accept gate/check-failed -Name web-app</code></p><p>Not useful? <code>tag-evolve.ps1 dismiss gate/check-failed -Name web-app</code></p></article>
+</div>
+<h3>Watching: seen on 1 or 2 days</h3><ul>
+<li><code>apply_patch/failed</code>: 2 days. Applying a patch failed.</li>
+<li><code>check/local-links</code>: 1 day. A changed Markdown file had a link to a file that does not exist.</li>
+</ul>
+<h3>Accepted: before and after your change</h3><ul>
+<li><code>ruff/E722</code>: better; before: 5 of 12 active days; after: 1 of 10. Scope: Python files, accepted 2026-12-13.</li>
+</ul><p>A result is a hint, not proof.</p>
+<p>Seen often does not mean important.</p>
+</section>
+<section id="history" aria-labelledby="history-heading">
+<h2 id="history-heading">History: the last 30, 60, and 90 days</h2>
+<p>Three blocks of 30 days (UTC), newest first, whatever the window is. No data means that nothing was recorded, or that the records are already deleted.</p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="History table"><table>
+<thead><tr><th scope="col">Measure</th><th scope="col">Days 1-30</th><th scope="col">Days 31-60</th><th scope="col">Days 61-90</th></tr></thead><tbody>
+<tr><th scope="row">Hook health, days with records</th><td>7</td><td>17</td><td>11</td></tr>
+<tr><th scope="row">Hook health, session-start</th><td>12 events, 0 errors</td><td>48 events, 0 errors</td><td>24 events, 0 errors</td></tr>
+<tr><th scope="row">Hook health, file-advisors</th><td>100 events, 3 errors</td><td>55 events, 4 errors</td><td>35 events, 2 errors</td></tr>
+<tr><th scope="row">Hook health, db-call-guard</th><td>60 events, 0 errors, 6 denied</td><td>26 events, 0 errors, 3 denied</td><td>22 events, 0 errors, 3 denied</td></tr>
+<tr><th scope="row">Hook health, secret-redactor</th><td>40 events, 0 errors, 3 redacted</td><td>27 events, 0 errors, 0 redacted</td><td>21 events, 0 errors, 0 redacted</td></tr>
+<tr><th scope="row">Hook health, command-guard</th><td>35 events, 0 errors, 2 denied</td><td>27 events, 0 errors, 0 denied</td><td>21 events, 0 errors, 0 denied</td></tr>
+<tr><th scope="row">Hook health, stop-gate</th><td>0 events, 0 errors, 0 blocked</td><td>0 events, 0 errors, 0 blocked</td><td>0 events, 0 errors, 0 blocked</td></tr>
+<tr><th scope="row">Hook health, host-error</th><td>0 events, 0 errors</td><td>0 events, 0 errors</td><td>0 events, 0 errors</td></tr>
+<tr><th scope="row">Usage, days with records</th><td>7</td><td>4</td><td>2</td></tr>
+<tr><th scope="row">Usage, agent starts</th><td>10</td><td>4</td><td>2</td></tr>
+<tr><th scope="row">Usage, skill calls</th><td>22</td><td>8</td><td>4</td></tr>
+<tr><th scope="row">Usage, skill file reads</th><td>21</td><td>10</td><td>5</td></tr>
+<tr><th scope="row">Usage, MCP tool calls</th><td>18</td><td>4</td><td>2</td></tr>
+<tr><th scope="row">Data privacy server, days with records</th><td>2</td><td>1</td><td>2</td></tr>
+<tr><th scope="row">Data privacy server, calls</th><td>19 allowed, 3 refused</td><td>2 allowed, 1 refused</td><td>4 allowed, 2 refused</td></tr>
+<tr><th scope="row">Evolve, days with records</th><td>20</td><td>3</td><td>2</td></tr>
+<tr><th scope="row">Evolve, view/file-missing</th><td>6 days</td><td>2 days</td><td>1 day</td></tr>
+<tr><th scope="row">Evolve, ruff/E722</th><td>6 days</td><td>0 days</td><td>0 days</td></tr>
+<tr><th scope="row">Evolve, ruff/F401</th><td>4 days</td><td>1 day</td><td>0 days</td></tr>
+<tr><th scope="row">Evolve, gate/check-failed in web-app</th><td>3 days</td><td>0 days</td><td>0 days</td></tr>
+<tr><th scope="row">Evolve, apply_patch/failed</th><td>2 days</td><td>0 days</td><td>0 days</td></tr>
+<tr><th scope="row">Evolve, check/local-links</th><td>1 day</td><td>0 days</td><td>1 day</td></tr>
+</tbody></table></div>
+</section>
+<section id="components" aria-labelledby="components-heading">
+<h2 id="components-heading">Components</h2>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Components table">
+<table id="components-table">
+<thead><tr><th scope="col">Component</th><th scope="col">Recorded</th><th scope="col">ok</th><th scope="col">changed</th><th scope="col">missing</th><th scope="col">unknown</th><th scope="col">Seen in the window</th></tr></thead><tbody>
+<tr><th scope="row">Agents</th><td>13</td><td>13</td><td>0</td><td>0</td><td>0</td><td>2</td></tr>
+<tr><th scope="row">Skills</th><td>28</td><td>28</td><td>0</td><td>0</td><td>0</td><td>4</td></tr>
+<tr><th scope="row">Instructions</th><td>17</td><td>16</td><td>1</td><td>0</td><td>0</td><td>loading not observable</td></tr>
+<tr><th scope="row">Hooks</th><td>8</td><td>8</td><td>0</td><td>0</td><td>0</td><td>see hook health</td></tr>
+<tr><th scope="row">MCP server</th><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><th scope="row">Shared files</th><td>2</td><td>2</td><td>0</td><td>0</td><td>0</td><td>not applicable</td></tr>
+</tbody></table></div>
+<p>Files not from TAG: 0. The file columns compare the installed files with the record written at install time. That check does not show whether a component was used; the last column does, when usage recording is on.</p>
+</section>
+<section id="usage" aria-labelledby="usage-heading">
+<h2 id="usage-heading">Usage</h2>
+<p>Usage recording is on. Since: 2026-10-06T13:38:37.5825616Z.</p>
+<h3>Agents started as subagents</h3>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Agents started as subagents usage table"><table>
+<thead><tr><th scope="col">Name</th><th scope="col">Starts</th><th scope="col">Last seen (UTC)</th></tr></thead><tbody>
+<tr><th scope="row">guardian</th><td>6</td><td>2026-12-24 01:55</td></tr>
+<tr><th scope="row">researcher</th><td>4</td><td>2026-12-23 16:13</td></tr>
+</tbody></table></div>
+<h3>Skills</h3>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Skills usage table"><table>
+<thead><tr><th scope="col">Name</th><th scope="col">Calls</th><th scope="col">Failed calls</th><th scope="col">File reads</th><th scope="col">Last seen (UTC)</th></tr></thead><tbody>
+<tr><th scope="row">tdd-standards</th><td>0</td><td>0</td><td>18</td><td>2026-12-22 06:16</td></tr>
+<tr><th scope="row">implementer</th><td>14</td><td>0</td><td>3</td><td>2026-12-23 09:45</td></tr>
+<tr><th scope="row">architect</th><td>5</td><td>0</td><td>0</td><td>2026-12-21 01:10</td></tr>
+<tr><th scope="row">systematic-debugging</th><td>3</td><td>1</td><td>0</td><td>2026-12-20 17:05</td></tr>
+</tbody></table></div>
+<h3>MCP tools</h3>
+<div class="table-wrap" role="region" tabindex="0" aria-label="MCP tools usage table"><table>
+<thead><tr><th scope="col">Name</th><th scope="col">Calls</th><th scope="col">Failed calls</th><th scope="col">Last seen (UTC)</th></tr></thead><tbody>
+<tr><th scope="row">check_query</th><td>11</td><td>2</td><td>2026-12-25 12:56</td></tr>
+<tr><th scope="row">list_tables</th><td>7</td><td>0</td><td>2026-12-20 12:14</td></tr>
+</tbody></table></div>
+<p>Agents you pick yourself are not counted, only agents started as subagents. Copilot does not tell hooks when an instruction is applied. One use of a skill can cause several file reads. Usage does not show whether a component helped.</p>
+</section>
+<section id="not-seen" aria-labelledby="not-seen-heading">
+<h2 id="not-seen-heading">Not seen</h2>
+<p>Not seen does not mean not needed. These have no record in the last 7 days.</p>
+<h3>Agents (11)</h3>
+<ul class="attention-list"><li>ai-engineer</li><li>architect</li><li>brownfield-discovery</li><li>data-analyst</li><li>data-engineer</li><li>data-scientist</li><li>debug-detective</li><li>greenfield-interview</li><li>prompt-builder</li><li>release-manager</li><li>senior-developer</li></ul>
+<h3>Skills (24)</h3>
+<ul class="attention-list"><li>brainstorming</li><li>concise-planning</li><li>context-engineer</li><li>core-guidance</li><li>data-analyst</li><li>data-deprecation-analysis</li><li>data-engineering</li><li>data-narrative</li><li>data-science</li><li>decision-brief</li><li>documentation-drift</li><li>evolve</li><li>excalidraw-diagram</li><li>guardian</li><li>llm-app-patterns</li><li>llm-mem</li><li>ops</li><li>owasp-security-assessment</li><li>performance-hints</li><li>prompt-library</li><li>security-boundaries</li><li>skill-authoring</li><li>subagent-execution</li><li>task-routing</li></ul>
+</section>
+<section id="hook-health" aria-labelledby="hooks-heading">
+<h2 id="hooks-heading">Hook health</h2>
+<div class="cards">
+<article class="card" data-hook="session-start">
+<h3>session-start</h3>
+<p><span class="badge status-unknown">unknown</span></p>
+<dl>
+<dt>Events</dt><dd data-metric="events">12</dd>
+<dt>Observed error rate</dt><dd><span data-metric="error-rate">0.0</span>%</dd>
+<dt>Median</dt><dd><span data-metric="median">90</span> ms</dd>
+<dt>p95</dt><dd><span data-metric="p95">106</span> ms</dd>
+<dt>Max</dt><dd><span data-metric="max">106</span> ms / 5000 ms</dd>
+<dt>Timing samples</dt><dd data-metric="samples">12</dd>
+</dl>
+</article>
+<article class="card" data-hook="file-advisors">
+<h3>file-advisors</h3>
+<p><span class="badge status-warning">warning</span></p>
+<dl>
+<dt>Events</dt><dd data-metric="events">100</dd>
+<dt>Observed error rate</dt><dd><span data-metric="error-rate">3.0</span>%</dd>
+<dt>Median</dt><dd><span data-metric="median">209</span> ms</dd>
+<dt>p95</dt><dd><span data-metric="p95">288</span> ms</dd>
+<dt>Max</dt><dd><span data-metric="max">299</span> ms / 5000 ms</dd>
+<dt>Timing samples</dt><dd data-metric="samples">100</dd>
+</dl>
+</article>
+<article class="card" data-hook="db-call-guard">
+<h3>db-call-guard</h3>
+<p><span class="badge status-healthy">healthy</span></p>
+<dl>
+<dt>Events</dt><dd data-metric="events">60</dd>
+<dt>Observed error rate</dt><dd><span data-metric="error-rate">0.0</span>%</dd>
+<dt>Median</dt><dd><span data-metric="median">110</span> ms</dd>
+<dt>p95</dt><dd><span data-metric="p95">136</span> ms</dd>
+<dt>Max</dt><dd><span data-metric="max">139</span> ms / 5000 ms</dd>
+<dt>Timing samples</dt><dd data-metric="samples">60</dd>
+</dl>
+</article>
+<article class="card" data-hook="secret-redactor">
+<h3>secret-redactor</h3>
+<p><span class="badge status-healthy">healthy</span></p>
+<dl>
+<dt>Events</dt><dd data-metric="events">40</dd>
+<dt>Observed error rate</dt><dd><span data-metric="error-rate">0.0</span>%</dd>
+<dt>Median</dt><dd><span data-metric="median">123</span> ms</dd>
+<dt>p95</dt><dd><span data-metric="p95">155</span> ms</dd>
+<dt>Max</dt><dd><span data-metric="max">158</span> ms / 5000 ms</dd>
+<dt>Timing samples</dt><dd data-metric="samples">40</dd>
+</dl>
+</article>
+<article class="card" data-hook="command-guard">
+<h3>command-guard</h3>
+<p><span class="badge status-healthy">healthy</span></p>
+<dl>
+<dt>Events</dt><dd data-metric="events">35</dd>
+<dt>Observed error rate</dt><dd><span data-metric="error-rate">0.0</span>%</dd>
+<dt>Median</dt><dd><span data-metric="median">127</span> ms</dd>
+<dt>p95</dt><dd><span data-metric="p95">153</span> ms</dd>
+<dt>Max</dt><dd><span data-metric="max">154</span> ms / 5000 ms</dd>
+<dt>Timing samples</dt><dd data-metric="samples">35</dd>
+</dl>
+</article>
+<article class="card" data-hook="stop-gate">
+<h3>stop-gate</h3>
+<p><span class="badge status-off">off</span></p>
+<dl>
+<dt>Events</dt><dd data-metric="events">0</dd>
+<dt>Observed error rate</dt><dd><span data-metric="error-rate">0.0</span>%</dd>
+<dt>Median</dt><dd><span data-metric="median">0</span> ms</dd>
+<dt>p95</dt><dd><span data-metric="p95">0</span> ms</dd>
+<dt>Max</dt><dd><span data-metric="max">0</span> ms / 600000 ms</dd>
+<dt>Timing samples</dt><dd data-metric="samples">0</dd>
+</dl>
+</article>
+<article class="card" data-hook="host-error">
+<h3>host-error</h3>
+<p><span class="badge status-healthy">healthy</span></p>
+<dl>
+<dt>Events</dt><dd data-metric="events">0</dd>
+<dt>Observed error rate</dt><dd><span data-metric="error-rate">0.0</span>%</dd>
+<dt>Median</dt><dd><span data-metric="median">0</span> ms</dd>
+<dt>p95</dt><dd><span data-metric="p95">0</span> ms</dd>
+<dt>Max</dt><dd><span data-metric="max">0</span> ms / 5000 ms</dd>
+<dt>Timing samples</dt><dd data-metric="samples">0</dd>
+</dl>
+</article>
+</div>
+<details><summary>How to read hook status</summary>
+<p><strong>Critical:</strong> a required configuration, hook file, or parse check failed. <strong>Unknown:</strong> collection is off or fewer than 30 events were observed, when checks pass. <strong>Off:</strong> the optional stop gate has no registered check.</p>
+<p><strong>Warning:</strong> error rate exceeds 1% with at least 100 events, or p95 exceeds 1,000 ms with at least 30 timing samples (not used for stop-gate, which runs your own checks). <strong>Healthy:</strong> none of those conditions apply.</p>
+<p>Missing events do not prove a hook is healthy. A timeout that kills a hook leaves no event.</p>
+</details>
+</section>
+<section id="guard-decisions" aria-labelledby="guard-heading">
+<h2 id="guard-heading">Guard decisions</h2>
+<div class="cards">
+<article class="card" data-guard="db-call-guard"><h3>db-call-guard</h3>
+<p>Denials returned: 6</p>
+<h4>Outcome</h4><dl><dt>CLEAN</dt><dd>10</dd><dt>FINDING</dt><dd>5</dd><dt>INCONCLUSIVE-recognized</dt><dd>1</dd><dt>SKIPPED</dt><dd>44</dd></dl>
+<h4>Category</h4><dl><dt>Modify</dt><dd>5</dd><dt>Unassessed</dt><dd>1</dd></dl>
+</article>
+<article class="card" data-guard="secret-redactor"><h3>secret-redactor</h3>
+<p>Results redacted: 3</p>
+<h4>Outcome</h4><dl><dt>CLEAN</dt><dd>37</dd><dt>FINDING</dt><dd>3</dd></dl>
+<h4>Category</h4><dl><dt>Secret</dt><dd>3</dd></dl>
+</article>
+<article class="card" data-guard="command-guard"><h3>command-guard</h3>
+<p>Denials returned: 2</p>
+<h4>Outcome</h4><dl><dt>CLEAN</dt><dd>33</dd><dt>FINDING</dt><dd>2</dd></dl>
+<h4>Category</h4><dl><dt>Discard</dt><dd>1</dd><dt>Publish</dt><dd>1</dd></dl>
+</article>
+<article class="card" data-guard="stop-gate"><h3>stop-gate</h3>
+<p>Stops blocked: 0</p>
+<p>No decisions recorded.</p>
+</article>
+</div>
+</section>
+<section id="mcp-decisions" aria-labelledby="mcp-decisions-heading">
+<h2 id="mcp-decisions-heading">Data privacy server</h2>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Data privacy server table"><table>
+<thead><tr><th scope="col">Tool</th><th scope="col">Allowed</th><th scope="col">Refused</th><th scope="col">Reasons</th></tr></thead><tbody>
+<tr><th scope="row">check_query</th><td>9</td><td>2</td><td>unknown_source: 2</td></tr>
+<tr><th scope="row">list_tables</th><td>7</td><td>0</td><td></td></tr>
+<tr><th scope="row">read_extract</th><td>3</td><td>1</td><td>pii_detected: 1</td></tr>
+</tbody></table></div>
+</section>
+<section id="daily-trend-section" aria-labelledby="trend-heading">
+<h2 id="trend-heading">Daily trend (UTC)</h2>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Daily trend table">
+<table id="daily-trend">
+<thead><tr><th scope="col">UTC day</th>
+<th scope="col">session-start</th>
+<th scope="col">file-advisors</th>
+<th scope="col">db-call-guard</th>
+<th scope="col">secret-redactor</th>
+<th scope="col">command-guard</th>
+<th scope="col">stop-gate</th>
+<th scope="col">host-error</th>
+</tr></thead><tbody>
+<tr><th scope="row">2026-12-18</th>
+<td>0<div class="bar"><div style="width:0%"></div></div></td>
+<td>0<div class="bar"><div style="width:0%"></div></div></td>
+<td>0<div class="bar"><div style="width:0%"></div></div></td>
+<td>0<div class="bar"><div style="width:0%"></div></div></td>
+<td>0<div class="bar"><div style="width:0%"></div></div></td>
+<td>0<div class="bar"><div style="width:0%"></div></div></td>
+<td>0<div class="bar"><div style="width:0%"></div></div></td>
+</tr>
+<tr><th scope="row">2026-12-19</th>
+<td>0<div class="bar"><div style="width:0%"></div></div></td>
+<td>6<div class="bar"><div style="width:24%"></div></div></td>
+<td>1<div class="bar"><div style="width:7%"></div></div></td>
+<td>5<div class="bar"><div style="width:33%"></div></div></td>
+<td>0<div class="bar"><div style="width:0%"></div></div></td>
+<td>0<div class="bar"><div style="width:0%"></div></div></td>
+<td>0<div class="bar"><div style="width:0%"></div></div></td>
+</tr>
+<tr><th scope="row">2026-12-20</th>
+<td>0<div class="bar"><div style="width:0%"></div></div></td>
+<td>15<div class="bar"><div style="width:60%"></div></div></td>
+<td>15<div class="bar"><div style="width:100%"></div></div></td>
+<td>0<div class="bar"><div style="width:0%"></div></div></td>
+<td>2<div class="bar"><div style="width:13%"></div></div></td>
+<td>0<div class="bar"><div style="width:0%"></div></div></td>
+<td>0<div class="bar"><div style="width:0%"></div></div></td>
+</tr>
+<tr><th scope="row">2026-12-21</th>
+<td>0<div class="bar"><div style="width:0%"></div></div></td>
+<td>15<div class="bar"><div style="width:60%"></div></div></td>
+<td>15<div class="bar"><div style="width:100%"></div></div></td>
+<td>0<div class="bar"><div style="width:0%"></div></div></td>
+<td>15<div class="bar"><div style="width:100%"></div></div></td>
+<td>0<div class="bar"><div style="width:0%"></div></div></td>
+<td>0<div class="bar"><div style="width:0%"></div></div></td>
+</tr>
+<tr><th scope="row">2026-12-22</th>
+<td>0<div class="bar"><div style="width:0%"></div></div></td>
+<td>14<div class="bar"><div style="width:56%"></div></div></td>
+<td>15<div class="bar"><div style="width:100%"></div></div></td>
+<td>0<div class="bar"><div style="width:0%"></div></div></td>
+<td>15<div class="bar"><div style="width:100%"></div></div></td>
+<td>0<div class="bar"><div style="width:0%"></div></div></td>
+<td>0<div class="bar"><div style="width:0%"></div></div></td>
+</tr>
+<tr><th scope="row">2026-12-23</th>
+<td>0<div class="bar"><div style="width:0%"></div></div></td>
+<td>16<div class="bar"><div style="width:64%"></div></div></td>
+<td>14<div class="bar"><div style="width:93%"></div></div></td>
+<td>12<div class="bar"><div style="width:80%"></div></div></td>
+<td>3<div class="bar"><div style="width:20%"></div></div></td>
+<td>0<div class="bar"><div style="width:0%"></div></div></td>
+<td>0<div class="bar"><div style="width:0%"></div></div></td>
+</tr>
+<tr><th scope="row">2026-12-24</th>
+<td>4<div class="bar"><div style="width:50%"></div></div></td>
+<td>25<div class="bar"><div style="width:100%"></div></div></td>
+<td>0<div class="bar"><div style="width:0%"></div></div></td>
+<td>15<div class="bar"><div style="width:100%"></div></div></td>
+<td>0<div class="bar"><div style="width:0%"></div></div></td>
+<td>0<div class="bar"><div style="width:0%"></div></div></td>
+<td>0<div class="bar"><div style="width:0%"></div></div></td>
+</tr>
+<tr><th scope="row">2026-12-25</th>
+<td>8<div class="bar"><div style="width:100%"></div></div></td>
+<td>9<div class="bar"><div style="width:36%"></div></div></td>
+<td>0<div class="bar"><div style="width:0%"></div></div></td>
+<td>8<div class="bar"><div style="width:53%"></div></div></td>
+<td>0<div class="bar"><div style="width:0%"></div></div></td>
+<td>0<div class="bar"><div style="width:0%"></div></div></td>
+<td>0<div class="bar"><div style="width:0%"></div></div></td>
+</tr>
+</tbody></table></div>
+</section>
+<section id="latest-events" aria-labelledby="events-heading">
+<h2 id="events-heading">Latest events (up to 100)</h2>
+<p>44 SKIPPED events are left out: the hook ran, but the call was not one it checks.</p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Latest events table">
+<table id="events-table">
+<thead><tr><th scope="col">ts</th><th scope="col">hook</th><th scope="col">event</th><th scope="col">outcome</th><th scope="col">decision</th><th scope="col">category</th><th scope="col">ms</th></tr></thead>
+<tbody id="events-body">
+<tr data-event-row="true" data-event-ts="2026-12-25T13:00:37.5825616Z">
+<td>2026-12-25T13:00:37.5825616Z</td>
+<td>file-advisors</td>
+<td>hook.completed</td>
+<td>ok</td>
+<td></td>
+<td></td>
+<td>299</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-25T12:27:37.5825616Z">
+<td>2026-12-25T12:27:37.5825616Z</td>
+<td>secret-redactor</td>
+<td>safeguard.decision</td>
+<td>CLEAN</td>
+<td>none</td>
+<td></td>
+<td>98</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-25T11:56:37.5825616Z">
+<td>2026-12-25T11:56:37.5825616Z</td>
+<td>session-start</td>
+<td>hook.completed</td>
+<td>ok</td>
+<td></td>
+<td></td>
+<td>73</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-25T11:23:37.5825616Z">
+<td>2026-12-25T11:23:37.5825616Z</td>
+<td>file-advisors</td>
+<td>hook.completed</td>
+<td>ok</td>
+<td></td>
+<td></td>
+<td>126</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-25T10:50:37.5825616Z">
+<td>2026-12-25T10:50:37.5825616Z</td>
+<td>secret-redactor</td>
+<td>safeguard.decision</td>
+<td>CLEAN</td>
+<td>none</td>
+<td></td>
+<td>111</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-25T10:19:37.5825616Z">
+<td>2026-12-25T10:19:37.5825616Z</td>
+<td>session-start</td>
+<td>hook.completed</td>
+<td>ok</td>
+<td></td>
+<td></td>
+<td>76</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-25T09:46:37.5825616Z">
+<td>2026-12-25T09:46:37.5825616Z</td>
+<td>file-advisors</td>
+<td>hook.completed</td>
+<td>ok</td>
+<td></td>
+<td></td>
+<td>133</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-25T09:13:37.5825616Z">
+<td>2026-12-25T09:13:37.5825616Z</td>
+<td>secret-redactor</td>
+<td>safeguard.decision</td>
+<td>CLEAN</td>
+<td>none</td>
+<td></td>
+<td>124</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-25T08:42:37.5825616Z">
+<td>2026-12-25T08:42:37.5825616Z</td>
+<td>session-start</td>
+<td>hook.completed</td>
+<td>ok</td>
+<td></td>
+<td></td>
+<td>79</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-25T08:09:37.5825616Z">
+<td>2026-12-25T08:09:37.5825616Z</td>
+<td>file-advisors</td>
+<td>hook.completed</td>
+<td>ok</td>
+<td></td>
+<td></td>
+<td>140</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-25T07:36:37.5825616Z">
+<td>2026-12-25T07:36:37.5825616Z</td>
+<td>secret-redactor</td>
+<td>safeguard.decision</td>
+<td>CLEAN</td>
+<td>none</td>
+<td></td>
+<td>137</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-25T07:05:37.5825616Z">
+<td>2026-12-25T07:05:37.5825616Z</td>
+<td>session-start</td>
+<td>hook.completed</td>
+<td>ok</td>
+<td></td>
+<td></td>
+<td>82</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-25T06:32:37.5825616Z">
+<td>2026-12-25T06:32:37.5825616Z</td>
+<td>file-advisors</td>
+<td>hook.completed</td>
+<td>ok</td>
+<td></td>
+<td></td>
+<td>147</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-25T05:59:37.5825616Z">
+<td>2026-12-25T05:59:37.5825616Z</td>
+<td>secret-redactor</td>
+<td>safeguard.decision</td>
+<td>CLEAN</td>
+<td>none</td>
+<td></td>
+<td>150</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-25T05:28:37.5825616Z">
+<td>2026-12-25T05:28:37.5825616Z</td>
+<td>session-start</td>
+<td>hook.completed</td>
+<td>ok</td>
+<td></td>
+<td></td>
+<td>85</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-25T04:55:37.5825616Z">
+<td>2026-12-25T04:55:37.5825616Z</td>
+<td>file-advisors</td>
+<td>hook.completed</td>
+<td>ok</td>
+<td></td>
+<td></td>
+<td>154</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-25T04:22:37.5825616Z">
+<td>2026-12-25T04:22:37.5825616Z</td>
+<td>secret-redactor</td>
+<td>safeguard.decision</td>
+<td>CLEAN</td>
+<td>none</td>
+<td></td>
+<td>93</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-25T03:51:37.5825616Z">
+<td>2026-12-25T03:51:37.5825616Z</td>
+<td>session-start</td>
+<td>hook.completed</td>
+<td>ok</td>
+<td></td>
+<td></td>
+<td>88</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-25T03:18:37.5825616Z">
+<td>2026-12-25T03:18:37.5825616Z</td>
+<td>file-advisors</td>
+<td>hook.completed</td>
+<td>ok</td>
+<td></td>
+<td></td>
+<td>161</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-25T02:45:37.5825616Z">
+<td>2026-12-25T02:45:37.5825616Z</td>
+<td>secret-redactor</td>
+<td>safeguard.decision</td>
+<td>CLEAN</td>
+<td>none</td>
+<td></td>
+<td>106</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-25T02:14:37.5825616Z">
+<td>2026-12-25T02:14:37.5825616Z</td>
+<td>session-start</td>
+<td>hook.completed</td>
+<td>ok</td>
+<td></td>
+<td></td>
+<td>91</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-25T01:41:37.5825616Z">
+<td>2026-12-25T01:41:37.5825616Z</td>
+<td>file-advisors</td>
+<td>hook.completed</td>
+<td>ok</td>
+<td></td>
+<td></td>
+<td>168</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-25T01:08:37.5825616Z">
+<td>2026-12-25T01:08:37.5825616Z</td>
+<td>secret-redactor</td>
+<td>safeguard.decision</td>
+<td>CLEAN</td>
+<td>none</td>
+<td></td>
+<td>119</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-25T00:37:37.5825616Z">
+<td>2026-12-25T00:37:37.5825616Z</td>
+<td>session-start</td>
+<td>hook.completed</td>
+<td>ok</td>
+<td></td>
+<td></td>
+<td>94</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-25T00:04:37.5825616Z">
+<td>2026-12-25T00:04:37.5825616Z</td>
+<td>file-advisors</td>
+<td>hook.completed</td>
+<td>ok</td>
+<td></td>
+<td></td>
+<td>175</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-24T23:31:37.5825616Z">
+<td>2026-12-24T23:31:37.5825616Z</td>
+<td>secret-redactor</td>
+<td>safeguard.decision</td>
+<td>CLEAN</td>
+<td>none</td>
+<td></td>
+<td>132</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-24T23:00:37.5825616Z">
+<td>2026-12-24T23:00:37.5825616Z</td>
+<td>session-start</td>
+<td>hook.completed</td>
+<td>ok</td>
+<td></td>
+<td></td>
+<td>97</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-24T22:27:37.5825616Z">
+<td>2026-12-24T22:27:37.5825616Z</td>
+<td>file-advisors</td>
+<td>hook.completed</td>
+<td>ok</td>
+<td></td>
+<td></td>
+<td>182</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-24T21:54:37.5825616Z">
+<td>2026-12-24T21:54:37.5825616Z</td>
+<td>secret-redactor</td>
+<td>safeguard.decision</td>
+<td>CLEAN</td>
+<td>none</td>
+<td></td>
+<td>145</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-24T21:23:37.5825616Z">
+<td>2026-12-24T21:23:37.5825616Z</td>
+<td>session-start</td>
+<td>hook.completed</td>
+<td>ok</td>
+<td></td>
+<td></td>
+<td>100</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-24T20:50:37.5825616Z">
+<td>2026-12-24T20:50:37.5825616Z</td>
+<td>file-advisors</td>
+<td>hook.completed</td>
+<td>ok</td>
+<td></td>
+<td></td>
+<td>189</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-24T20:17:37.5825616Z">
+<td>2026-12-24T20:17:37.5825616Z</td>
+<td>secret-redactor</td>
+<td>safeguard.decision</td>
+<td>CLEAN</td>
+<td>none</td>
+<td></td>
+<td>158</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-24T19:46:37.5825616Z">
+<td>2026-12-24T19:46:37.5825616Z</td>
+<td>session-start</td>
+<td>hook.completed</td>
+<td>ok</td>
+<td></td>
+<td></td>
+<td>103</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-24T19:13:37.5825616Z">
+<td>2026-12-24T19:13:37.5825616Z</td>
+<td>file-advisors</td>
+<td>hook.completed</td>
+<td>ok</td>
+<td></td>
+<td></td>
+<td>196</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-24T18:40:37.5825616Z">
+<td>2026-12-24T18:40:37.5825616Z</td>
+<td>secret-redactor</td>
+<td>safeguard.decision</td>
+<td>CLEAN</td>
+<td>none</td>
+<td></td>
+<td>101</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-24T18:09:37.5825616Z">
+<td>2026-12-24T18:09:37.5825616Z</td>
+<td>session-start</td>
+<td>hook.completed</td>
+<td>ok</td>
+<td></td>
+<td></td>
+<td>106</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-24T17:36:37.5825616Z">
+<td>2026-12-24T17:36:37.5825616Z</td>
+<td>file-advisors</td>
+<td>hook.completed</td>
+<td>ok</td>
+<td></td>
+<td></td>
+<td>203</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-24T17:03:37.5825616Z">
+<td>2026-12-24T17:03:37.5825616Z</td>
+<td>secret-redactor</td>
+<td>safeguard.decision</td>
+<td>CLEAN</td>
+<td>none</td>
+<td></td>
+<td>114</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-24T16:32:37.5825616Z">
+<td>2026-12-24T16:32:37.5825616Z</td>
+<td>file-advisors</td>
+<td>hook.completed</td>
+<td>ok</td>
+<td></td>
+<td></td>
+<td>127</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-24T15:59:37.5825616Z">
+<td>2026-12-24T15:59:37.5825616Z</td>
+<td>file-advisors</td>
+<td>hook.completed</td>
+<td>ok</td>
+<td></td>
+<td></td>
+<td>210</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-24T15:26:37.5825616Z">
+<td>2026-12-24T15:26:37.5825616Z</td>
+<td>secret-redactor</td>
+<td>safeguard.decision</td>
+<td>CLEAN</td>
+<td>none</td>
+<td></td>
+<td>127</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-24T14:55:37.5825616Z">
+<td>2026-12-24T14:55:37.5825616Z</td>
+<td>file-advisors</td>
+<td>hook.completed</td>
+<td>ok</td>
+<td></td>
+<td></td>
+<td>134</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-24T14:22:37.5825616Z">
+<td>2026-12-24T14:22:37.5825616Z</td>
+<td>file-advisors</td>
+<td>hook.completed</td>
+<td>ok</td>
+<td></td>
+<td></td>
+<td>217</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-24T13:49:37.5825616Z">
+<td>2026-12-24T13:49:37.5825616Z</td>
+<td>secret-redactor</td>
+<td>safeguard.decision</td>
+<td>CLEAN</td>
+<td>none</td>
+<td></td>
+<td>140</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-24T13:18:37.5825616Z">
+<td>2026-12-24T13:18:37.5825616Z</td>
+<td>file-advisors</td>
+<td>hook.completed</td>
+<td>ok</td>
+<td></td>
+<td></td>
+<td>141</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-24T12:45:37.5825616Z">
+<td>2026-12-24T12:45:37.5825616Z</td>
+<td>file-advisors</td>
+<td>hook.completed</td>
+<td>ok</td>
+<td></td>
+<td></td>
+<td>224</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-24T12:12:37.5825616Z">
+<td>2026-12-24T12:12:37.5825616Z</td>
+<td>secret-redactor</td>
+<td>safeguard.decision</td>
+<td>CLEAN</td>
+<td>none</td>
+<td></td>
+<td>153</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-24T11:41:37.5825616Z">
+<td>2026-12-24T11:41:37.5825616Z</td>
+<td>file-advisors</td>
+<td>hook.completed</td>
+<td>ok</td>
+<td></td>
+<td></td>
+<td>148</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-24T11:08:37.5825616Z">
+<td>2026-12-24T11:08:37.5825616Z</td>
+<td>file-advisors</td>
+<td>hook.completed</td>
+<td>ok</td>
+<td></td>
+<td></td>
+<td>231</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-24T10:35:37.5825616Z">
+<td>2026-12-24T10:35:37.5825616Z</td>
+<td>secret-redactor</td>
+<td>safeguard.decision</td>
+<td>CLEAN</td>
+<td>none</td>
+<td></td>
+<td>96</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-24T10:04:37.5825616Z">
+<td>2026-12-24T10:04:37.5825616Z</td>
+<td>file-advisors</td>
+<td>hook.completed</td>
+<td>ok</td>
+<td></td>
+<td></td>
+<td>155</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-24T09:31:37.5825616Z">
+<td>2026-12-24T09:31:37.5825616Z</td>
+<td>file-advisors</td>
+<td>hook.completed</td>
+<td>ok</td>
+<td></td>
+<td></td>
+<td>238</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-24T08:58:37.5825616Z">
+<td>2026-12-24T08:58:37.5825616Z</td>
+<td>secret-redactor</td>
+<td>safeguard.decision</td>
+<td>CLEAN</td>
+<td>none</td>
+<td></td>
+<td>109</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-24T08:27:37.5825616Z">
+<td>2026-12-24T08:27:37.5825616Z</td>
+<td>file-advisors</td>
+<td>hook.completed</td>
+<td>ok</td>
+<td></td>
+<td></td>
+<td>162</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-24T07:54:37.5825616Z">
+<td>2026-12-24T07:54:37.5825616Z</td>
+<td>file-advisors</td>
+<td>hook.completed</td>
+<td>ok</td>
+<td></td>
+<td></td>
+<td>245</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-24T07:21:37.5825616Z">
+<td>2026-12-24T07:21:37.5825616Z</td>
+<td>secret-redactor</td>
+<td>safeguard.decision</td>
+<td>CLEAN</td>
+<td>none</td>
+<td></td>
+<td>122</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-24T06:50:37.5825616Z">
+<td>2026-12-24T06:50:37.5825616Z</td>
+<td>file-advisors</td>
+<td>hook.completed</td>
+<td>ok</td>
+<td></td>
+<td></td>
+<td>169</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-24T06:17:37.5825616Z">
+<td>2026-12-24T06:17:37.5825616Z</td>
+<td>file-advisors</td>
+<td>hook.completed</td>
+<td>ok</td>
+<td></td>
+<td></td>
+<td>252</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-24T05:44:37.5825616Z">
+<td>2026-12-24T05:44:37.5825616Z</td>
+<td>secret-redactor</td>
+<td>safeguard.decision</td>
+<td>CLEAN</td>
+<td>none</td>
+<td></td>
+<td>135</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-24T05:13:37.5825616Z">
+<td>2026-12-24T05:13:37.5825616Z</td>
+<td>file-advisors</td>
+<td>hook.completed</td>
+<td>ok</td>
+<td></td>
+<td></td>
+<td>176</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-24T04:40:37.5825616Z">
+<td>2026-12-24T04:40:37.5825616Z</td>
+<td>file-advisors</td>
+<td>hook.completed</td>
+<td>ok</td>
+<td></td>
+<td></td>
+<td>259</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-24T04:07:37.5825616Z">
+<td>2026-12-24T04:07:37.5825616Z</td>
+<td>secret-redactor</td>
+<td>safeguard.decision</td>
+<td>CLEAN</td>
+<td>none</td>
+<td></td>
+<td>148</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-24T03:36:37.5825616Z">
+<td>2026-12-24T03:36:37.5825616Z</td>
+<td>file-advisors</td>
+<td>hook.completed</td>
+<td>ok</td>
+<td></td>
+<td></td>
+<td>183</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-24T03:03:37.5825616Z">
+<td>2026-12-24T03:03:37.5825616Z</td>
+<td>file-advisors</td>
+<td>hook.completed</td>
+<td>ok</td>
+<td></td>
+<td></td>
+<td>266</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-24T02:30:37.5825616Z">
+<td>2026-12-24T02:30:37.5825616Z</td>
+<td>secret-redactor</td>
+<td>safeguard.decision</td>
+<td>CLEAN</td>
+<td>none</td>
+<td></td>
+<td>91</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-24T01:59:37.5825616Z">
+<td>2026-12-24T01:59:37.5825616Z</td>
+<td>file-advisors</td>
+<td>hook.completed</td>
+<td>ok</td>
+<td></td>
+<td></td>
+<td>190</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-24T01:26:37.5825616Z">
+<td>2026-12-24T01:26:37.5825616Z</td>
+<td>file-advisors</td>
+<td>hook.error</td>
+<td>failed</td>
+<td></td>
+<td></td>
+<td>249</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-24T00:53:37.5825616Z">
+<td>2026-12-24T00:53:37.5825616Z</td>
+<td>secret-redactor</td>
+<td>safeguard.decision</td>
+<td>CLEAN</td>
+<td>none</td>
+<td></td>
+<td>104</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-24T00:22:37.5825616Z">
+<td>2026-12-24T00:22:37.5825616Z</td>
+<td>file-advisors</td>
+<td>hook.completed</td>
+<td>ok</td>
+<td></td>
+<td></td>
+<td>197</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-23T23:49:37.5825616Z">
+<td>2026-12-23T23:49:37.5825616Z</td>
+<td>file-advisors</td>
+<td>hook.completed</td>
+<td>ok</td>
+<td></td>
+<td></td>
+<td>280</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-23T23:16:37.5825616Z">
+<td>2026-12-23T23:16:37.5825616Z</td>
+<td>secret-redactor</td>
+<td>safeguard.decision</td>
+<td>CLEAN</td>
+<td>none</td>
+<td></td>
+<td>117</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-23T22:45:37.5825616Z">
+<td>2026-12-23T22:45:37.5825616Z</td>
+<td>file-advisors</td>
+<td>hook.completed</td>
+<td>ok</td>
+<td></td>
+<td></td>
+<td>204</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-23T22:12:37.5825616Z">
+<td>2026-12-23T22:12:37.5825616Z</td>
+<td>db-call-guard</td>
+<td>safeguard.decision</td>
+<td>FINDING</td>
+<td>deny</td>
+<td>Modify</td>
+<td>91</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-23T21:39:37.5825616Z">
+<td>2026-12-23T21:39:37.5825616Z</td>
+<td>secret-redactor</td>
+<td>safeguard.decision</td>
+<td>CLEAN</td>
+<td>none</td>
+<td></td>
+<td>130</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-23T21:08:37.5825616Z">
+<td>2026-12-23T21:08:37.5825616Z</td>
+<td>file-advisors</td>
+<td>hook.completed</td>
+<td>ok</td>
+<td></td>
+<td></td>
+<td>211</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-23T20:35:37.5825616Z">
+<td>2026-12-23T20:35:37.5825616Z</td>
+<td>db-call-guard</td>
+<td>safeguard.decision</td>
+<td>FINDING</td>
+<td>deny</td>
+<td>Modify</td>
+<td>102</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-23T20:02:37.5825616Z">
+<td>2026-12-23T20:02:37.5825616Z</td>
+<td>secret-redactor</td>
+<td>safeguard.decision</td>
+<td>CLEAN</td>
+<td>none</td>
+<td></td>
+<td>143</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-23T19:31:37.5825616Z">
+<td>2026-12-23T19:31:37.5825616Z</td>
+<td>file-advisors</td>
+<td>hook.completed</td>
+<td>ok</td>
+<td></td>
+<td></td>
+<td>218</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-23T18:58:37.5825616Z">
+<td>2026-12-23T18:58:37.5825616Z</td>
+<td>db-call-guard</td>
+<td>safeguard.decision</td>
+<td>FINDING</td>
+<td>deny</td>
+<td>Modify</td>
+<td>113</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-23T18:25:37.5825616Z">
+<td>2026-12-23T18:25:37.5825616Z</td>
+<td>secret-redactor</td>
+<td>safeguard.decision</td>
+<td>CLEAN</td>
+<td>none</td>
+<td></td>
+<td>156</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-23T17:54:37.5825616Z">
+<td>2026-12-23T17:54:37.5825616Z</td>
+<td>file-advisors</td>
+<td>hook.completed</td>
+<td>ok</td>
+<td></td>
+<td></td>
+<td>225</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-23T17:21:37.5825616Z">
+<td>2026-12-23T17:21:37.5825616Z</td>
+<td>db-call-guard</td>
+<td>safeguard.decision</td>
+<td>FINDING</td>
+<td>deny</td>
+<td>Modify</td>
+<td>124</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-23T16:48:37.5825616Z">
+<td>2026-12-23T16:48:37.5825616Z</td>
+<td>secret-redactor</td>
+<td>safeguard.decision</td>
+<td>CLEAN</td>
+<td>none</td>
+<td></td>
+<td>99</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-23T16:17:37.5825616Z">
+<td>2026-12-23T16:17:37.5825616Z</td>
+<td>file-advisors</td>
+<td>hook.completed</td>
+<td>ok</td>
+<td></td>
+<td></td>
+<td>232</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-23T15:44:37.5825616Z">
+<td>2026-12-23T15:44:37.5825616Z</td>
+<td>db-call-guard</td>
+<td>safeguard.decision</td>
+<td>FINDING</td>
+<td>deny</td>
+<td>Modify</td>
+<td>135</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-23T15:11:37.5825616Z">
+<td>2026-12-23T15:11:37.5825616Z</td>
+<td>secret-redactor</td>
+<td>safeguard.decision</td>
+<td>CLEAN</td>
+<td>none</td>
+<td></td>
+<td>112</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-23T14:40:37.5825616Z">
+<td>2026-12-23T14:40:37.5825616Z</td>
+<td>file-advisors</td>
+<td>hook.completed</td>
+<td>ok</td>
+<td></td>
+<td></td>
+<td>239</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-23T14:07:37.5825616Z">
+<td>2026-12-23T14:07:37.5825616Z</td>
+<td>db-call-guard</td>
+<td>safeguard.decision</td>
+<td>INCONCLUSIVE-recognized</td>
+<td>deny</td>
+<td>Unassessed</td>
+<td>86</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-23T13:34:37.5825616Z">
+<td>2026-12-23T13:34:37.5825616Z</td>
+<td>secret-redactor</td>
+<td>safeguard.decision</td>
+<td>CLEAN</td>
+<td>none</td>
+<td></td>
+<td>125</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-23T13:03:37.5825616Z">
+<td>2026-12-23T13:03:37.5825616Z</td>
+<td>file-advisors</td>
+<td>hook.completed</td>
+<td>ok</td>
+<td></td>
+<td></td>
+<td>246</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-23T12:30:37.5825616Z">
+<td>2026-12-23T12:30:37.5825616Z</td>
+<td>db-call-guard</td>
+<td>safeguard.decision</td>
+<td>CLEAN</td>
+<td>none</td>
+<td></td>
+<td>97</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-23T11:57:37.5825616Z">
+<td>2026-12-23T11:57:37.5825616Z</td>
+<td>secret-redactor</td>
+<td>safeguard.decision</td>
+<td>CLEAN</td>
+<td>none</td>
+<td></td>
+<td>138</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-23T11:26:37.5825616Z">
+<td>2026-12-23T11:26:37.5825616Z</td>
+<td>file-advisors</td>
+<td>hook.completed</td>
+<td>ok</td>
+<td></td>
+<td></td>
+<td>253</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-23T10:53:37.5825616Z">
+<td>2026-12-23T10:53:37.5825616Z</td>
+<td>db-call-guard</td>
+<td>safeguard.decision</td>
+<td>CLEAN</td>
+<td>none</td>
+<td></td>
+<td>108</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-23T10:20:37.5825616Z">
+<td>2026-12-23T10:20:37.5825616Z</td>
+<td>secret-redactor</td>
+<td>safeguard.decision</td>
+<td>CLEAN</td>
+<td>none</td>
+<td></td>
+<td>151</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-23T09:49:37.5825616Z">
+<td>2026-12-23T09:49:37.5825616Z</td>
+<td>file-advisors</td>
+<td>hook.completed</td>
+<td>ok</td>
+<td></td>
+<td></td>
+<td>260</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-23T09:16:37.5825616Z">
+<td>2026-12-23T09:16:37.5825616Z</td>
+<td>db-call-guard</td>
+<td>safeguard.decision</td>
+<td>CLEAN</td>
+<td>none</td>
+<td></td>
+<td>119</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-23T08:43:37.5825616Z">
+<td>2026-12-23T08:43:37.5825616Z</td>
+<td>secret-redactor</td>
+<td>safeguard.decision</td>
+<td>CLEAN</td>
+<td>none</td>
+<td></td>
+<td>94</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-23T08:12:37.5825616Z">
+<td>2026-12-23T08:12:37.5825616Z</td>
+<td>file-advisors</td>
+<td>hook.completed</td>
+<td>ok</td>
+<td></td>
+<td></td>
+<td>267</td>
+</tr>
+<tr data-event-row="true" data-event-ts="2026-12-23T07:39:37.5825616Z">
+<td>2026-12-23T07:39:37.5825616Z</td>
+<td>db-call-guard</td>
+<td>safeguard.decision</td>
+<td>CLEAN</td>
+<td>none</td>
+<td></td>
+<td>130</td>
+</tr>
+</tbody></table></div>
+</section>
+<footer><p>Timeouts that kill a hook leave no event. Host enforcement is not verified here; see TAG Eval. Observe data is not an audit log.</p></footer>
+</body>
+</html>

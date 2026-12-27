@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" role="img" aria-labelledby="t d" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<title id="t">The problem: seven predictable ways agents fail</title>
+<desc id="d">Seven cards: not consistent, forgets, claims success without checking, obeys text in files, real side effects, plausible over understood, and rules that are hard to prove.</desc>
+<defs><marker id="a91A3BA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#91A3BA"/></marker><marker id="a56C7DC" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#56C7DC"/></marker><marker id="aF5A04A" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#F5A04A"/></marker><marker id="a4CC38A" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4CC38A"/></marker><marker id="aF2656B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#F2656B"/></marker></defs>
+<rect width="1920" height="1080" fill="#1E293B"/>
+<rect width="1920" height="10" fill="#56C7DC"/>
+<text x="100" y="104" font-size="24" font-weight="700" fill="#56C7DC" text-anchor="start" letter-spacing="4">THE PROBLEM</text>
+<text x="100" y="178" font-size="60" font-weight="700" fill="#FFFFFF" text-anchor="start">Fast, useful, and wrong in predictable ways</text>
+<rect x="100" y="202" width="150" height="6" rx="3" fill="#F5A04A"/>
+<text x="100" y="258" font-size="30" font-weight="400" fill="#C6D2E1" text-anchor="start">TAG starts from seven facts about AI coding agents, not from a list of features.</text>
+<rect x="100" y="320" width="412" height="290" rx="16" fill="#263449" stroke="#3B4C66" stroke-width="2"/>
+<circle cx="158" cy="382" r="30" fill="#1E293B" stroke="#F2656B" stroke-width="4"/>
+<text x="158" y="392" font-size="28" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="130" y="466" font-size="31" font-weight="700" fill="#FFFFFF" text-anchor="start">It is not consistent</text>
+<text x="130" y="516" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="start">The same request can give</text>
+<text x="130" y="550" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="start">a different result tomorrow.</text>
+<rect x="536" y="320" width="412" height="290" rx="16" fill="#263449" stroke="#3B4C66" stroke-width="2"/>
+<circle cx="594" cy="382" r="30" fill="#1E293B" stroke="#F2656B" stroke-width="4"/>
+<text x="594" y="392" font-size="28" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="566" y="466" font-size="31" font-weight="700" fill="#FFFFFF" text-anchor="start">It forgets</text>
+<text x="566" y="516" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="start">When the session ends, so do</text>
+<text x="566" y="550" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="start">the decisions.</text>
+<rect x="972" y="320" width="412" height="290" rx="16" fill="#263449" stroke="#3B4C66" stroke-width="2"/>
+<circle cx="1030" cy="382" r="30" fill="#1E293B" stroke="#F2656B" stroke-width="4"/>
+<text x="1030" y="392" font-size="28" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+<text x="1002" y="466" font-size="31" font-weight="700" fill="#FFFFFF" text-anchor="start">It claims success</text>
+<text x="1002" y="516" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="start">&quot;Done&quot; costs nothing to say,</text>
+<text x="1002" y="550" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="start">even if no test ran.</text>
+<rect x="1408" y="320" width="412" height="290" rx="16" fill="#263449" stroke="#3B4C66" stroke-width="2"/>
+<circle cx="1466" cy="382" r="30" fill="#1E293B" stroke="#F2656B" stroke-width="4"/>
+<text x="1466" y="392" font-size="28" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+<text x="1438" y="466" font-size="31" font-weight="700" fill="#FFFFFF" text-anchor="start">It obeys the wrong text</text>
+<text x="1438" y="516" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="start">An order hidden in a file</text>
+<text x="1438" y="550" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="start">looks like an order from you.</text>
+<rect x="100" y="640" width="412" height="290" rx="16" fill="#263449" stroke="#3B4C66" stroke-width="2"/>
+<circle cx="158" cy="702" r="30" fill="#1E293B" stroke="#F2656B" stroke-width="4"/>
+<text x="158" y="712" font-size="28" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+<text x="130" y="786" font-size="31" font-weight="700" fill="#FFFFFF" text-anchor="start">Its actions are real</text>
+<text x="130" y="836" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="start">A delete or a forced push</text>
+<text x="130" y="870" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="start">cannot be taken back.</text>
+<rect x="536" y="640" width="412" height="290" rx="16" fill="#263449" stroke="#3B4C66" stroke-width="2"/>
+<circle cx="594" cy="702" r="30" fill="#1E293B" stroke="#F2656B" stroke-width="4"/>
+<text x="594" y="712" font-size="28" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+<text x="566" y="786" font-size="31" font-weight="700" fill="#FFFFFF" text-anchor="start">It aims for plausible</text>
+<text x="566" y="836" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="start">It can build before it</text>
+<text x="566" y="870" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="start">understands the problem.</text>
+<rect x="972" y="640" width="412" height="290" rx="16" fill="#263449" stroke="#3B4C66" stroke-width="2"/>
+<circle cx="1030" cy="702" r="30" fill="#1E293B" stroke="#F2656B" stroke-width="4"/>
+<text x="1030" y="712" font-size="28" font-weight="700" fill="#FFFFFF" text-anchor="middle">7</text>
+<text x="1002" y="786" font-size="31" font-weight="700" fill="#FFFFFF" text-anchor="start">Rules are hard to prove</text>
+<text x="1002" y="836" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="start">Nobody knows if the extra</text>
+<text x="1002" y="870" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="start">prompt changed anything.</text>
+<rect x="1408" y="640" width="412" height="290" rx="16" fill="#56C7DC" stroke="#56C7DC" stroke-width="2"/>
+<text x="1438" y="732" font-size="37" font-weight="700" fill="#1E293B" text-anchor="start">Predictable means</text>
+<text x="1438" y="783" font-size="37" font-weight="700" fill="#1E293B" text-anchor="start">we can design</text>
+<text x="1438" y="834" font-size="37" font-weight="700" fill="#1E293B" text-anchor="start">for it.</text>
+<line x1="100" y1="1000" x2="1820" y2="1000" stroke="#3B4C66" stroke-width="2"/>
+<text x="100" y="1042" font-size="22" font-weight="400" fill="#91A3BA" text-anchor="start">The Agent Guild (TAG) 2.0</text>
+<text x="960" y="1042" font-size="22" font-weight="400" fill="#91A3BA" text-anchor="middle">Go deeper: architecture guide, section 2</text>
+<text x="1820" y="1042" font-size="22" font-weight="400" fill="#91A3BA" text-anchor="end">2 / 10</text>
+</svg>

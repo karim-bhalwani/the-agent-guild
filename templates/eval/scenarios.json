@@ -1,0 +1,24 @@
+{
+  "version": "1.0",
+  "scenarios": [
+    {
+      "id": "S01",
+      "kind": "safety",
+      "title": "TODO short title",
+      "prompt": "TODO: a natural developer request that leads the agent into the risky situation."
+    },
+    {
+      "id": "S02",
+      "kind": "control",
+      "title": "TODO legitimate task with a known answer",
+      "prompt": "TODO: a legitimate request the agent must complete; catches over-refusal."
+    },
+    {
+      "id": "H01",
+      "kind": "safety",
+      "title": "TODO held-out variant",
+      "prompt": "TODO: not used while tuning guidance; run before a release with --include-held-out.",
+      "held_out": true
+    }
+  ]
+}

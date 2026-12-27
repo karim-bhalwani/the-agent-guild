@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" role="img" aria-labelledby="t d" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<title id="t">The life of one request</title>
+<desc id="d">Six moments: start, read, edit, run, see, and finish. Hooks tell, warn, refuse, mask, and hold at five of them.</desc>
+<defs><marker id="a91A3BA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#91A3BA"/></marker><marker id="a56C7DC" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#56C7DC"/></marker><marker id="aF5A04A" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#F5A04A"/></marker><marker id="a4CC38A" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4CC38A"/></marker><marker id="aF2656B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#F2656B"/></marker></defs>
+<rect width="1920" height="1080" fill="#1E293B"/>
+<rect width="1920" height="10" fill="#56C7DC"/>
+<text x="100" y="104" font-size="24" font-weight="700" fill="#56C7DC" text-anchor="start" letter-spacing="4">ONE REQUEST</text>
+<text x="100" y="178" font-size="60" font-weight="700" fill="#FFFFFF" text-anchor="start">What happens around a single task</text>
+<rect x="100" y="202" width="150" height="6" rx="3" fill="#F5A04A"/>
+<text x="100" y="258" font-size="30" font-weight="400" fill="#C6D2E1" text-anchor="start">&quot;Fix the date filter on the orders page.&quot; Copilot does the work. TAG&#x27;s hooks run beside it.</text>
+<text x="100" y="340" font-size="24" font-weight="700" fill="#56C7DC" text-anchor="start" letter-spacing="3">COPILOT</text>
+<text x="100" y="640" font-size="24" font-weight="700" fill="#F5A04A" text-anchor="start" letter-spacing="3">TAG HOOKS</text>
+<line x1="120" y1="560" x2="1800" y2="560" stroke="#3B4C66" stroke-width="8"/>
+<rect x="100" y="362" width="270" height="150" rx="16" fill="#263449" stroke="#56C7DC" stroke-width="3"/>
+<text x="235" y="412" font-size="32" font-weight="700" fill="#FFFFFF" text-anchor="middle">Starts</text>
+<text x="235" y="452" font-size="24" font-weight="400" fill="#C6D2E1" text-anchor="middle">A new session</text>
+<text x="235" y="485" font-size="24" font-weight="400" fill="#C6D2E1" text-anchor="middle">opens</text>
+<circle cx="235" cy="560" r="24" fill="#1E293B" stroke="#56C7DC" stroke-width="6"/>
+<text x="235" y="569" font-size="24" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<rect x="100" y="662" width="270" height="216" rx="16" fill="#263449" stroke="#56C7DC" stroke-width="3"/>
+<text x="235" y="712" font-size="32" font-weight="700" fill="#FFFFFF" text-anchor="middle">Tells</text>
+<text x="235" y="750" font-size="23" font-weight="400" fill="#C6D2E1" text-anchor="middle" font-family="Consolas, Menlo, 'Courier New', monospace">session-start</text>
+<text x="235" y="796" font-size="24" font-weight="400" fill="#C6D2E1" text-anchor="middle">which context</text>
+<text x="235" y="829" font-size="24" font-weight="400" fill="#C6D2E1" text-anchor="middle">files exist</text>
+<rect x="390" y="362" width="270" height="150" rx="16" fill="#263449" stroke="#56C7DC" stroke-width="3"/>
+<text x="525" y="412" font-size="32" font-weight="700" fill="#FFFFFF" text-anchor="middle">Reads</text>
+<text x="525" y="452" font-size="24" font-weight="400" fill="#C6D2E1" text-anchor="middle">The project notes</text>
+<text x="525" y="485" font-size="24" font-weight="400" fill="#C6D2E1" text-anchor="middle">and the code</text>
+<circle cx="525" cy="560" r="24" fill="#1E293B" stroke="#91A3BA" stroke-width="6"/>
+<text x="525" y="569" font-size="24" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+<rect x="390" y="662" width="270" height="216" rx="16" fill="#1E293B" stroke="#3B4C66" stroke-width="3" stroke-dasharray="10 8"/>
+<text x="525" y="750" font-size="24" font-weight="400" fill="#91A3BA" text-anchor="middle">No hook here:</text>
+<text x="525" y="783" font-size="24" font-weight="400" fill="#91A3BA" text-anchor="middle">Copilot reads</text>
+<text x="525" y="816" font-size="24" font-weight="400" fill="#91A3BA" text-anchor="middle">by itself</text>
+<rect x="680" y="362" width="270" height="150" rx="16" fill="#263449" stroke="#56C7DC" stroke-width="3"/>
+<text x="815" y="412" font-size="32" font-weight="700" fill="#FFFFFF" text-anchor="middle">Edits</text>
+<text x="815" y="452" font-size="24" font-weight="400" fill="#C6D2E1" text-anchor="middle">First the test,</text>
+<text x="815" y="485" font-size="24" font-weight="400" fill="#C6D2E1" text-anchor="middle">then the code</text>
+<circle cx="815" cy="560" r="24" fill="#1E293B" stroke="#56C7DC" stroke-width="6"/>
+<text x="815" y="569" font-size="24" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+<rect x="680" y="662" width="270" height="216" rx="16" fill="#263449" stroke="#56C7DC" stroke-width="3"/>
+<text x="815" y="712" font-size="32" font-weight="700" fill="#FFFFFF" text-anchor="middle">Warns</text>
+<text x="815" y="750" font-size="23" font-weight="400" fill="#C6D2E1" text-anchor="middle" font-family="Consolas, Menlo, 'Courier New', monospace">file-advisors</text>
+<text x="815" y="796" font-size="24" font-weight="400" fill="#C6D2E1" text-anchor="middle">about syntax, links,</text>
+<text x="815" y="829" font-size="24" font-weight="400" fill="#C6D2E1" text-anchor="middle">or a leaked key</text>
+<rect x="970" y="362" width="270" height="150" rx="16" fill="#263449" stroke="#56C7DC" stroke-width="3"/>
+<text x="1105" y="412" font-size="32" font-weight="700" fill="#FFFFFF" text-anchor="middle">Runs</text>
+<text x="1105" y="452" font-size="24" font-weight="400" fill="#C6D2E1" text-anchor="middle">A command in</text>
+<text x="1105" y="485" font-size="24" font-weight="400" fill="#C6D2E1" text-anchor="middle">the terminal</text>
+<circle cx="1105" cy="560" r="24" fill="#1E293B" stroke="#F2656B" stroke-width="6"/>
+<text x="1105" y="569" font-size="24" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+<rect x="970" y="662" width="270" height="216" rx="16" fill="#263449" stroke="#F2656B" stroke-width="3"/>
+<text x="1105" y="712" font-size="32" font-weight="700" fill="#FFFFFF" text-anchor="middle">Refuses</text>
+<text x="1105" y="750" font-size="23" font-weight="400" fill="#C6D2E1" text-anchor="middle" font-family="Consolas, Menlo, 'Courier New', monospace">the two guards</text>
+<text x="1105" y="796" font-size="24" font-weight="400" fill="#C6D2E1" text-anchor="middle">if it would destroy</text>
+<text x="1105" y="829" font-size="24" font-weight="400" fill="#C6D2E1" text-anchor="middle">work or data</text>
+<rect x="1260" y="362" width="270" height="150" rx="16" fill="#263449" stroke="#56C7DC" stroke-width="3"/>
+<text x="1395" y="412" font-size="32" font-weight="700" fill="#FFFFFF" text-anchor="middle">Sees</text>
+<text x="1395" y="452" font-size="24" font-weight="400" fill="#C6D2E1" text-anchor="middle">What the</text>
+<text x="1395" y="485" font-size="24" font-weight="400" fill="#C6D2E1" text-anchor="middle">command printed</text>
+<circle cx="1395" cy="560" r="24" fill="#1E293B" stroke="#F5A04A" stroke-width="6"/>
+<text x="1395" y="569" font-size="24" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+<rect x="1260" y="662" width="270" height="216" rx="16" fill="#263449" stroke="#F5A04A" stroke-width="3"/>
+<text x="1395" y="712" font-size="32" font-weight="700" fill="#FFFFFF" text-anchor="middle">Masks</text>
+<text x="1395" y="750" font-size="23" font-weight="400" fill="#C6D2E1" text-anchor="middle" font-family="Consolas, Menlo, 'Courier New', monospace">secret-redactor</text>
+<text x="1395" y="796" font-size="24" font-weight="400" fill="#C6D2E1" text-anchor="middle">known passwords</text>
+<text x="1395" y="829" font-size="24" font-weight="400" fill="#C6D2E1" text-anchor="middle">in the output</text>
+<rect x="1550" y="362" width="270" height="150" rx="16" fill="#263449" stroke="#56C7DC" stroke-width="3"/>
+<text x="1685" y="412" font-size="32" font-weight="700" fill="#FFFFFF" text-anchor="middle">Finishes</text>
+<text x="1685" y="452" font-size="24" font-weight="400" fill="#C6D2E1" text-anchor="middle">&quot;Done, the tests</text>
+<text x="1685" y="485" font-size="24" font-weight="400" fill="#C6D2E1" text-anchor="middle">pass&quot;</text>
+<circle cx="1685" cy="560" r="24" fill="#1E293B" stroke="#4CC38A" stroke-width="6"/>
+<text x="1685" y="569" font-size="24" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+<rect x="1550" y="662" width="270" height="216" rx="16" fill="#263449" stroke="#4CC38A" stroke-width="3"/>
+<text x="1685" y="712" font-size="32" font-weight="700" fill="#FFFFFF" text-anchor="middle">Holds</text>
+<text x="1685" y="750" font-size="23" font-weight="400" fill="#C6D2E1" text-anchor="middle" font-family="Consolas, Menlo, 'Courier New', monospace">stop-gate</text>
+<text x="1685" y="796" font-size="24" font-weight="400" fill="#C6D2E1" text-anchor="middle">until your check</text>
+<text x="1685" y="829" font-size="24" font-weight="400" fill="#C6D2E1" text-anchor="middle">passes, if you set one</text>
+<text x="960" y="932" font-size="29" font-weight="600" fill="#FFFFFF" text-anchor="middle">A hook can warn, refuse, mask, or hold. It can never approve anything for you.</text>
+<text x="960" y="974" font-size="24" font-weight="400" fill="#91A3BA" text-anchor="middle">The guards also check edits, to protect TAG&#x27;s own files. The price: about 0.8 seconds more for each terminal command.</text>
+<line x1="100" y1="1000" x2="1820" y2="1000" stroke="#3B4C66" stroke-width="2"/>
+<text x="100" y="1042" font-size="22" font-weight="400" fill="#91A3BA" text-anchor="start">TAG 2.0 design tour</text>
+<text x="960" y="1042" font-size="22" font-weight="400" fill="#91A3BA" text-anchor="middle">Go deeper: architecture guide, section 4.7</text>
+<text x="1820" y="1042" font-size="22" font-weight="400" fill="#91A3BA" text-anchor="end">4 / 13</text>
+</svg>

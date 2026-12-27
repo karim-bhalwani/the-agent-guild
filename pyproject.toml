@@ -1,0 +1,40 @@
+[project]
+name = "the-agent-guild"
+version = "2.0.1"
+description = "Development tooling for The Agent Guild (TAG), a GitHub Copilot customization pack."
+authors = [{name = "Karim Bhalwani"}]
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pyyaml>=6.0",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.8.0",
+    "ty>=0.0.1",
+    "jsonschema>=4.0.0",
+    "pip-audit==2.10.1",
+    "pytest>=8.0",
+    "pymarkdownlnt>=0.9.42",
+    "yamllint>=1.38.0",
+]
+
+[tool.ruff]
+# Ruff config: line length and target Python version.
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+# Pin the classic default rule set; ruff 0.17 widened its defaults, which the legacy code was never linted against.
+select = ["E4", "E7", "E9", "F"]
+
+[tool.ty.rules]
+# ty 1.0 renamed unresolved-import to import-not-found; tolerate the old name in existing ignore comments.
+renamed-rule-in-ignore-comment = "ignore"
+
+[tool.pytest.ini_options]
+addopts = "--ignore=tests/mcp"
+
+[tool.ty.src]
+exclude = ["tests/mcp"]

@@ -1,0 +1,27 @@
+---
+# yamllint configuration aligned with yaml-standards.instructions.md
+# Dialect: YAML 1.1 / 1.2 (VS Code default)
+extends: default
+
+rules:
+  # Enforce 2-space indentation (no tabs) per yaml-standards.instructions.md
+  indentation:
+    spaces: 2
+    indent-sequences: true
+    check-multi-line-strings: false
+
+  # Enforce quoted ambiguous booleans per yaml-standards.instructions.md
+  truthy:
+    allowed-values: ['true', 'false']
+    check-keys: true
+
+  # Relax line length — agent-generated YAML legitimately has long prompt strings
+  line-length:
+    max: 200
+    level: warning
+
+  # Document-start marker required per yaml-standards.instructions.md
+  # Set to warning to avoid blocking legacy files that pre-date this rule
+  document-start:
+    present: true
+    level: warning

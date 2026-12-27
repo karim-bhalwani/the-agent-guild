@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" role="img" aria-labelledby="t d" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<title id="t">The stop gate</title>
+<desc id="d">Copilot says done, the gate runs your check, and a failure goes back to Copilot, at most three times.</desc>
+<defs><marker id="a91A3BA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#91A3BA"/></marker><marker id="a56C7DC" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#56C7DC"/></marker><marker id="aF5A04A" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#F5A04A"/></marker><marker id="a4CC38A" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4CC38A"/></marker><marker id="aF2656B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#F2656B"/></marker></defs>
+<rect width="1920" height="1080" fill="#1E293B"/>
+<rect width="1920" height="10" fill="#56C7DC"/>
+<text x="100" y="104" font-size="24" font-weight="700" fill="#56C7DC" text-anchor="start" letter-spacing="4">THE STOP GATE</text>
+<text x="100" y="178" font-size="60" font-weight="700" fill="#FFFFFF" text-anchor="start">&quot;Done&quot; is a claim. Your check is proof</text>
+<rect x="100" y="202" width="150" height="6" rx="3" fill="#F5A04A"/>
+<text x="100" y="258" font-size="30" font-weight="400" fill="#C6D2E1" text-anchor="start">You choose one command, such as your tests. It runs each time Copilot wants to stop.</text>
+<rect x="100" y="360" width="330" height="190" rx="20" fill="#263449" stroke="#56C7DC" stroke-width="4"/>
+<text x="265" y="445" font-size="28" font-weight="400" fill="#C6D2E1" text-anchor="middle">Copilot says</text>
+<text x="265" y="495" font-size="42" font-weight="700" fill="#FFFFFF" text-anchor="middle">&quot;Done&quot;</text>
+<path d="M446 455 L556 455" fill="none" stroke="#91A3BA" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a91A3BA)"/>
+<rect x="572" y="360" width="440" height="190" rx="20" fill="#263449" stroke="#F5A04A" stroke-width="4"/>
+<text x="792" y="420" font-size="28" font-weight="700" fill="#FFFFFF" text-anchor="middle">The gate runs your check</text>
+<rect x="606" y="448" width="372" height="60" rx="10" fill="#1E293B" stroke="#3B4C66" stroke-width="2"/>
+<text x="792" y="487" font-size="25" font-weight="400" fill="#FFFFFF" text-anchor="middle" font-family="Consolas, Menlo, 'Courier New', monospace">uv run pytest -q</text>
+<path d="M1028 455 L1168 455" fill="none" stroke="#4CC38A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a4CC38A)"/>
+<text x="1094" y="434" font-size="25" font-weight="600" fill="#FFFFFF" text-anchor="middle">passes</text>
+<rect x="1184" y="360" width="330" height="190" rx="20" fill="#263449" stroke="#4CC38A" stroke-width="4"/>
+<path d="M1225.7 456 l10.4 11.700000000000001 l19.5 -24.7" fill="none" stroke="#4CC38A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1370" y="450" font-size="31" font-weight="700" fill="#FFFFFF" text-anchor="middle">Really done</text>
+<text x="1370" y="492" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="middle">you get the result</text>
+<path d="M792 562 L792 625 L265 625 L265 566" fill="none" stroke="#F2656B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#aF2656B)"/>
+<text x="528" y="609" font-size="24" font-weight="600" fill="#FFFFFF" text-anchor="middle">fails: Copilot gets the error</text>
+<rect x="1560" y="360" width="260" height="265" rx="20" fill="#263449" stroke="#3B4C66" stroke-width="3"/>
+<text x="1690" y="430" font-size="68" font-weight="700" fill="#F5A04A" text-anchor="middle">3</text>
+<text x="1690" y="484" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="middle">times at most.</text>
+<text x="1690" y="518" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="middle">Then it may stop,</text>
+<text x="1690" y="552" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="middle">and you are told</text>
+<text x="100" y="700" font-size="30" font-weight="700" fill="#FFFFFF" text-anchor="start">Why it works this way</text>
+<rect x="100" y="726" width="412" height="170" rx="16" fill="#263449" stroke="#3B4C66" stroke-width="2"/>
+<rect x="100" y="746" width="7" height="130" fill="#56C7DC"/>
+<text x="134" y="776" font-size="28" font-weight="700" fill="#FFFFFF" text-anchor="start">Off until you set it</text>
+<text x="134" y="822" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="start">No surprise test runs. You</text>
+<text x="134" y="856" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="start">turn it on for each folder.</text>
+<rect x="536" y="726" width="412" height="170" rx="16" fill="#263449" stroke="#3B4C66" stroke-width="2"/>
+<rect x="536" y="746" width="7" height="130" fill="#56C7DC"/>
+<text x="570" y="776" font-size="28" font-weight="700" fill="#FFFFFF" text-anchor="start">The command is yours</text>
+<text x="570" y="822" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="start">It is stored in your profile. A</text>
+<text x="570" y="856" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="start">repository cannot choose it.</text>
+<rect x="972" y="726" width="412" height="170" rx="16" fill="#263449" stroke="#3B4C66" stroke-width="2"/>
+<rect x="972" y="746" width="7" height="130" fill="#56C7DC"/>
+<text x="1006" y="776" font-size="28" font-weight="700" fill="#FFFFFF" text-anchor="start">It skips what passed</text>
+<text x="1006" y="822" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="start">If nothing changed since the</text>
+<text x="1006" y="856" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="start">last pass, it does not run.</text>
+<rect x="1408" y="726" width="412" height="170" rx="16" fill="#263449" stroke="#3B4C66" stroke-width="2"/>
+<rect x="1408" y="746" width="7" height="130" fill="#56C7DC"/>
+<text x="1442" y="776" font-size="28" font-weight="700" fill="#FFFFFF" text-anchor="start">It has a time limit</text>
+<text x="1442" y="822" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="start">A check that takes too long</text>
+<text x="1442" y="856" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="start">does not hold Copilot.</text>
+<text x="960" y="952" font-size="25" font-weight="400" fill="#91A3BA" text-anchor="middle">It helps an honest agent to finish the job. It does not contain a dishonest one.</text>
+<line x1="100" y1="1000" x2="1820" y2="1000" stroke="#3B4C66" stroke-width="2"/>
+<text x="100" y="1042" font-size="22" font-weight="400" fill="#91A3BA" text-anchor="start">TAG 2.0 design tour</text>
+<text x="960" y="1042" font-size="22" font-weight="400" fill="#91A3BA" text-anchor="middle">Go deeper: architecture guide, section 11.6</text>
+<text x="1820" y="1042" font-size="22" font-weight="400" fill="#91A3BA" text-anchor="end">6 / 13</text>
+</svg>

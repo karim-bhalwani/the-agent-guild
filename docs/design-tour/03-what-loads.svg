@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" role="img" aria-labelledby="t d" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<title id="t">What Copilot loads, and when</title>
+<desc id="d">Five steps, from always loaded to only when needed: core rules, the agent and its skills, rules for the file type, other skills, and reference files.</desc>
+<defs><marker id="a91A3BA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#91A3BA"/></marker><marker id="a56C7DC" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#56C7DC"/></marker><marker id="aF5A04A" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#F5A04A"/></marker><marker id="a4CC38A" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4CC38A"/></marker><marker id="aF2656B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#F2656B"/></marker></defs>
+<rect width="1920" height="1080" fill="#1E293B"/>
+<rect width="1920" height="10" fill="#56C7DC"/>
+<text x="100" y="104" font-size="24" font-weight="700" fill="#56C7DC" text-anchor="start" letter-spacing="4">WHAT COPILOT LOADS</text>
+<text x="100" y="178" font-size="60" font-weight="700" fill="#FFFFFF" text-anchor="start">Not everything, and not at once</text>
+<rect x="100" y="202" width="150" height="6" rx="3" fill="#F5A04A"/>
+<text x="100" y="258" font-size="30" font-weight="400" fill="#C6D2E1" text-anchor="start">All the text an agent reads competes with your code for its attention. So TAG loads in steps.</text>
+<text x="100" y="330" font-size="24" font-weight="600" fill="#91A3BA" text-anchor="start">Dashed: only when the task calls for it</text>
+<text x="1230" y="330" font-size="24" font-weight="600" fill="#91A3BA" text-anchor="start">Example: a slow report in orders.sql</text>
+<rect x="100" y="350" width="420" height="96" rx="16" fill="#263449" stroke="#56C7DC" stroke-width="3"/>
+<text x="132" y="391" font-size="29" font-weight="700" fill="#FFFFFF" text-anchor="start">Always</text>
+<text x="132" y="426" font-size="24" font-weight="400" fill="#C6D2E1" text-anchor="start">The core rules</text>
+<line x1="534" y1="398" x2="1210" y2="398" stroke="#3B4C66" stroke-width="3" stroke-dasharray="4 9"/>
+<text x="1230" y="406" font-size="26" font-weight="400" fill="#FFFFFF" text-anchor="start" font-family="Consolas, Menlo, 'Courier New', monospace">core-behavior</text>
+<rect x="100" y="462" width="590" height="96" rx="16" fill="#263449" stroke="#56C7DC" stroke-width="3"/>
+<text x="132" y="503" font-size="29" font-weight="700" fill="#FFFFFF" text-anchor="start">When you pick an agent</text>
+<text x="132" y="538" font-size="24" font-weight="400" fill="#C6D2E1" text-anchor="start">Its role, and one or two skills it always needs</text>
+<line x1="704" y1="510" x2="1210" y2="510" stroke="#3B4C66" stroke-width="3" stroke-dasharray="4 9"/>
+<text x="1230" y="518" font-size="26" font-weight="400" fill="#FFFFFF" text-anchor="start" font-family="Consolas, Menlo, 'Courier New', monospace">data-analyst, with its skills</text>
+<rect x="100" y="574" width="760" height="96" rx="16" fill="#263449" stroke="#56C7DC" stroke-width="3"/>
+<text x="132" y="615" font-size="29" font-weight="700" fill="#FFFFFF" text-anchor="start">When it touches a file</text>
+<text x="132" y="650" font-size="24" font-weight="400" fill="#C6D2E1" text-anchor="start">The rules for that type of file</text>
+<line x1="874" y1="622" x2="1210" y2="622" stroke="#3B4C66" stroke-width="3" stroke-dasharray="4 9"/>
+<text x="1230" y="614" font-size="26" font-weight="400" fill="#FFFFFF" text-anchor="start" font-family="Consolas, Menlo, 'Courier New', monospace">sql-standards</text>
+<text x="1230" y="650" font-size="26" font-weight="400" fill="#FFFFFF" text-anchor="start" font-family="Consolas, Menlo, 'Courier New', monospace">data-privacy-safety</text>
+<rect x="100" y="686" width="930" height="96" rx="16" fill="#263449" stroke="#91A3BA" stroke-width="3" stroke-dasharray="10 8"/>
+<text x="132" y="727" font-size="29" font-weight="700" fill="#FFFFFF" text-anchor="start">When the task needs it</text>
+<text x="132" y="762" font-size="24" font-weight="400" fill="#C6D2E1" text-anchor="start">More skills, opened one by one</text>
+<line x1="1044" y1="734" x2="1210" y2="734" stroke="#3B4C66" stroke-width="3" stroke-dasharray="4 9"/>
+<text x="1230" y="742" font-size="26" font-weight="400" fill="#FFFFFF" text-anchor="start" font-family="Consolas, Menlo, 'Courier New', monospace">performance-hints</text>
+<rect x="100" y="798" width="1100" height="96" rx="16" fill="#263449" stroke="#91A3BA" stroke-width="3" stroke-dasharray="10 8"/>
+<text x="132" y="839" font-size="29" font-weight="700" fill="#FFFFFF" text-anchor="start">When a skill points to it</text>
+<text x="132" y="874" font-size="24" font-weight="400" fill="#C6D2E1" text-anchor="start">References, scripts, and templates</text>
+<text x="1230" y="854" font-size="26" font-weight="400" fill="#FFFFFF" text-anchor="start" font-family="Consolas, Menlo, 'Courier New', monospace">the &quot;measure&quot; reference</text>
+<text x="960" y="958" font-size="28" font-weight="600" fill="#F5A04A" text-anchor="middle">Text that is always on costs space in every session, so it has to earn its place.</text>
+<line x1="100" y1="1000" x2="1820" y2="1000" stroke="#3B4C66" stroke-width="2"/>
+<text x="100" y="1042" font-size="22" font-weight="400" fill="#91A3BA" text-anchor="start">TAG 2.0 design tour</text>
+<text x="960" y="1042" font-size="22" font-weight="400" fill="#91A3BA" text-anchor="middle">Go deeper: architecture guide, section 9.1</text>
+<text x="1820" y="1042" font-size="22" font-weight="400" fill="#91A3BA" text-anchor="end">3 / 13</text>
+</svg>

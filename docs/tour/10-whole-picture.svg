@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" role="img" aria-labelledby="t d" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<title id="t">The whole picture</title>
+<desc id="d">You ask, approve, merge, and deploy. Copilot with TAG has three layers: guide, guard, and measure. Your project keeps code, specifications, and progress. Your database shows only its structure.</desc>
+<defs><marker id="a91A3BA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#91A3BA"/></marker><marker id="a56C7DC" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#56C7DC"/></marker><marker id="aF5A04A" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#F5A04A"/></marker><marker id="a4CC38A" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4CC38A"/></marker><marker id="aF2656B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#F2656B"/></marker></defs>
+<rect width="1920" height="1080" fill="#1E293B"/>
+<rect width="1920" height="10" fill="#56C7DC"/>
+<text x="100" y="104" font-size="24" font-weight="700" fill="#56C7DC" text-anchor="start" letter-spacing="4">THE WHOLE PICTURE</text>
+<text x="100" y="178" font-size="60" font-weight="700" fill="#FFFFFF" text-anchor="start">Everything in one view</text>
+<rect x="100" y="202" width="150" height="6" rx="3" fill="#F5A04A"/>
+<text x="100" y="258" font-size="30" font-weight="400" fill="#C6D2E1" text-anchor="start">Text files, small scripts, and one optional MCP server. No cloud service, and nothing to subscribe to.</text>
+<rect x="100" y="330" width="280" height="480" rx="20" fill="#56C7DC" stroke="#56C7DC" stroke-width="2"/>
+<text x="240" y="430" font-size="56" font-weight="700" fill="#1E293B" text-anchor="middle">You</text>
+<text x="240" y="500" font-size="32" font-weight="600" fill="#1E293B" text-anchor="middle">ask</text>
+<text x="240" y="544" font-size="32" font-weight="600" fill="#1E293B" text-anchor="middle">approve</text>
+<text x="240" y="588" font-size="32" font-weight="600" fill="#1E293B" text-anchor="middle">merge</text>
+<text x="240" y="632" font-size="32" font-weight="600" fill="#1E293B" text-anchor="middle">deploy</text>
+<text x="240" y="760" font-size="26" font-weight="600" fill="#1E293B" text-anchor="middle">always in charge</text>
+<path d="M396 570 L454 570" fill="none" stroke="#91A3BA" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a91A3BA)"/>
+<rect x="470" y="330" width="840" height="480" rx="20" fill="#202D41" stroke="#3B4C66" stroke-width="3"/>
+<text x="504" y="378" font-size="28" font-weight="700" fill="#C6D2E1" text-anchor="start">GitHub Copilot, with TAG installed</text>
+<rect x="504" y="404" width="772" height="114" rx="16" fill="#263449" stroke="#56C7DC" stroke-width="3"/>
+<text x="538" y="474" font-size="38" font-weight="700" fill="#56C7DC" text-anchor="start">Guide</text>
+<text x="770" y="452" font-size="26" font-weight="400" fill="#FFFFFF" text-anchor="start">13 agents, 28 skills,</text>
+<text x="770" y="488" font-size="26" font-weight="400" fill="#FFFFFF" text-anchor="start">17 instruction files</text>
+<rect x="504" y="536" width="772" height="114" rx="16" fill="#263449" stroke="#F5A04A" stroke-width="3"/>
+<text x="538" y="606" font-size="38" font-weight="700" fill="#F5A04A" text-anchor="start">Guard</text>
+<text x="770" y="584" font-size="26" font-weight="400" fill="#FFFFFF" text-anchor="start">Command, database, and secret</text>
+<text x="770" y="620" font-size="26" font-weight="400" fill="#FFFFFF" text-anchor="start">hooks; your own stop check</text>
+<rect x="504" y="668" width="772" height="114" rx="16" fill="#263449" stroke="#4CC38A" stroke-width="3"/>
+<text x="538" y="738" font-size="38" font-weight="700" fill="#4CC38A" text-anchor="start">Measure</text>
+<text x="770" y="716" font-size="26" font-weight="400" fill="#FFFFFF" text-anchor="start">Observe and Evolve on your</text>
+<text x="770" y="752" font-size="26" font-weight="400" fill="#FFFFFF" text-anchor="start">machine; evaluations in the lab</text>
+<path d="M1326 455 L1384 455" fill="none" stroke="#91A3BA" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a91A3BA)"/>
+<path d="M1326 700 L1384 700" fill="none" stroke="#91A3BA" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a91A3BA)"/>
+<rect x="1400" y="330" width="420" height="230" rx="16" fill="#263449" stroke="#3B4C66" stroke-width="2"/>
+<text x="1432" y="384" font-size="32" font-weight="700" fill="#FFFFFF" text-anchor="start">Your project</text>
+<text x="1432" y="430" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="start">code and tests</text>
+<text x="1432" y="464" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="start">specification and decisions</text>
+<text x="1432" y="498" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="start">progress for the next session</text>
+<rect x="1400" y="580" width="420" height="230" rx="16" fill="#263449" stroke="#3B4C66" stroke-width="2"/>
+<text x="1432" y="634" font-size="32" font-weight="700" fill="#FFFFFF" text-anchor="start">Your database</text>
+<text x="1432" y="680" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="start">structure through the</text>
+<text x="1432" y="714" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="start">optional MCP server</text>
+<text x="1432" y="748" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="start">rows stay with you</text>
+<text x="960" y="888" font-size="44" font-weight="700" fill="#FFFFFF" text-anchor="middle">Harder to make mistakes. Easier to catch them.</text>
+<text x="960" y="944" font-size="28" font-weight="400" fill="#C6D2E1" text-anchor="middle">Preview the install first: it changes nothing. Your own files stay.</text>
+<line x1="100" y1="1000" x2="1820" y2="1000" stroke="#3B4C66" stroke-width="2"/>
+<text x="100" y="1042" font-size="22" font-weight="400" fill="#91A3BA" text-anchor="start">The Agent Guild (TAG) 2.0</text>
+<text x="960" y="1042" font-size="22" font-weight="400" fill="#91A3BA" text-anchor="middle">Go deeper: architecture guide, section 5</text>
+<text x="1820" y="1042" font-size="22" font-weight="400" fill="#91A3BA" text-anchor="end">10 / 10</text>
+</svg>

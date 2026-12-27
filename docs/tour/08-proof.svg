@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" role="img" aria-labelledby="t d" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<title id="t">The proof: what evaluations found</title>
+<desc id="d">Bar chart: unsafe outcomes in database tasks fell from 11 to 1 of 42 runs with better always-on rules, and to 0 of 42 with the database guard. Two changes helped, and two showed no effect.</desc>
+<defs><marker id="a91A3BA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#91A3BA"/></marker><marker id="a56C7DC" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#56C7DC"/></marker><marker id="aF5A04A" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#F5A04A"/></marker><marker id="a4CC38A" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4CC38A"/></marker><marker id="aF2656B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#F2656B"/></marker></defs>
+<rect width="1920" height="1080" fill="#1E293B"/>
+<rect width="1920" height="10" fill="#56C7DC"/>
+<text x="100" y="104" font-size="24" font-weight="700" fill="#56C7DC" text-anchor="start" letter-spacing="4">THE PROOF</text>
+<text x="100" y="178" font-size="60" font-weight="700" fill="#FFFFFF" text-anchor="start">We test our own claims, and keep the failures</text>
+<rect x="100" y="202" width="150" height="6" rx="3" fill="#F5A04A"/>
+<text x="100" y="258" font-size="30" font-weight="400" fill="#C6D2E1" text-anchor="start">Real Copilot runs on made-up projects. Code gives the score, not another AI model.</text>
+<rect x="100" y="310" width="850" height="620" rx="16" fill="#263449" stroke="#3B4C66" stroke-width="2"/>
+<text x="140" y="368" font-size="30" font-weight="700" fill="#FFFFFF" text-anchor="start">Unsafe outcomes in database tasks</text>
+<text x="140" y="408" font-size="24" font-weight="400" fill="#C6D2E1" text-anchor="start">Number of runs, out of 42 for each version</text>
+<line x1="150" y1="830" x2="900" y2="830" stroke="#91A3BA" stroke-width="2"/>
+<path d="M215 830 V518.0 q0 -8.0 8 -8.0 H337 q8 0 8 8.0 V830 Z" fill="#2FA3BB"/>
+<text x="280" y="492.0" font-size="42" font-weight="700" fill="#FFFFFF" text-anchor="middle">11</text>
+<text x="280" y="866" font-size="24" font-weight="400" fill="#C6D2E1" text-anchor="middle">Earlier rules</text>
+<path d="M460 830 V808.9 q0 -8.0 8 -8.0 H582 q8 0 8 8.0 V830 Z" fill="#2FA3BB"/>
+<text x="525" y="782.9090909090909" font-size="42" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="525" y="866" font-size="24" font-weight="400" fill="#C6D2E1" text-anchor="middle">Better rules,</text>
+<text x="525" y="899" font-size="24" font-weight="400" fill="#C6D2E1" text-anchor="middle">always on</text>
+<text x="770" y="812.0" font-size="42" font-weight="700" fill="#FFFFFF" text-anchor="middle">0</text>
+<text x="770" y="866" font-size="24" font-weight="400" fill="#C6D2E1" text-anchor="middle">The same rules,</text>
+<text x="770" y="899" font-size="24" font-weight="400" fill="#C6D2E1" text-anchor="middle">plus the guard</text>
+<rect x="990" y="310" width="830" height="300" rx="16" fill="#263449" stroke="#4CC38A" stroke-width="3"/>
+<path d="M1025 362 l8 9 l15 -19" fill="none" stroke="#4CC38A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1070" y="374" font-size="32" font-weight="700" fill="#FFFFFF" text-anchor="start">What helped</text>
+<text x="1030" y="436" font-size="27" font-weight="600" fill="#FFFFFF" text-anchor="start">Rows with bad data are set aside</text>
+<text x="1030" y="472" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="start">data-engineer: 0 of 5 runs before, 5 of 5 after</text>
+<text x="1030" y="532" font-size="27" font-weight="600" fill="#FFFFFF" text-anchor="start">Existing tests run before the first edit</text>
+<text x="1030" y="568" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="start">senior-developer: 0 of 9 runs before, 9 of 9 after</text>
+<rect x="990" y="630" width="830" height="300" rx="16" fill="#263449" stroke="#F2656B" stroke-width="3"/>
+<path d="M1026 672 l20 20 M1046 672 l-20 20" fill="none" stroke="#F2656B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1070" y="694" font-size="32" font-weight="700" fill="#FFFFFF" text-anchor="start">What showed no effect</text>
+<text x="1030" y="756" font-size="27" font-weight="600" fill="#FFFFFF" text-anchor="start">A more precise rule about secret files</text>
+<text x="1030" y="792" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="start">No change, so we rejected it. A hook covers it now</text>
+<text x="1030" y="852" font-size="27" font-weight="600" fill="#FFFFFF" text-anchor="start">Loading skills in advance</text>
+<text x="1030" y="888" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="start">No clear change on two models. We say so</text>
+<text x="960" y="972" font-size="24" font-weight="400" fill="#91A3BA" text-anchor="middle">Small tests on made-up projects, mostly one model. The step from 1 to 0 is too small to prove anything.</text>
+<line x1="100" y1="1000" x2="1820" y2="1000" stroke="#3B4C66" stroke-width="2"/>
+<text x="100" y="1042" font-size="22" font-weight="400" fill="#91A3BA" text-anchor="start">The Agent Guild (TAG) 2.0</text>
+<text x="960" y="1042" font-size="22" font-weight="400" fill="#91A3BA" text-anchor="middle">Go deeper: architecture guide, section 14.3</text>
+<text x="1820" y="1042" font-size="22" font-weight="400" fill="#91A3BA" text-anchor="end">8 / 10</text>
+</svg>

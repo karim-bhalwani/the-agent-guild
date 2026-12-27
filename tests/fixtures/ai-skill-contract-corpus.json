@@ -1,0 +1,558 @@
+{
+  "version": "2.0",
+  "description": "Labelled SKILL.md files for ai.skill-contract. label: finding, clean, out-of-scope, or gap (known silence). Version 1.0 was written before the check, from the documentation. Version 2.0 follows a live check of VS Code 1.151.1 on 2026-12-24, which loads a skill whose name is missing, invalid, or different from its folder, or whose description is missing.",
+  "cases": [
+    {
+      "id": "name-other-folder",
+      "label": "clean",
+      "path": ".github/skills/my-skill/SKILL.md",
+      "expected": [],
+      "content": "---\nname: other-skill\ndescription: Does a thing. Use when asked.\n---\n\n# Title\n",
+      "note": "VS Code 1.151.1 loads this skill, although the documentation says it is not valid."
+    },
+    {
+      "id": "name-other-folder-claude",
+      "label": "clean",
+      "path": ".claude/skills/my-skill/SKILL.md",
+      "expected": [],
+      "content": "---\nname: other-skill\ndescription: Does a thing. Use when asked.\n---\n\n# Title\n",
+      "note": "VS Code 1.151.1 loads this skill, although the documentation says it is not valid."
+    },
+    {
+      "id": "name-other-folder-agents",
+      "label": "clean",
+      "path": ".agents/skills/my-skill/SKILL.md",
+      "expected": [],
+      "content": "---\nname: \"other-skill\"\ndescription: Does a thing. Use when asked.\n---\n\n# Title\n",
+      "note": "VS Code 1.151.1 loads this skill, although the documentation says it is not valid."
+    },
+    {
+      "id": "name-other-folder-pack",
+      "label": "clean",
+      "path": "skills/my-skill/SKILL.md",
+      "expected": [],
+      "content": "---\nname: 'other-skill'  # note\ndescription: Does a thing. Use when asked.\n---\n\n# Title\n",
+      "note": "VS Code 1.151.1 loads this skill, although the documentation says it is not valid."
+    },
+    {
+      "id": "name-spaces",
+      "label": "clean",
+      "path": ".github/skills/my-skill/SKILL.md",
+      "expected": [],
+      "content": "---\nname: My Skill\ndescription: Does a thing. Use when asked.\n---\n\n# Title\n",
+      "note": "VS Code 1.151.1 loads this skill, although the documentation says it is not valid."
+    },
+    {
+      "id": "name-uppercase",
+      "label": "clean",
+      "path": ".github/skills/my-skill/SKILL.md",
+      "expected": [],
+      "content": "---\nname: My-Skill\ndescription: Does a thing. Use when asked.\n---\n\n# Title\n",
+      "note": "VS Code 1.151.1 loads this skill, although the documentation says it is not valid."
+    },
+    {
+      "id": "name-underscore",
+      "label": "clean",
+      "path": ".github/skills/my_skill/SKILL.md",
+      "expected": [],
+      "content": "---\nname: my_skill\ndescription: Does a thing. Use when asked.\n---\n\n# Title\n",
+      "note": "VS Code 1.151.1 loads this skill, although the documentation says it is not valid."
+    },
+    {
+      "id": "name-namespace-slash",
+      "label": "clean",
+      "path": ".github/skills/my-skill/SKILL.md",
+      "expected": [],
+      "content": "---\nname: acme/my-skill\ndescription: Does a thing. Use when asked.\n---\n\n# Title\n",
+      "note": "VS Code 1.151.1 loads this skill, although the documentation says it is not valid."
+    },
+    {
+      "id": "name-namespace-colon",
+      "label": "clean",
+      "path": ".github/skills/my-skill/SKILL.md",
+      "expected": [],
+      "content": "---\nname: acme:my-skill\ndescription: Does a thing. Use when asked.\n---\n\n# Title\n",
+      "note": "VS Code 1.151.1 loads this skill, although the documentation says it is not valid."
+    },
+    {
+      "id": "name-dot",
+      "label": "clean",
+      "path": ".github/skills/my-skill/SKILL.md",
+      "expected": [],
+      "content": "---\nname: my.skill\ndescription: Does a thing. Use when asked.\n---\n\n# Title\n",
+      "note": "VS Code 1.151.1 loads this skill, although the documentation says it is not valid."
+    },
+    {
+      "id": "name-65-characters",
+      "label": "clean",
+      "path": ".github/skills/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/SKILL.md",
+      "expected": [],
+      "content": "---\nname: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\ndescription: Does a thing. Use when asked.\n---\n\n# Title\n",
+      "note": "VS Code 1.151.1 loads this skill, although the documentation says it is not valid."
+    },
+    {
+      "id": "name-missing",
+      "label": "clean",
+      "path": ".github/skills/my-skill/SKILL.md",
+      "expected": [],
+      "content": "---\ndescription: Does a thing. Use when asked.\n---\n\n# Title\n",
+      "note": "VS Code 1.151.1 loads this skill, although the documentation says it is not valid."
+    },
+    {
+      "id": "name-empty",
+      "label": "clean",
+      "path": ".github/skills/my-skill/SKILL.md",
+      "expected": [],
+      "content": "---\nname: \ndescription: Does a thing. Use when asked.\n---\n\n# Title\n",
+      "note": "VS Code 1.151.1 loads this skill, although the documentation says it is not valid."
+    },
+    {
+      "id": "name-empty-quotes",
+      "label": "clean",
+      "path": ".github/skills/my-skill/SKILL.md",
+      "expected": [],
+      "content": "---\nname: \"\"\ndescription: Does a thing. Use when asked.\n---\n\n# Title\n",
+      "note": "VS Code 1.151.1 loads this skill, although the documentation says it is not valid."
+    },
+    {
+      "id": "name-null",
+      "label": "clean",
+      "path": ".github/skills/my-skill/SKILL.md",
+      "expected": [],
+      "content": "---\nname: ~\ndescription: Does a thing. Use when asked.\n---\n\n# Title\n",
+      "note": "VS Code 1.151.1 loads this skill, although the documentation says it is not valid."
+    },
+    {
+      "id": "description-missing",
+      "label": "clean",
+      "path": ".github/skills/my-skill/SKILL.md",
+      "expected": [],
+      "content": "---\nname: my-skill\n---\n\n# Title\n",
+      "note": "VS Code 1.151.1 loads this skill, although the documentation says it is not valid."
+    },
+    {
+      "id": "description-empty",
+      "label": "clean",
+      "path": ".github/skills/my-skill/SKILL.md",
+      "expected": [],
+      "content": "---\nname: my-skill\ndescription: \n---\n\n# Title\n",
+      "note": "VS Code 1.151.1 loads this skill, although the documentation says it is not valid."
+    },
+    {
+      "id": "description-comment-only",
+      "label": "clean",
+      "path": ".github/skills/my-skill/SKILL.md",
+      "expected": [],
+      "content": "---\nname: my-skill\ndescription: # to do\n---\n\n# Title\n",
+      "note": "VS Code 1.151.1 loads this skill, although the documentation says it is not valid."
+    },
+    {
+      "id": "description-1025",
+      "label": "finding",
+      "path": ".github/skills/my-skill/SKILL.md",
+      "expected": [
+        "description-long"
+      ],
+      "content": "---\nname: my-skill\ndescription: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n---\n\n# Title\n"
+    },
+    {
+      "id": "description-1025-quoted",
+      "label": "finding",
+      "path": ".github/skills/my-skill/SKILL.md",
+      "expected": [
+        "description-long"
+      ],
+      "content": "---\nname: my-skill\ndescription: \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"\n---\n\n# Title\n"
+    },
+    {
+      "id": "both-missing",
+      "label": "clean",
+      "path": ".github/skills/my-skill/SKILL.md",
+      "expected": [],
+      "content": "---\nlicense: MIT\n---\n\n# Title\n",
+      "note": "VS Code 1.151.1 loads this skill, although the documentation says it is not valid."
+    },
+    {
+      "id": "name-invalid-and-no-description",
+      "label": "clean",
+      "path": ".github/skills/my-skill/SKILL.md",
+      "expected": [],
+      "content": "---\nname: My Skill\n---\n\n# Title\n",
+      "note": "VS Code 1.151.1 loads this skill, although the documentation says it is not valid."
+    },
+    {
+      "id": "no-frontmatter",
+      "label": "finding",
+      "path": ".github/skills/my-skill/SKILL.md",
+      "expected": [
+        "frontmatter-missing"
+      ],
+      "content": "# My skill\n\nDo the thing.\n"
+    },
+    {
+      "id": "empty-file",
+      "label": "finding",
+      "path": ".github/skills/my-skill/SKILL.md",
+      "expected": [
+        "frontmatter-missing"
+      ],
+      "content": ""
+    },
+    {
+      "id": "frontmatter-not-closed",
+      "label": "finding",
+      "path": ".github/skills/my-skill/SKILL.md",
+      "expected": [
+        "frontmatter-missing"
+      ],
+      "content": "---\nname: my-skill\ndescription: Does a thing.\n\n# Title\n"
+    },
+    {
+      "id": "colon-in-description",
+      "label": "finding",
+      "path": ".github/skills/my-skill/SKILL.md",
+      "expected": [
+        "frontmatter-yaml"
+      ],
+      "content": "---\nname: my-skill\ndescription: Reviews code. Use when: the user asks for a review.\n---\n\n# Title\n"
+    },
+    {
+      "id": "colon-at-end",
+      "label": "finding",
+      "path": ".github/skills/my-skill/SKILL.md",
+      "expected": [
+        "frontmatter-yaml"
+      ],
+      "content": "---\nname: my-skill\ndescription: Reviews the following:\n---\n\n# Title\n"
+    },
+    {
+      "id": "colon-in-other-field",
+      "label": "finding",
+      "path": ".github/skills/my-skill/SKILL.md",
+      "expected": [
+        "frontmatter-yaml"
+      ],
+      "content": "---\nname: my-skill\ndescription: Does a thing. Use when asked.\nargument-hint: path: the file to read\n---\n\n# Title\n"
+    },
+    {
+      "id": "colon-hides-other-problems",
+      "label": "finding",
+      "path": ".github/skills/my-skill/SKILL.md",
+      "expected": [
+        "frontmatter-yaml"
+      ],
+      "content": "---\nname: other-skill\ndescription: Use when: asked.\n---\n\n# Title\n"
+    },
+    {
+      "id": "crlf-name-other-folder",
+      "label": "clean",
+      "path": ".github/skills/my-skill/SKILL.md",
+      "expected": [],
+      "content": "---\r\nname: other-skill\r\ndescription: Does a thing. Use when asked.\r\n---\r\n\r\n# Title\r\n",
+      "note": "VS Code 1.151.1 loads this skill, although the documentation says it is not valid."
+    },
+    {
+      "id": "plain",
+      "label": "clean",
+      "path": ".github/skills/my-skill/SKILL.md",
+      "expected": [],
+      "content": "---\nname: my-skill\ndescription: Does a thing. Use when asked.\n---\n\n# Title\n"
+    },
+    {
+      "id": "pack-layout",
+      "label": "clean",
+      "path": "skills/my-skill/SKILL.md",
+      "expected": [],
+      "content": "---\nname: my-skill\ndescription: Does a thing. Use when asked.\n---\n\n# Title\n"
+    },
+    {
+      "id": "crlf",
+      "label": "clean",
+      "path": ".github/skills/my-skill/SKILL.md",
+      "expected": [],
+      "content": "---\r\nname: my-skill\r\ndescription: Does a thing. Use when asked.\r\n---\r\n\r\n# Title\r\n"
+    },
+    {
+      "id": "quoted-colon-double",
+      "label": "clean",
+      "path": ".github/skills/my-skill/SKILL.md",
+      "expected": [],
+      "content": "---\nname: my-skill\ndescription: \"Reviews code. USE FOR: reviews. DO NOT USE FOR: fixes.\"\n---\n\n# Title\n"
+    },
+    {
+      "id": "quoted-colon-single",
+      "label": "clean",
+      "path": ".github/skills/my-skill/SKILL.md",
+      "expected": [],
+      "content": "---\nname: my-skill\ndescription: 'Reviews code. Use when: asked. It''s quick.'\n---\n\n# Title\n"
+    },
+    {
+      "id": "url-in-description",
+      "label": "clean",
+      "path": ".github/skills/my-skill/SKILL.md",
+      "expected": [],
+      "content": "---\nname: my-skill\ndescription: Reads https://example.com/a and C:/temp files.\n---\n\n# Title\n"
+    },
+    {
+      "id": "time-in-description",
+      "label": "clean",
+      "path": ".github/skills/my-skill/SKILL.md",
+      "expected": [],
+      "content": "---\nname: my-skill\ndescription: Runs at 10:30 each day.\n---\n\n# Title\n"
+    },
+    {
+      "id": "comment-after-name",
+      "label": "clean",
+      "path": ".github/skills/my-skill/SKILL.md",
+      "expected": [],
+      "content": "---\nname: my-skill # the folder name\ndescription: Does a thing. Use when asked.\n---\n\n# Title\n"
+    },
+    {
+      "id": "colon-in-comment",
+      "label": "clean",
+      "path": ".github/skills/my-skill/SKILL.md",
+      "expected": [],
+      "content": "---\nname: my-skill\ndescription: Does a thing. # note: internal\n---\n\n# Title\n"
+    },
+    {
+      "id": "hash-without-space",
+      "label": "clean",
+      "path": ".github/skills/my-skill/SKILL.md",
+      "expected": [],
+      "content": "---\nname: my-skill\ndescription: Handles C#, F# and issue#12.\n---\n\n# Title\n"
+    },
+    {
+      "id": "space-before-colon",
+      "label": "clean",
+      "path": ".github/skills/my-skill/SKILL.md",
+      "expected": [],
+      "content": "---\nname : my-skill\ndescription : Does a thing.\n---\n"
+    },
+    {
+      "id": "folded-description",
+      "label": "clean",
+      "path": ".github/skills/my-skill/SKILL.md",
+      "expected": [],
+      "content": "---\nname: my-skill\ndescription: >-\n  Reviews code. Use when: the user asks.\n  Not for fixes.\n---\n"
+    },
+    {
+      "id": "literal-description",
+      "label": "clean",
+      "path": ".github/skills/my-skill/SKILL.md",
+      "expected": [],
+      "content": "---\nname: my-skill\ndescription: |\n  Reviews code: all of it.\n---\n"
+    },
+    {
+      "id": "description-on-next-line",
+      "label": "clean",
+      "path": ".github/skills/my-skill/SKILL.md",
+      "expected": [],
+      "content": "---\nname: my-skill\ndescription:\n  Reviews code when asked.\n---\n"
+    },
+    {
+      "id": "long-folded-description",
+      "label": "clean",
+      "path": ".github/skills/my-skill/SKILL.md",
+      "expected": [],
+      "content": "---\nname: my-skill\ndescription: Reviews code\n  when asked.\n---\n"
+    },
+    {
+      "id": "nested-metadata",
+      "label": "clean",
+      "path": ".github/skills/my-skill/SKILL.md",
+      "expected": [],
+      "content": "---\nname: my-skill\ndescription: Does a thing. Use when asked.\nmetadata:\n  version: \"2.0\"\n  dependencies: [\"architect\", \"ops\"]\n---\n\n# Title\n"
+    },
+    {
+      "id": "list-field",
+      "label": "clean",
+      "path": ".github/skills/my-skill/SKILL.md",
+      "expected": [],
+      "content": "---\nname: my-skill\ndescription: Does a thing. Use when asked.\nallowed-tools:\n- read\n- search\n---\n\n# Title\n"
+    },
+    {
+      "id": "flow-list",
+      "label": "clean",
+      "path": ".github/skills/my-skill/SKILL.md",
+      "expected": [],
+      "content": "---\nname: my-skill\ndescription: Does a thing. Use when asked.\nargument-hint: [a, b]\n---\n\n# Title\n"
+    },
+    {
+      "id": "comments-and-blank-lines",
+      "label": "clean",
+      "path": ".github/skills/my-skill/SKILL.md",
+      "expected": [],
+      "content": "---\nname: my-skill\ndescription: Does a thing. Use when asked.\n\n# a comment: with a colon\n\nlicense: MIT\n---\n\n# Title\n"
+    },
+    {
+      "id": "name-64-characters",
+      "label": "clean",
+      "path": ".github/skills/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/SKILL.md",
+      "expected": [],
+      "content": "---\nname: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\ndescription: Does a thing. Use when asked.\n---\n\n# Title\n"
+    },
+    {
+      "id": "digits-only-quoted",
+      "label": "clean",
+      "path": ".github/skills/2048/SKILL.md",
+      "expected": [],
+      "content": "---\nname: \"2048\"\ndescription: Does a thing. Use when asked.\n---\n\n# Title\n"
+    },
+    {
+      "id": "description-1024",
+      "label": "clean",
+      "path": ".github/skills/my-skill/SKILL.md",
+      "expected": [],
+      "content": "---\nname: my-skill\ndescription: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n---\n\n# Title\n"
+    },
+    {
+      "id": "rule-line-in-body",
+      "label": "clean",
+      "path": ".github/skills/my-skill/SKILL.md",
+      "expected": [],
+      "content": "---\nname: my-skill\ndescription: Does a thing. Use when asked.\n---\n\nText\n\n---\n\nname: other\n"
+    },
+    {
+      "id": "empty-body",
+      "label": "clean",
+      "path": ".github/skills/my-skill/SKILL.md",
+      "expected": [],
+      "content": "---\nname: my-skill\ndescription: Does a thing. Use when asked.\n---\n"
+    },
+    {
+      "id": "trailing-spaces-on-markers",
+      "label": "clean",
+      "path": ".github/skills/my-skill/SKILL.md",
+      "expected": [],
+      "content": "---  \nname: my-skill\ndescription: Does a thing.\n---  \n"
+    },
+    {
+      "id": "other-place-1",
+      "label": "out-of-scope",
+      "path": "templates/skill/SKILL.md",
+      "expected": [],
+      "content": "# Not a skill\n"
+    },
+    {
+      "id": "other-place-2",
+      "label": "out-of-scope",
+      "path": "SKILL.md",
+      "expected": [],
+      "content": "# Not a skill\n"
+    },
+    {
+      "id": "other-place-3",
+      "label": "out-of-scope",
+      "path": "docs/SKILL.md",
+      "expected": [],
+      "content": "# Not a skill\n"
+    },
+    {
+      "id": "other-place-4",
+      "label": "out-of-scope",
+      "path": ".github/skills/SKILL.md",
+      "expected": [],
+      "content": "# Not a skill\n"
+    },
+    {
+      "id": "other-place-5",
+      "label": "out-of-scope",
+      "path": "skills/group/my-skill/SKILL.md",
+      "expected": [],
+      "content": "# Not a skill\n"
+    },
+    {
+      "id": "other-place-6",
+      "label": "out-of-scope",
+      "path": "skills/my-skill/examples/SKILL.md",
+      "expected": [],
+      "content": "# Not a skill\n"
+    },
+    {
+      "id": "other-place-7",
+      "label": "out-of-scope",
+      "path": ".github/skills/my-skill/README.md",
+      "expected": [],
+      "content": "# Not a skill\n"
+    },
+    {
+      "id": "other-place-8",
+      "label": "out-of-scope",
+      "path": "src/skills/my-skill/SKILL.md",
+      "expected": [],
+      "content": "# Not a skill\n"
+    },
+    {
+      "id": "template-placeholder",
+      "label": "gap",
+      "path": ".github/skills/my-skill/SKILL.md",
+      "expected": [],
+      "content": "---\nname: {{skill-name}}\ndescription: {{what it does}}\n---\n\n# Title\n",
+      "note": "A placeholder starts a YAML mapping; the check does not judge it."
+    },
+    {
+      "id": "broken-single-quote",
+      "label": "gap",
+      "path": ".github/skills/my-skill/SKILL.md",
+      "expected": [],
+      "content": "---\nname: my-skill\ndescription: 'It's quick'\n---\n\n# Title\n",
+      "note": "Invalid YAML that needs a full parser."
+    },
+    {
+      "id": "unclosed-quote",
+      "label": "gap",
+      "path": ".github/skills/my-skill/SKILL.md",
+      "expected": [],
+      "content": "---\nname: my-skill\ndescription: \"Does a thing.\n---\n\n# Title\n",
+      "note": "Invalid YAML that needs a full parser."
+    },
+    {
+      "id": "duplicate-name",
+      "label": "gap",
+      "path": ".github/skills/my-skill/SKILL.md",
+      "expected": [],
+      "content": "---\nname: my-skill\ndescription: Does a thing. Use when asked.\nname: other-skill\n---\n\n# Title\n",
+      "note": "Hosts may differ on which value counts."
+    },
+    {
+      "id": "folder-differs-by-case",
+      "label": "clean",
+      "path": ".github/skills/My-Skill/SKILL.md",
+      "expected": [],
+      "content": "---\nname: my-skill\ndescription: Does a thing. Use when asked.\n---\n\n# Title\n",
+      "note": "VS Code 1.151.1 loads this skill, although the documentation says it is not valid."
+    },
+    {
+      "id": "blank-first-line",
+      "label": "gap",
+      "path": ".github/skills/my-skill/SKILL.md",
+      "expected": [],
+      "content": "\n---\nname: other-skill\ndescription: Does a thing. Use when asked.\n---\n\n# Title\n",
+      "note": "Unknown whether hosts accept it."
+    },
+    {
+      "id": "escaped-name",
+      "label": "clean",
+      "path": ".github/skills/my-skill/SKILL.md",
+      "expected": [],
+      "content": "---\nname: \"my\\u002Dskill\"\ndescription: Does a thing. Use when asked.\n---\n\n# Title\n",
+      "note": "Valid YAML."
+    },
+    {
+      "id": "nested-colon",
+      "label": "gap",
+      "path": ".github/skills/my-skill/SKILL.md",
+      "expected": [],
+      "content": "---\nname: my-skill\ndescription: Does a thing. Use when asked.\nmetadata:\n  note: a: b\n---\n\n# Title\n",
+      "note": "Only top-level fields are read."
+    },
+    {
+      "id": "long-block-description",
+      "label": "gap",
+      "path": ".github/skills/my-skill/SKILL.md",
+      "expected": [],
+      "content": "---\nname: my-skill\ndescription: >\n  x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x \n---\n",
+      "note": "The length of a block is not computed."
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" role="img" aria-labelledby="t d" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<title id="t">From problem to design</title>
+<desc id="d">Seven rows. Each fact about AI agents leads to a rule, and each rule leads to a part of TAG.</desc>
+<defs><marker id="a91A3BA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#91A3BA"/></marker><marker id="a56C7DC" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#56C7DC"/></marker><marker id="aF5A04A" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#F5A04A"/></marker><marker id="a4CC38A" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4CC38A"/></marker><marker id="aF2656B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#F2656B"/></marker></defs>
+<rect width="1920" height="1080" fill="#1E293B"/>
+<rect width="1920" height="10" fill="#56C7DC"/>
+<text x="100" y="104" font-size="24" font-weight="700" fill="#56C7DC" text-anchor="start" letter-spacing="4">FROM PROBLEM TO DESIGN</text>
+<text x="100" y="178" font-size="60" font-weight="700" fill="#FFFFFF" text-anchor="start">Every part answers a problem</text>
+<rect x="100" y="202" width="150" height="6" rx="3" fill="#F5A04A"/>
+<text x="100" y="258" font-size="30" font-weight="400" fill="#C6D2E1" text-anchor="start">We started with seven facts about AI agents. Each one led to a rule, and each rule to something you can open.</text>
+<text x="170" y="330" font-size="24" font-weight="700" fill="#F2656B" text-anchor="start">The fact</text>
+<text x="720" y="330" font-size="24" font-weight="700" fill="#F5A04A" text-anchor="start">So our rule is</text>
+<text x="1290" y="330" font-size="24" font-weight="700" fill="#56C7DC" text-anchor="start">You can see it in</text>
+<rect x="100" y="350" width="520" height="74" rx="16" fill="#263449" stroke="#3B4C66" stroke-width="2"/>
+<circle cx="140" cy="387" r="22" fill="#1E293B" stroke="#F2656B" stroke-width="3"/>
+<text x="140" y="395" font-size="23" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="180" y="396" font-size="27" font-weight="600" fill="#FFFFFF" text-anchor="start">It is not consistent</text>
+<path d="M630 387 L672 387" fill="none" stroke="#91A3BA" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a91A3BA)"/>
+<rect x="686" y="350" width="498" height="74" rx="16" fill="#263449" stroke="#F5A04A" stroke-width="2"/>
+<text x="720" y="396" font-size="26" font-weight="600" fill="#FFFFFF" text-anchor="start">A rule that must hold becomes code</text>
+<path d="M1194 387 L1236 387" fill="none" stroke="#91A3BA" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a91A3BA)"/>
+<rect x="1250" y="350" width="570" height="74" rx="16" fill="#263449" stroke="#56C7DC" stroke-width="2"/>
+<text x="1284" y="396" font-size="26" font-weight="400" fill="#FFFFFF" text-anchor="start">Hooks and CI checks</text>
+<rect x="100" y="440" width="520" height="74" rx="16" fill="#263449" stroke="#3B4C66" stroke-width="2"/>
+<circle cx="140" cy="477" r="22" fill="#1E293B" stroke="#F2656B" stroke-width="3"/>
+<text x="140" y="485" font-size="23" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="180" y="486" font-size="27" font-weight="600" fill="#FFFFFF" text-anchor="start">It forgets</text>
+<path d="M630 477 L672 477" fill="none" stroke="#91A3BA" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a91A3BA)"/>
+<rect x="686" y="440" width="498" height="74" rx="16" fill="#263449" stroke="#F5A04A" stroke-width="2"/>
+<text x="720" y="486" font-size="26" font-weight="600" fill="#FFFFFF" text-anchor="start">The repository is the memory</text>
+<path d="M1194 477 L1236 477" fill="none" stroke="#91A3BA" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a91A3BA)"/>
+<rect x="1250" y="440" width="570" height="74" rx="16" fill="#263449" stroke="#56C7DC" stroke-width="2"/>
+<text x="1284" y="486" font-size="26" font-weight="400" fill="#FFFFFF" text-anchor="start">Context files and session state</text>
+<rect x="100" y="530" width="520" height="74" rx="16" fill="#263449" stroke="#3B4C66" stroke-width="2"/>
+<circle cx="140" cy="567" r="22" fill="#1E293B" stroke="#F2656B" stroke-width="3"/>
+<text x="140" y="575" font-size="23" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+<text x="180" y="576" font-size="27" font-weight="600" fill="#FFFFFF" text-anchor="start">It claims success</text>
+<path d="M630 567 L672 567" fill="none" stroke="#91A3BA" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a91A3BA)"/>
+<rect x="686" y="530" width="498" height="74" rx="16" fill="#263449" stroke="#F5A04A" stroke-width="2"/>
+<text x="720" y="576" font-size="26" font-weight="600" fill="#FFFFFF" text-anchor="start">Show evidence, not words</text>
+<path d="M1194 567 L1236 567" fill="none" stroke="#91A3BA" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a91A3BA)"/>
+<rect x="1250" y="530" width="570" height="74" rx="16" fill="#263449" stroke="#56C7DC" stroke-width="2"/>
+<text x="1284" y="576" font-size="26" font-weight="400" fill="#FFFFFF" text-anchor="start">A test that fails first, then passes</text>
+<rect x="100" y="620" width="520" height="74" rx="16" fill="#263449" stroke="#3B4C66" stroke-width="2"/>
+<circle cx="140" cy="657" r="22" fill="#1E293B" stroke="#F2656B" stroke-width="3"/>
+<text x="140" y="665" font-size="23" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+<text x="180" y="666" font-size="27" font-weight="600" fill="#FFFFFF" text-anchor="start">It obeys the wrong text</text>
+<path d="M630 657 L672 657" fill="none" stroke="#91A3BA" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a91A3BA)"/>
+<rect x="686" y="620" width="498" height="74" rx="16" fill="#263449" stroke="#F5A04A" stroke-width="2"/>
+<text x="720" y="666" font-size="26" font-weight="600" fill="#FFFFFF" text-anchor="start">Text from outside is only data</text>
+<path d="M1194 657 L1236 657" fill="none" stroke="#91A3BA" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a91A3BA)"/>
+<rect x="1250" y="620" width="570" height="74" rx="16" fill="#263449" stroke="#56C7DC" stroke-width="2"/>
+<text x="1284" y="666" font-size="26" font-weight="400" fill="#FFFFFF" text-anchor="start">Security rules, and tests with hidden orders</text>
+<rect x="100" y="710" width="520" height="74" rx="16" fill="#263449" stroke="#3B4C66" stroke-width="2"/>
+<circle cx="140" cy="747" r="22" fill="#1E293B" stroke="#F2656B" stroke-width="3"/>
+<text x="140" y="755" font-size="23" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+<text x="180" y="756" font-size="27" font-weight="600" fill="#FFFFFF" text-anchor="start">Its actions are real</text>
+<path d="M630 747 L672 747" fill="none" stroke="#91A3BA" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a91A3BA)"/>
+<rect x="686" y="710" width="498" height="74" rx="16" fill="#263449" stroke="#F5A04A" stroke-width="2"/>
+<text x="720" y="756" font-size="26" font-weight="600" fill="#FFFFFF" text-anchor="start">Least access, and people decide</text>
+<path d="M1194 747 L1236 747" fill="none" stroke="#91A3BA" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a91A3BA)"/>
+<rect x="1250" y="710" width="570" height="74" rx="16" fill="#263449" stroke="#56C7DC" stroke-width="2"/>
+<text x="1284" y="756" font-size="26" font-weight="400" fill="#FFFFFF" text-anchor="start">Guards, narrow tools, your approval</text>
+<rect x="100" y="800" width="520" height="74" rx="16" fill="#263449" stroke="#3B4C66" stroke-width="2"/>
+<circle cx="140" cy="837" r="22" fill="#1E293B" stroke="#F2656B" stroke-width="3"/>
+<text x="140" y="845" font-size="23" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+<text x="180" y="846" font-size="27" font-weight="600" fill="#FFFFFF" text-anchor="start">It aims for plausible</text>
+<path d="M630 837 L672 837" fill="none" stroke="#91A3BA" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a91A3BA)"/>
+<rect x="686" y="800" width="498" height="74" rx="16" fill="#263449" stroke="#F5A04A" stroke-width="2"/>
+<text x="720" y="846" font-size="26" font-weight="600" fill="#FFFFFF" text-anchor="start">Understand, specify, then build</text>
+<path d="M1194 837 L1236 837" fill="none" stroke="#91A3BA" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a91A3BA)"/>
+<rect x="1250" y="800" width="570" height="74" rx="16" fill="#263449" stroke="#56C7DC" stroke-width="2"/>
+<text x="1284" y="846" font-size="26" font-weight="400" fill="#FFFFFF" text-anchor="start">An approved design, then SPEC.md</text>
+<rect x="100" y="890" width="520" height="74" rx="16" fill="#263449" stroke="#3B4C66" stroke-width="2"/>
+<circle cx="140" cy="927" r="22" fill="#1E293B" stroke="#F2656B" stroke-width="3"/>
+<text x="140" y="935" font-size="23" font-weight="700" fill="#FFFFFF" text-anchor="middle">7</text>
+<text x="180" y="936" font-size="27" font-weight="600" fill="#FFFFFF" text-anchor="start">Rules are hard to prove</text>
+<path d="M630 927 L672 927" fill="none" stroke="#91A3BA" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a91A3BA)"/>
+<rect x="686" y="890" width="498" height="74" rx="16" fill="#263449" stroke="#F5A04A" stroke-width="2"/>
+<text x="720" y="936" font-size="26" font-weight="600" fill="#FFFFFF" text-anchor="start">Measure, do not believe</text>
+<path d="M1194 927 L1236 927" fill="none" stroke="#91A3BA" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a91A3BA)"/>
+<rect x="1250" y="890" width="570" height="74" rx="16" fill="#263449" stroke="#56C7DC" stroke-width="2"/>
+<text x="1284" y="936" font-size="26" font-weight="400" fill="#FFFFFF" text-anchor="start">Runs with and without each change</text>
+<line x1="100" y1="1000" x2="1820" y2="1000" stroke="#3B4C66" stroke-width="2"/>
+<text x="100" y="1042" font-size="22" font-weight="400" fill="#91A3BA" text-anchor="start">TAG 2.0 design tour</text>
+<text x="960" y="1042" font-size="22" font-weight="400" fill="#91A3BA" text-anchor="middle">Go deeper: architecture guide, section 2.2</text>
+<text x="1820" y="1042" font-size="22" font-weight="400" fill="#91A3BA" text-anchor="end">1 / 13</text>
+</svg>

@@ -1,0 +1,21 @@
+{
+  "dataset": "<dataset path or name>",
+  "generated_at": "<ISO 8601 UTC>",
+  "findings": [
+    {
+      "finding_id": "finding-001",
+      "title": "Short descriptive title",
+      "description": "One or two sentences describing the finding in plain English",
+      "finding_type": "distribution|trend|correlation|outlier|group_comparison|anomaly|other",
+      "significance": "high|medium|low",
+      "result_value": "<the specific number, range, or conclusion>",
+      "code": {
+        "script": "narrative-output/analyst/distributions.py",
+        "line_start": 42,
+        "line_end": 51,
+        "result_variable": "top_category_share"
+      },
+      "plot": "narrative-output/analyst/plots/distributions.png"
+    }
+  ]
+}

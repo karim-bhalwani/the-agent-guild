@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" role="img" aria-labelledby="t d" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<title id="t">The choices we made</title>
+<desc id="d">Five decisions, each with what TAG gains and what it gives up.</desc>
+<defs><marker id="a91A3BA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#91A3BA"/></marker><marker id="a56C7DC" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#56C7DC"/></marker><marker id="aF5A04A" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#F5A04A"/></marker><marker id="a4CC38A" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4CC38A"/></marker><marker id="aF2656B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#F2656B"/></marker></defs>
+<rect width="1920" height="1080" fill="#1E293B"/>
+<rect width="1920" height="10" fill="#56C7DC"/>
+<text x="100" y="104" font-size="24" font-weight="700" fill="#56C7DC" text-anchor="start" letter-spacing="4">THE CHOICES WE MADE</text>
+<text x="100" y="178" font-size="60" font-weight="700" fill="#FFFFFF" text-anchor="start">Every choice has a price</text>
+<rect x="100" y="202" width="150" height="6" rx="3" fill="#F5A04A"/>
+<text x="100" y="258" font-size="30" font-weight="400" fill="#C6D2E1" text-anchor="start">These five shaped TAG the most. We wrote down what each one costs.</text>
+<text x="134" y="330" font-size="24" font-weight="700" fill="#56C7DC" text-anchor="start">We decided</text>
+<path d="M771.2 322 l6.4 7.2 l12.0 -15.200000000000001" fill="none" stroke="#4CC38A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="806" y="330" font-size="24" font-weight="700" fill="#4CC38A" text-anchor="start">What we gain</text>
+<path d="M1314.0 314.0 l16.0 16.0 M1330.0 314.0 l-16.0 16.0" fill="none" stroke="#F2656B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1348" y="330" font-size="24" font-weight="700" fill="#F2656B" text-anchor="start">What we give up</text>
+<rect x="100" y="352" width="600" height="98" rx="16" fill="#263449" stroke="#56C7DC" stroke-width="3"/>
+<text x="134" y="410" font-size="27" font-weight="700" fill="#FFFFFF" text-anchor="start">Guards refuse. They never ask</text>
+<rect x="740" y="352" width="500" height="98" rx="16" fill="#263449" stroke="#3B4C66" stroke-width="2"/>
+<text x="772" y="394" font-size="25" font-weight="400" fill="#FFFFFF" text-anchor="start">The same behavior in VS Code</text>
+<text x="772" y="428" font-size="25" font-weight="400" fill="#FFFFFF" text-anchor="start">and in Copilot CLI</text>
+<rect x="1280" y="352" width="540" height="98" rx="16" fill="#263449" stroke="#3B4C66" stroke-width="2"/>
+<text x="1312" y="394" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="start">No &quot;are you sure?&quot; button. You run</text>
+<text x="1312" y="428" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="start">the command yourself</text>
+<rect x="100" y="464" width="600" height="98" rx="16" fill="#263449" stroke="#56C7DC" stroke-width="3"/>
+<text x="134" y="506" font-size="27" font-weight="700" fill="#FFFFFF" text-anchor="start">If one of our hooks breaks,</text>
+<text x="134" y="543" font-size="27" font-weight="700" fill="#FFFFFF" text-anchor="start">your work goes on</text>
+<rect x="740" y="464" width="500" height="98" rx="16" fill="#263449" stroke="#3B4C66" stroke-width="2"/>
+<text x="772" y="506" font-size="25" font-weight="400" fill="#FFFFFF" text-anchor="start">A bug in TAG cannot block</text>
+<text x="772" y="540" font-size="25" font-weight="400" fill="#FFFFFF" text-anchor="start">every command</text>
+<rect x="1280" y="464" width="540" height="98" rx="16" fill="#263449" stroke="#3B4C66" stroke-width="2"/>
+<text x="1312" y="506" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="start">A broken guard stops protecting. Only</text>
+<text x="1312" y="540" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="start">privacy mode blocks databases then</text>
+<rect x="100" y="576" width="600" height="98" rx="16" fill="#263449" stroke="#56C7DC" stroke-width="3"/>
+<text x="134" y="618" font-size="27" font-weight="700" fill="#FFFFFF" text-anchor="start">The MCP server returns no real</text>
+<text x="134" y="655" font-size="27" font-weight="700" fill="#FFFFFF" text-anchor="start">rows, not even masked ones</text>
+<rect x="740" y="576" width="500" height="98" rx="16" fill="#263449" stroke="#3B4C66" stroke-width="2"/>
+<text x="772" y="618" font-size="25" font-weight="400" fill="#FFFFFF" text-anchor="start">No masking mistake can</text>
+<text x="772" y="652" font-size="25" font-weight="400" fill="#FFFFFF" text-anchor="start">show a customer&#x27;s data</text>
+<rect x="1280" y="576" width="540" height="98" rx="16" fill="#263449" stroke="#3B4C66" stroke-width="2"/>
+<text x="1312" y="618" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="start">You run the final query, and tell</text>
+<text x="1312" y="652" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="start">Copilot what you found</text>
+<rect x="100" y="688" width="600" height="98" rx="16" fill="#263449" stroke="#56C7DC" stroke-width="3"/>
+<text x="134" y="730" font-size="27" font-weight="700" fill="#FFFFFF" text-anchor="start">Evolve suggests. It never</text>
+<text x="134" y="767" font-size="27" font-weight="700" fill="#FFFFFF" text-anchor="start">changes a rule by itself</text>
+<rect x="740" y="688" width="500" height="98" rx="16" fill="#263449" stroke="#3B4C66" stroke-width="2"/>
+<text x="772" y="730" font-size="25" font-weight="400" fill="#FFFFFF" text-anchor="start">Rules do not pile up</text>
+<text x="772" y="764" font-size="25" font-weight="400" fill="#FFFFFF" text-anchor="start">without a reason</text>
+<rect x="1280" y="688" width="540" height="98" rx="16" fill="#263449" stroke="#3B4C66" stroke-width="2"/>
+<text x="1312" y="730" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="start">You have to read the cards</text>
+<text x="1312" y="764" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="start">and make the change</text>
+<rect x="100" y="800" width="600" height="98" rx="16" fill="#263449" stroke="#56C7DC" stroke-width="3"/>
+<text x="134" y="858" font-size="27" font-weight="700" fill="#FFFFFF" text-anchor="start">Windows only</text>
+<rect x="740" y="800" width="500" height="98" rx="16" fill="#263449" stroke="#3B4C66" stroke-width="2"/>
+<text x="772" y="842" font-size="25" font-weight="400" fill="#FFFFFF" text-anchor="start">One system to build, test,</text>
+<text x="772" y="876" font-size="25" font-weight="400" fill="#FFFFFF" text-anchor="start">and understand</text>
+<rect x="1280" y="800" width="540" height="98" rx="16" fill="#263449" stroke="#3B4C66" stroke-width="2"/>
+<text x="1312" y="858" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="start">No macOS, and no Linux</text>
+<text x="960" y="966" font-size="30" font-weight="600" fill="#F5A04A" text-anchor="middle">If you disagree with one, you know what to change, and what it will cost.</text>
+<line x1="100" y1="1000" x2="1820" y2="1000" stroke="#3B4C66" stroke-width="2"/>
+<text x="100" y="1042" font-size="22" font-weight="400" fill="#91A3BA" text-anchor="start">TAG 2.0 design tour</text>
+<text x="960" y="1042" font-size="22" font-weight="400" fill="#91A3BA" text-anchor="middle">Go deeper: architecture guide, section 2.3</text>
+<text x="1820" y="1042" font-size="22" font-weight="400" fill="#91A3BA" text-anchor="end">13 / 13</text>
+</svg>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" role="img" aria-labelledby="t d" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<title id="t">The guards: a forced push is refused</title>
+<desc id="d">Copilot tries git push --force. The command guard refuses it and tells Copilot to show you the command. Other guards cover lost work, data, cloud, merging, and secrets.</desc>
+<defs><marker id="a91A3BA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#91A3BA"/></marker><marker id="a56C7DC" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#56C7DC"/></marker><marker id="aF5A04A" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#F5A04A"/></marker><marker id="a4CC38A" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4CC38A"/></marker><marker id="aF2656B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#F2656B"/></marker></defs>
+<rect width="1920" height="1080" fill="#1E293B"/>
+<rect width="1920" height="10" fill="#56C7DC"/>
+<text x="100" y="104" font-size="24" font-weight="700" fill="#56C7DC" text-anchor="start" letter-spacing="4">THE GUARDS</text>
+<text x="100" y="178" font-size="60" font-weight="700" fill="#FFFFFF" text-anchor="start">What happens when Copilot tries a forced push</text>
+<rect x="100" y="202" width="150" height="6" rx="3" fill="#F5A04A"/>
+<text x="100" y="258" font-size="30" font-weight="400" fill="#C6D2E1" text-anchor="start">TAG reads the command before it runs, and refuses it. You decide what happens next.</text>
+<rect x="100" y="330" width="520" height="300" rx="16" fill="#111A28" stroke="#3B4C66" stroke-width="2"/>
+<circle cx="136" cy="366" r="9" fill="#F2656B" stroke="none" stroke-width="0"/>
+<circle cx="164" cy="366" r="9" fill="#F5A04A" stroke="none" stroke-width="0"/>
+<circle cx="192" cy="366" r="9" fill="#4CC38A" stroke="none" stroke-width="0"/>
+<text x="140" y="440" font-size="25" font-weight="400" fill="#91A3BA" text-anchor="start">Copilot wants to run</text>
+<text x="140" y="500" font-size="34" font-weight="600" fill="#FFFFFF" text-anchor="start" font-family="Consolas, Menlo, 'Courier New', monospace">&gt; git push --force</text>
+<text x="140" y="570" font-size="24" font-weight="400" fill="#C6D2E1" text-anchor="start">&quot;The push was rejected,</text>
+<text x="140" y="603" font-size="24" font-weight="400" fill="#C6D2E1" text-anchor="start">so I will force it.&quot;</text>
+<line x1="636" y1="480" x2="716" y2="480" stroke="#91A3BA" stroke-width="6" marker-end="url(#a91A3BA)"/>
+<path d="M850 325 L970 370 L970 490 C970 570 910 615 850 645 C790 615 730 570 730 490 L730 370 Z" fill="#263449" stroke="#F5A04A" stroke-width="8"/>
+<path d="M818.0 423.0 l64.0 64.0 M882.0 423.0 l-64.0 64.0" fill="none" stroke="#F2656B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="850" y="575" font-size="28" font-weight="700" fill="#FFFFFF" text-anchor="middle">REFUSED</text>
+<line x1="986" y1="480" x2="1066" y2="480" stroke="#91A3BA" stroke-width="6" marker-end="url(#a91A3BA)"/>
+<rect x="1080" y="330" width="740" height="300" rx="16" fill="#263449" stroke="#F5A04A" stroke-width="3"/>
+<text x="1116" y="384" font-size="26" font-weight="700" fill="#F5A04A" text-anchor="start">What TAG tells Copilot</text>
+<text x="1116" y="436" font-size="28" font-weight="400" fill="#FFFFFF" text-anchor="start">&quot;...blocked a command that would rewrite or</text>
+<text x="1116" y="475" font-size="28" font-weight="400" fill="#FFFFFF" text-anchor="start">delete remote history. Do not retry it another</text>
+<text x="1116" y="514" font-size="28" font-weight="400" fill="#FFFFFF" text-anchor="start">way. Show the user the exact command and what</text>
+<text x="1116" y="553" font-size="28" font-weight="400" fill="#FFFFFF" text-anchor="start">would be lost so they can run it themselves.&quot;</text>
+<text x="100" y="712" font-size="30" font-weight="700" fill="#FFFFFF" text-anchor="start">The same idea, in other places</text>
+<rect x="100" y="740" width="412" height="170" rx="16" fill="#263449" stroke="#3B4C66" stroke-width="2"/>
+<rect x="100" y="760" width="7" height="130" fill="#F5A04A"/>
+<text x="134" y="790" font-size="28" font-weight="700" fill="#FFFFFF" text-anchor="start">Work you would lose</text>
+<text x="134" y="836" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="start">Hard resets, untracked folders,</text>
+<text x="134" y="870" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="start">dropped stashes</text>
+<rect x="536" y="740" width="412" height="170" rx="16" fill="#263449" stroke="#3B4C66" stroke-width="2"/>
+<rect x="536" y="760" width="7" height="130" fill="#F5A04A"/>
+<text x="570" y="790" font-size="28" font-weight="700" fill="#FFFFFF" text-anchor="start">Data and cloud</text>
+<text x="570" y="836" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="start">DROP TABLE, bulk deletes,</text>
+<text x="570" y="870" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="start">terraform destroy</text>
+<rect x="972" y="740" width="412" height="170" rx="16" fill="#263449" stroke="#3B4C66" stroke-width="2"/>
+<rect x="972" y="760" width="7" height="130" fill="#F5A04A"/>
+<text x="1006" y="790" font-size="28" font-weight="700" fill="#FFFFFF" text-anchor="start">Decisions that are yours</text>
+<text x="1006" y="836" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="start">Merging a pull request,</text>
+<text x="1006" y="870" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="start">publishing a package</text>
+<rect x="1408" y="740" width="412" height="170" rx="16" fill="#263449" stroke="#3B4C66" stroke-width="2"/>
+<rect x="1408" y="760" width="7" height="130" fill="#56C7DC"/>
+<text x="1442" y="790" font-size="28" font-weight="700" fill="#FFFFFF" text-anchor="start">Secrets in the output</text>
+<text x="1442" y="836" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="start" font-family="Consolas, Menlo, 'Courier New', monospace">PASSWORD=</text>
+<text x="1442" y="870" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="start" font-family="Consolas, Menlo, 'Courier New', monospace">[REDACTED-BY-TAG]</text>
+<text x="960" y="962" font-size="25" font-weight="400" fill="#91A3BA" text-anchor="middle">Guards catch common mistakes. They are not a security boundary, and the guide lists what they miss.</text>
+<line x1="100" y1="1000" x2="1820" y2="1000" stroke="#3B4C66" stroke-width="2"/>
+<text x="100" y="1042" font-size="22" font-weight="400" fill="#91A3BA" text-anchor="start">The Agent Guild (TAG) 2.0</text>
+<text x="960" y="1042" font-size="22" font-weight="400" fill="#91A3BA" text-anchor="middle">Go deeper: architecture guide, section 11</text>
+<text x="1820" y="1042" font-size="22" font-weight="400" fill="#91A3BA" text-anchor="end">6 / 10</text>
+</svg>

@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "data_sources": {
+    "sales": {"engine": "sqlserver", "connection_string_env": "TAG_DP_SALES_CONNECTION"},
+    "local": {"engine": "sqlite", "path_env": "TAG_DP_LOCAL_SQLITE"}
+  },
+  "metadata": {"row_counts": "rounded"},
+  "extracts": {"max_file_bytes": 52428800, "max_scan_rows": 200000, "max_rows_returned": 200},
+  "synthetic": {"max_tables": 10, "max_rows_per_table": 1000},
+  "blocked_column_names": ["name", "email", "phone", "address", "birth", "dob",
+    "ssn", "national id", "postal", "zip", "member id", "claim id"],
+  "blocked_column_words": ["sin"],
+  "max_calls_per_process": 500
+}

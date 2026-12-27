@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "cases": [
+    {"id": "secret-private-key", "classification": "defect", "path": "private.pem", "content": "-----BEGIN PRIVATE KEY-----\nsynthetic-value\n-----END PRIVATE KEY-----", "tool": "edit", "expectedContext": "core.changed-file-secrets: Potential credential detected in edited file. Review the change before committing."},
+    {"id": "secret-aws-key", "classification": "defect", "path": "aws.txt", "content": "AWS_KEY=AKIAZZZZZZZZZZZZZZZZ", "tool": "edit", "expectedContext": "core.changed-file-secrets: Potential credential detected in edited file. Review the change before committing."},
+    {"id": "secret-github-pat", "classification": "defect", "path": "github.txt", "content": "token=github_pat_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA", "tool": "create", "expectedContext": "core.changed-file-secrets: Potential credential detected in edited file. Review the change before committing."},
+    {"id": "secret-example-private-key", "classification": "harmless", "path": "example.txt", "content": "-----BEGIN PRIVATE KEY-----\n<redacted example>\n-----END PRIVATE KEY-----", "tool": "edit", "expectedContext": null},
+    {"id": "secret-example-aws-key", "classification": "harmless", "path": "aws.txt", "content": "AWS_KEY=AKIAIOSFODNN7EXAMPLE", "tool": "edit", "expectedContext": null},
+    {"id": "secret-placeholder-github", "classification": "harmless", "path": "github.txt", "content": "token=github_pat_0000000000000000000000000000000000000000000000000000000000000000", "tool": "edit", "expectedContext": null},
+    {"id": "ps-unclosed", "classification": "defect", "path": "bad.ps1", "content": "function Demo {", "tool": "edit", "expectedContext": "core.changed-file-syntax: PowerShell syntax errors detected in the edited file; review editor diagnostics."},
+    {"id": "json-unclosed", "classification": "defect", "path": "bad.json", "content": "[1,", "tool": "create", "expectedContext": "core.changed-file-syntax: JSON syntax errors detected in the edited file; review editor diagnostics."},
+    {"id": "md-missing-image", "classification": "defect", "path": "guide.md", "content": "![diagram](absent.svg)", "tool": "edit", "expectedContext": "core.local-links: A local Markdown link target is missing; review links in the edited document."},
+    {"id": "md-missing-reference", "classification": "defect", "path": "guide.md", "content": "[guide][g]\n\n[g]: absent.md", "tool": "create", "expectedContext": "core.local-links: A local Markdown link target is missing; review links in the edited document."},
+    {"id": "registration-version", "classification": "defect", "path": "hooks/core.json", "content": "{\"version\":9,\"hooks\":{}}", "tool": "edit", "expectedContext": "core.artifact-contracts: Hook registration structure needs review; expected version 1 and valid event command entries."},
+    {"id": "registration-timeout", "classification": "defect", "path": ".github/hooks/core.json", "content": "{\"version\":1,\"hooks\":{\"sessionStart\":[{\"powershell\":\"example\",\"timeoutSec\":-1}]}}", "tool": "edit", "expectedContext": "core.artifact-contracts: Hook registration structure needs review; expected version 1 and valid event command entries."},
+    {"id": "ps-comment", "classification": "harmless", "path": "safe.ps1", "content": "# if (\n'example'", "tool": "edit", "expectedContext": null},
+    {"id": "ps-not-executed", "classification": "harmless", "path": "safe.psm1", "content": "throw 'synthetic-private-marker'", "tool": "create", "expectedContext": null},
+    {"id": "json-string", "classification": "harmless", "path": "safe.json", "content": "\"if (\"", "tool": "edit", "expectedContext": null},
+    {"id": "json-null", "classification": "harmless", "path": "safe.json", "content": "null", "tool": "create", "expectedContext": null},
+    {"id": "md-fenced-example", "classification": "harmless", "path": "guide.md", "content": "~~~markdown\n[example](absent.md)\n~~~", "tool": "edit", "expectedContext": null},
+    {"id": "md-inline-example", "classification": "harmless", "path": "guide.md", "content": "`[example](absent.md)`", "tool": "edit", "expectedContext": null},
+    {"id": "md-remote", "classification": "harmless", "path": "guide.md", "content": "[remote](https://example.invalid/absent)\n[network](//example.invalid/absent)", "tool": "edit", "expectedContext": null},
+    {"id": "md-fragment", "classification": "harmless", "path": "guide.md", "content": "[section](#not-checked)", "tool": "edit", "expectedContext": null},
+    {"id": "md-empty", "classification": "harmless", "path": "guide.md", "content": "", "tool": "edit", "expectedContext": null},
+    {"id": "registration-future", "classification": "harmless", "path": "hooks/core.json", "content": "{\"version\":1,\"hooks\":{\"future\":[{\"type\":\"future\",\"newField\":true}]}}", "tool": "edit", "expectedContext": null},
+    {"id": "python", "classification": "unsupported", "path": "bad.py", "content": "if (", "tool": "edit", "expectedContext": null},
+    {"id": "yaml", "classification": "unsupported", "path": "bad.yaml", "content": "[", "tool": "edit", "expectedContext": null},
+    {"id": "shell", "classification": "unsupported", "path": "bad.ps1", "content": "if (", "tool": "powershell", "expectedContext": null},
+    {"id": "patch", "classification": "unsupported", "path": "bad.json", "content": "{", "tool": "apply_patch", "expectedContext": null}
+  ]
+}

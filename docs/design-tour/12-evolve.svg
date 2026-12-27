@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" role="img" aria-labelledby="t d" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<title id="t">Evolve: three days, not thirty failures</title>
+<desc id="d">A failure becomes a fixed code, and a card after three different days. You decide on a change, and Evolve compares the days before and after. The answer can be better, no change, or cannot tell yet.</desc>
+<defs><marker id="a91A3BA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#91A3BA"/></marker><marker id="a56C7DC" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#56C7DC"/></marker><marker id="aF5A04A" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#F5A04A"/></marker><marker id="a4CC38A" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4CC38A"/></marker><marker id="aF2656B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#F2656B"/></marker></defs>
+<rect width="1920" height="1080" fill="#1E293B"/>
+<rect width="1920" height="10" fill="#56C7DC"/>
+<text x="100" y="104" font-size="24" font-weight="700" fill="#56C7DC" text-anchor="start" letter-spacing="4">EVOLVE</text>
+<text x="100" y="178" font-size="60" font-weight="700" fill="#FFFFFF" text-anchor="start">Three days, not thirty failures</text>
+<rect x="100" y="202" width="150" height="6" rx="3" fill="#F5A04A"/>
+<text x="100" y="258" font-size="30" font-weight="400" fill="#C6D2E1" text-anchor="start">Copilot recovers from a mistake and moves on, so nobody notices that it returns next week. Evolve counts the days.</text>
+<rect x="100" y="320" width="312" height="170" rx="16" fill="#263449" stroke="#91A3BA" stroke-width="3"/>
+<text x="256" y="374" font-size="30" font-weight="700" fill="#FFFFFF" text-anchor="middle">Something fails</text>
+<text x="256" y="420" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="middle">Copilot opens a file</text>
+<text x="256" y="454" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="middle">that does not exist</text>
+<path d="M418 405 L444 405" fill="none" stroke="#91A3BA" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a91A3BA)"/>
+<rect x="452" y="320" width="312" height="170" rx="16" fill="#263449" stroke="#56C7DC" stroke-width="3"/>
+<text x="608" y="374" font-size="30" font-weight="700" fill="#FFFFFF" text-anchor="middle">A fixed code</text>
+<text x="608" y="420" font-size="24" font-weight="600" fill="#56C7DC" text-anchor="middle" font-family="Consolas, Menlo, 'Courier New', monospace">view/file-missing</text>
+<text x="608" y="456" font-size="24" font-weight="400" fill="#C6D2E1" text-anchor="middle">No error text is kept</text>
+<path d="M770 405 L796 405" fill="none" stroke="#91A3BA" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a91A3BA)"/>
+<rect x="804" y="320" width="312" height="170" rx="16" fill="#263449" stroke="#F5A04A" stroke-width="3"/>
+<text x="960" y="374" font-size="30" font-weight="700" fill="#FFFFFF" text-anchor="middle">A card</text>
+<text x="960" y="420" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="middle">after 3 different days</text>
+<text x="960" y="454" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="middle">in the last 30</text>
+<path d="M1122 405 L1148 405" fill="none" stroke="#91A3BA" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a91A3BA)"/>
+<rect x="1156" y="320" width="312" height="170" rx="16" fill="#263449" stroke="#56C7DC" stroke-width="3"/>
+<text x="1312" y="374" font-size="30" font-weight="700" fill="#FFFFFF" text-anchor="middle">You decide</text>
+<text x="1312" y="420" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="middle">Dismiss it, or make</text>
+<text x="1312" y="454" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="middle">one change</text>
+<path d="M1474 405 L1500 405" fill="none" stroke="#91A3BA" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a91A3BA)"/>
+<rect x="1508" y="320" width="312" height="170" rx="16" fill="#263449" stroke="#4CC38A" stroke-width="3"/>
+<text x="1664" y="374" font-size="30" font-weight="700" fill="#FFFFFF" text-anchor="middle">Before and after</text>
+<text x="1664" y="420" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="middle">The same count,</text>
+<text x="1664" y="454" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="middle">on new days</text>
+<rect x="100" y="520" width="1150" height="250" rx="16" fill="#263449" stroke="#3B4C66" stroke-width="2"/>
+<text x="134" y="566" font-size="26" font-weight="700" fill="#FFFFFF" text-anchor="start">Example: each square is one day of work</text>
+<text x="134" y="624" font-size="26" font-weight="600" fill="#FFFFFF" text-anchor="start">Before</text>
+<rect x="250" y="594" width="31" height="40" rx="6" fill="#1E293B" stroke="#3B4C66" stroke-width="2"/>
+<rect x="288" y="594" width="31" height="40" rx="6" fill="#1E293B" stroke="#3B4C66" stroke-width="2"/>
+<rect x="326" y="594" width="31" height="40" rx="6" fill="#F5A04A" stroke="#F5A04A" stroke-width="2"/>
+<path d="M335.5 608.0 l12.0 12.0 M347.5 608.0 l-12.0 12.0" fill="none" stroke="#1E293B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="364" y="594" width="31" height="40" rx="6" fill="#1E293B" stroke="#3B4C66" stroke-width="2"/>
+<rect x="402" y="594" width="31" height="40" rx="6" fill="#1E293B" stroke="#3B4C66" stroke-width="2"/>
+<rect x="440" y="594" width="31" height="40" rx="6" fill="#1E293B" stroke="#3B4C66" stroke-width="2"/>
+<rect x="478" y="594" width="31" height="40" rx="6" fill="#1E293B" stroke="#3B4C66" stroke-width="2"/>
+<rect x="516" y="594" width="31" height="40" rx="6" fill="#F5A04A" stroke="#F5A04A" stroke-width="2"/>
+<path d="M525.5 608.0 l12.0 12.0 M537.5 608.0 l-12.0 12.0" fill="none" stroke="#1E293B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="554" y="594" width="31" height="40" rx="6" fill="#1E293B" stroke="#3B4C66" stroke-width="2"/>
+<rect x="592" y="594" width="31" height="40" rx="6" fill="#1E293B" stroke="#3B4C66" stroke-width="2"/>
+<rect x="630" y="594" width="31" height="40" rx="6" fill="#1E293B" stroke="#3B4C66" stroke-width="2"/>
+<rect x="668" y="594" width="31" height="40" rx="6" fill="#F5A04A" stroke="#F5A04A" stroke-width="2"/>
+<path d="M677.5 608.0 l12.0 12.0 M689.5 608.0 l-12.0 12.0" fill="none" stroke="#1E293B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="706" y="594" width="31" height="40" rx="6" fill="#1E293B" stroke="#3B4C66" stroke-width="2"/>
+<rect x="744" y="594" width="31" height="40" rx="6" fill="#1E293B" stroke="#3B4C66" stroke-width="2"/>
+<rect x="782" y="594" width="31" height="40" rx="6" fill="#1E293B" stroke="#3B4C66" stroke-width="2"/>
+<rect x="820" y="594" width="31" height="40" rx="6" fill="#1E293B" stroke="#3B4C66" stroke-width="2"/>
+<rect x="858" y="594" width="31" height="40" rx="6" fill="#1E293B" stroke="#3B4C66" stroke-width="2"/>
+<rect x="896" y="594" width="31" height="40" rx="6" fill="#1E293B" stroke="#3B4C66" stroke-width="2"/>
+<rect x="934" y="594" width="31" height="40" rx="6" fill="#F5A04A" stroke="#F5A04A" stroke-width="2"/>
+<path d="M943.5 608.0 l12.0 12.0 M955.5 608.0 l-12.0 12.0" fill="none" stroke="#1E293B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="972" y="594" width="31" height="40" rx="6" fill="#1E293B" stroke="#3B4C66" stroke-width="2"/>
+<text x="1030" y="624" font-size="27" font-weight="700" fill="#FFFFFF" text-anchor="start">4 of 20 days</text>
+<text x="134" y="706" font-size="26" font-weight="600" fill="#FFFFFF" text-anchor="start">After</text>
+<rect x="250" y="676" width="31" height="40" rx="6" fill="#1E293B" stroke="#3B4C66" stroke-width="2"/>
+<rect x="288" y="676" width="31" height="40" rx="6" fill="#1E293B" stroke="#3B4C66" stroke-width="2"/>
+<rect x="326" y="676" width="31" height="40" rx="6" fill="#1E293B" stroke="#3B4C66" stroke-width="2"/>
+<rect x="364" y="676" width="31" height="40" rx="6" fill="#1E293B" stroke="#3B4C66" stroke-width="2"/>
+<rect x="402" y="676" width="31" height="40" rx="6" fill="#1E293B" stroke="#3B4C66" stroke-width="2"/>
+<rect x="440" y="676" width="31" height="40" rx="6" fill="#F5A04A" stroke="#F5A04A" stroke-width="2"/>
+<path d="M449.5 690.0 l12.0 12.0 M461.5 690.0 l-12.0 12.0" fill="none" stroke="#1E293B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="478" y="676" width="31" height="40" rx="6" fill="#1E293B" stroke="#3B4C66" stroke-width="2"/>
+<rect x="516" y="676" width="31" height="40" rx="6" fill="#1E293B" stroke="#3B4C66" stroke-width="2"/>
+<rect x="554" y="676" width="31" height="40" rx="6" fill="#1E293B" stroke="#3B4C66" stroke-width="2"/>
+<rect x="592" y="676" width="31" height="40" rx="6" fill="#1E293B" stroke="#3B4C66" stroke-width="2"/>
+<rect x="630" y="676" width="31" height="40" rx="6" fill="#1E293B" stroke="#3B4C66" stroke-width="2"/>
+<rect x="668" y="676" width="31" height="40" rx="6" fill="#1E293B" stroke="#3B4C66" stroke-width="2"/>
+<rect x="706" y="676" width="31" height="40" rx="6" fill="#1E293B" stroke="#3B4C66" stroke-width="2"/>
+<rect x="744" y="676" width="31" height="40" rx="6" fill="#1E293B" stroke="#3B4C66" stroke-width="2"/>
+<rect x="782" y="676" width="31" height="40" rx="6" fill="#1E293B" stroke="#3B4C66" stroke-width="2"/>
+<text x="1030" y="706" font-size="27" font-weight="700" fill="#FFFFFF" text-anchor="start">1 of 15 days</text>
+<text x="250" y="752" font-size="22" font-weight="400" fill="#91A3BA" text-anchor="start">A cross is a day with the problem.</text>
+<rect x="1280" y="520" width="540" height="250" rx="16" fill="#263449" stroke="#4CC38A" stroke-width="3"/>
+<text x="1314" y="566" font-size="26" font-weight="700" fill="#FFFFFF" text-anchor="start">Three possible answers</text>
+<circle cx="1326" cy="612" r="9" fill="#4CC38A" stroke="none" stroke-width="0"/>
+<text x="1350" y="621" font-size="27" font-weight="600" fill="#FFFFFF" text-anchor="start">better</text>
+<text x="1552" y="621" font-size="24" font-weight="400" fill="#C6D2E1" text-anchor="start">half as often, or less</text>
+<circle cx="1326" cy="668" r="9" fill="#91A3BA" stroke="none" stroke-width="0"/>
+<text x="1350" y="677" font-size="27" font-weight="600" fill="#FFFFFF" text-anchor="start">no change</text>
+<text x="1552" y="677" font-size="24" font-weight="400" fill="#C6D2E1" text-anchor="start">try something else</text>
+<circle cx="1326" cy="724" r="9" fill="#F5A04A" stroke="none" stroke-width="0"/>
+<text x="1350" y="733" font-size="27" font-weight="600" fill="#FFFFFF" text-anchor="start">cannot tell yet</text>
+<text x="1552" y="733" font-size="24" font-weight="400" fill="#C6D2E1" text-anchor="start">too few days so far</text>
+<rect x="100" y="796" width="560" height="140" rx="14" fill="#263449" stroke="#3B4C66" stroke-width="2"/>
+<rect x="100" y="814" width="7" height="104" fill="#56C7DC"/>
+<text x="132" y="842" font-size="28" font-weight="700" fill="#FFFFFF" text-anchor="start">Why days?</text>
+<text x="132" y="882" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="start">Thirty failures in one afternoon</text>
+<text x="132" y="916" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="start">are one bad afternoon.</text>
+<rect x="680" y="796" width="560" height="140" rx="14" fill="#263449" stroke="#3B4C66" stroke-width="2"/>
+<rect x="680" y="814" width="7" height="104" fill="#56C7DC"/>
+<text x="712" y="842" font-size="28" font-weight="700" fill="#FFFFFF" text-anchor="start">Why no automatic fix?</text>
+<text x="712" y="882" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="start">Rules that write themselves grow</text>
+<text x="712" y="916" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="start">without review.</text>
+<rect x="1260" y="796" width="560" height="140" rx="14" fill="#263449" stroke="#3B4C66" stroke-width="2"/>
+<rect x="1260" y="814" width="7" height="104" fill="#56C7DC"/>
+<text x="1292" y="842" font-size="28" font-weight="700" fill="#FFFFFF" text-anchor="start">Can Copilot hide a problem?</text>
+<text x="1292" y="882" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="start">The command guard refuses changes</text>
+<text x="1292" y="916" font-size="25" font-weight="400" fill="#C6D2E1" text-anchor="start">to these records.</text>
+<text x="960" y="976" font-size="24" font-weight="400" fill="#91A3BA" text-anchor="middle">Off by default. A result is a hint, not proof: other things may have changed too.</text>
+<line x1="100" y1="1000" x2="1820" y2="1000" stroke="#3B4C66" stroke-width="2"/>
+<text x="100" y="1042" font-size="22" font-weight="400" fill="#91A3BA" text-anchor="start">TAG 2.0 design tour</text>
+<text x="960" y="1042" font-size="22" font-weight="400" fill="#91A3BA" text-anchor="middle">Go deeper: architecture guide, section 13</text>
+<text x="1820" y="1042" font-size="22" font-weight="400" fill="#91A3BA" text-anchor="end">12 / 13</text>
+</svg>

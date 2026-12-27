@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "hooks": {
+    "sessionStart": [
+      {
+        "type": "command",
+        "powershell": "& (Join-Path -Path $(if ($env:COPILOT_HOME) { $env:COPILOT_HOME } elseif ($env:USERPROFILE) { Join-Path $env:USERPROFILE '.copilot' } else { Join-Path $HOME '.copilot' }) -ChildPath 'hooks' -AdditionalChildPath 'the-agent-guild-core', 'example-session-start.ps1')",
+        "timeoutSec": 5
+      }
+    ]
+  }
+}

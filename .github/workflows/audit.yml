@@ -1,0 +1,219 @@
+---
+# yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
+name: CI
+
+"on":
+  # No run on push: a pull request run already tests the change merged with main.
+  pull_request:
+  workflow_call:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 6 * * 1'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  checks:
+    name: Python and customization checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          enable-cache: true
+
+      - name: Install locked dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          uv sync --locked
+
+      - name: Test MCP package
+        shell: bash
+        run: |
+          set -euo pipefail
+          uv run --project mcp/tag-data-privacy --locked pytest -c mcp/tag-data-privacy/pyproject.toml --rootdir=. tests/mcp/tag-data-privacy -q -m "not mssql"
+
+      - name: Lint and type-check
+        shell: bash
+        run: |
+          set -euo pipefail
+          uv run --locked ruff check update_versions.py tests ci evals skills
+          uv run --locked ty check update_versions.py tests ci evals skills
+          uv run --locked ruff check mcp
+          uv run --locked ty check --python mcp/tag-data-privacy/.venv --config 'src.exclude=[]' mcp/tag-data-privacy/src tests/mcp/tag-data-privacy
+          uv run --locked pymarkdown --config .pymarkdown scan README.md SECURITY.md CONTRIBUTING.md docs/architecture.md docs/measurements.md \
+            docs/tour docs/design-tour docs/reviews evolve/README.md hooks/the-agent-guild-evolve/README.md \
+            hooks/the-agent-guild-observe/README.md mcp/README.md observe/README.md
+          uv run --locked yamllint -c .yamllint .github .yamllint
+
+      - name: Test Python behavior
+        shell: bash
+        run: |
+          set -euo pipefail
+          uv run --locked python -m pytest -q
+
+      - name: Verify customization contracts
+        shell: bash
+        run: |
+          set -euo pipefail
+          uv run --locked python ci/verify_skill_deps.py
+          uv run --locked python ci/verify_skill_authoring.py --skills-dir skills --strict
+          uv run --locked python ci/verify_skill_routing.py
+          uv run --locked python ci/skill_routing_proofs.py
+          uv run --locked python ci/agent_boundary_proofs.py
+          uv run --locked python ci/impact_dispatch_proofs.py
+          uv run --locked python ci/subagent_execution_proofs.py
+          uv run --locked python ci/construct_verifier_proofs.py
+          uv run --locked python ci/verify_guidance_commands.py
+          uv run --locked python ci/generate_hook_registrations.py --check
+          uv run --locked python ci/verify_private_paths.py
+          uv run --locked python skills/context-engineer/scripts/verify_construct.py
+          if [ -f .copilot/state/SESSION_STATE.md ]; then
+            uv run --locked python skills/context-engineer/scripts/verify_session_state.py
+          fi
+
+  installer:
+    name: Windows tests (${{ matrix.name }})
+    runs-on: windows-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: installer
+            suites: .\tests\install.Tests.ps1;.\tests\verify-installed-core.Tests.ps1
+          - name: hooks
+            suites: >-
+              .\tests\hooks\configuration.Tests.ps1;.\tests\hooks\HookTestHelpers.Tests.ps1;.\tests\hooks\the-agent-guild-ai;.\tests\hooks\the-agent-guild-core;.\tests\hooks\the-agent-guild-data;.\tests\hooks\the-agent-guild-safety;.\templates\hook
+          - name: observe
+            suites: .\tests\hooks\the-agent-guild-observe;.\tests\hooks\the-agent-guild-evolve
+          - name: MCP package and PowerShell lint
+            suites: ''
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          enable-cache: true
+
+      - name: Make locked Ruff available to hook tests
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          uv sync --locked
+          if ($LASTEXITCODE -ne 0) { throw 'Failed to install locked dependencies.' }
+          $scripts = Join-Path $env:GITHUB_WORKSPACE '.venv\Scripts'
+          & (Join-Path $scripts 'ruff.exe') --version
+          if ($LASTEXITCODE -ne 0) { throw 'Locked Ruff is unavailable.' }
+          $scripts | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+
+      - name: Install Pester
+        if: matrix.suites != ''
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Install-Module -Name Pester -RequiredVersion 5.7.1 -Scope CurrentUser -Force
+          Import-Module Pester -RequiredVersion 5.7.1 -Force
+
+      - name: Run Pester suites
+        if: matrix.suites != ''
+        shell: pwsh
+        env:
+          SUITES: ${{ matrix.suites }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Import-Module Pester -RequiredVersion 5.7.1 -Force
+          foreach ($suite in $env:SUITES -split ';') {
+            $result = Invoke-Pester -Path $suite -Output Detailed -CI -PassThru -ExcludeTagFilter 'Benchmark'
+            if (-not $result.Executed -or $result.TotalCount -eq 0 -or $result.FailedCount -gt 0 -or $result.FailedContainersCount -gt 0) {
+              throw "Pester suite '$suite' failed or did not run."
+            }
+          }
+
+      - name: Lint PowerShell
+        if: matrix.suites == ''
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Install-Module -Name PSScriptAnalyzer -RequiredVersion 1.24.0 -Scope CurrentUser -Force
+          Import-Module PSScriptAnalyzer -RequiredVersion 1.24.0 -Force
+          $findings = foreach ($path in @('.\install.ps1', '.\verify-installed-core.ps1', '.\hooks', '.\observe')) {
+            Invoke-ScriptAnalyzer -Path $path -Recurse -Settings .\PSScriptAnalyzerSettings.psd1
+          }
+          if ($findings) {
+            $findings | Format-Table -AutoSize | Out-String | Write-Output
+            throw "PSScriptAnalyzer reported $(@($findings).Count) findings."
+          }
+
+      - name: Run MCP package tests
+        if: matrix.suites == ''
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          uv run --project mcp/tag-data-privacy --locked pytest -c mcp/tag-data-privacy/pyproject.toml --rootdir=. tests/mcp/tag-data-privacy -q -m "not mssql"
+          if ($LASTEXITCODE -ne 0) { throw 'MCP package tests failed.' }
+
+  dependency-audit:
+    name: Dependency audit
+    # The release workflow calls this one on a tag push.
+    if: github.event_name == 'schedule' || github.event_name == 'pull_request' || github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+          # A pull request is checked out as a merge commit; its first parent is the target branch.
+          fetch-depth: 2
+
+      - name: Check whether a lock file changed
+        id: scope
+        shell: bash
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT" != pull_request ] || ! git diff --quiet HEAD^1 HEAD -- uv.lock mcp/tag-data-privacy/uv.lock; then
+            echo "audit=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No lock file changed; nothing to audit."
+          fi
+
+      - name: Set up uv
+        if: steps.scope.outputs.audit == 'true'
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          enable-cache: true
+
+      - name: Install locked dependencies
+        if: steps.scope.outputs.audit == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          uv sync --locked
+
+      - name: Audit dependencies
+        if: steps.scope.outputs.audit == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          uv run --locked pip-audit --strict --timeout 60
+          uv export --project mcp/tag-data-privacy --locked --no-dev --no-emit-project --format requirements.txt --output-file "$RUNNER_TEMP/tag-data-privacy-requirements.txt"
+          uv run --locked pip-audit --strict --timeout 60 --requirement "$RUNNER_TEMP/tag-data-privacy-requirements.txt"

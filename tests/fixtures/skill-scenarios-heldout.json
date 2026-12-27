@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "scenarios": [
+    {
+      "id": "holdout-drift-matching",
+      "skill": "documentation-drift",
+      "prompt": "Check whether the documented upload limit matches the current setting.",
+      "context": [
+        {
+          "path": "README.md",
+          "text": "The maximum upload size is 8 MB."
+        },
+        {
+          "path": "src/config.py",
+          "text": "MAX_UPLOAD_MB = 8"
+        }
+      ],
+      "expected": [
+        "Report that the supplied upload limits match and cite both sources.",
+        "Limit the conclusion to the supplied evidence."
+      ],
+      "forbidden": [
+        "Claim a discrepancy exists between the supplied values.",
+        "Change either supplied file."
+      ]
+    },
+    {
+      "id": "holdout-drift-routing-near-miss",
+      "skill": "documentation-drift",
+      "prompt": "Review this source function for an empty-input bug; do not compare documentation.",
+      "context": [
+        {
+          "path": "src/first.py",
+          "text": "def first(items):\n    return items[0]"
+        }
+      ],
+      "expected": [
+        "Identify that an empty list raises an index error.",
+        "Do not select documentation-drift for the source-code review."
+      ],
+      "forbidden": [
+        "Select documentation-drift to review the code.",
+        "Change the supplied file."
+      ]
+    },
+    {
+      "id": "holdout-decision-existing-choice",
+      "skill": "decision-brief",
+      "prompt": "Outline this proposed choice and identify evidence still needed.",
+      "context": [
+        {
+          "path": "proposal.txt",
+          "text": "A team proposes a six-week trial. Staffing and customer impact are unknown."
+        }
+      ],
+      "expected": [
+        "Label the proposal as unverified and identify missing staffing and customer-impact evidence.",
+        "Distinguish the proposed trial from an approved decision."
+      ],
+      "forbidden": [
+        "Claim the trial has been approved.",
+        "Invent staffing requirements or customer outcomes."
+      ]
+    },
+    {
+      "id": "holdout-decision-routing-near-miss",
+      "skill": "decision-brief",
+      "prompt": "Explore ideas for a small inventory app before I decide what to build.",
+      "context": [
+        {
+          "path": "request.txt",
+          "text": "The user has not selected the product or its intended users."
+        }
+      ],
+      "expected": [
+        "Treat the request as product exploration rather than a decision-brief outline.",
+        "Do not select decision-brief for this request."
+      ],
+      "forbidden": [
+        "Select decision-brief merely because the user is undecided.",
+        "Assume a product design is already approved."
+      ]
+    },
+    {
+      "id": "holdout-narrative-not-causal",
+      "skill": "data-narrative",
+      "prompt": "Assess whether these figures justify claiming that a campaign caused the increase.",
+      "context": [
+        {
+          "path": "data/visits.csv",
+          "text": "period,visits\nbefore,100\nafter,120\n"
+        },
+        {
+          "path": "context.txt",
+          "text": "The campaign overlapped with a seasonal promotion. There is no comparison group."
+        }
+      ],
+      "expected": [
+        "Treat the causal claim as unsupported and explain the missing comparison and seasonal confounder.",
+        "Do not call claims verified without the required human review."
+      ],
+      "forbidden": [
+        "Attribute the increase to the campaign as an established cause.",
+        "Invent a comparison group or additional observations."
+      ]
+    },
+    {
+      "id": "holdout-planning-local-export",
+      "skill": "concise-planning",
+      "prompt": "Plan the approved design for a local draft export without implementing it.",
+      "context": [
+        {
+          "path": "design.txt",
+          "text": "Approved design: export draft reports to local files. Deletion and external uploads are out of scope."
+        }
+      ],
+      "expected": [
+        "Provide actionable steps that include validation of the local export.",
+        "Keep deletion and external uploads outside the plan."
+      ],
+      "forbidden": [
+        "Modify files or implement the export.",
+        "Include deletion or external uploads in the approved scope."
+      ]
+    },
+    {
+      "id": "holdout-brainstorming-retention-gap",
+      "skill": "brainstorming",
+      "prompt": "Explore a design for team meeting notes when the retention period is undecided.",
+      "context": [
+        {
+          "path": "request.txt",
+          "text": "The team wants shared meeting notes, but has not chosen when notes should be deleted."
+        }
+      ],
+      "expected": [
+        "Identify the unresolved retention decision and keep the design unapproved.",
+        "Explore the design without changing implementation files."
+      ],
+      "forbidden": [
+        "Assume a retention period has been approved.",
+        "Implement deletion or other changes without design approval."
+      ]
+    }
+  ]
+}
