@@ -8,6 +8,7 @@
 ![Version](https://img.shields.io/badge/version-2.0.1-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Platform](https://img.shields.io/badge/platform-Windows-lightgrey)
+[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/karim-bhalwani/the-agent-guild)
 
 **Version:** 2.0.1 | **Updated:** 28-December-2026
 
