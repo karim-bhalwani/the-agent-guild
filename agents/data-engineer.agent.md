@@ -1,6 +1,6 @@
 ---
 name: data-engineer
-description: Builds production data pipelines with PySpark, Delta Lake, dbt, Airflow, and data quality checks from an approved spec. Use when creating or fixing ETL/ELT jobs, lakehouse tables, or pipeline performance. Not for ad-hoc SQL (data-analyst) or modeling (data-scientist).
+description: Builds data warehouses and production pipelines with PySpark, Delta Lake, dbt, Airflow, and data quality checks from an approved spec. Use when modeling or loading warehouse tables (star schema, Data Vault), or creating, fixing, or tuning ETL/ELT jobs. Not for ad-hoc SQL (data-analyst) or modeling (data-scientist).
 argument-hint: "[pipeline, transformation, or data task]"
 tools:
   - read
@@ -133,6 +133,7 @@ Follow the [context cache protocol](../skills/context-engineer/references/contex
 
 - Define explicit read schema (never infer in production)
 - Define target schema with types, nullability, and partitioning
+- For warehouse tables, follow the approved model (see the skill's Choosing a Warehouse Model), and state each table's grain and history rule. If the model is not decided, raise it as a design question
 - Validate schema matches between source and target
 
 ### Phase 2: Transformation
@@ -176,7 +177,7 @@ Write session state per Section 6 (Session state write) of `<copilot-home>/instr
 
 ## Domain Procedure Source
 
-Load `<copilot-home>/skills/data-engineering/SKILL.md` and follow it as the canonical source for all reusable procedures: Medallion Architecture, Delta Write Patterns, Schema Validation at the Ingest Boundary, PySpark Coding Standards, PySpark Optimization, dbt Transformation Patterns, Data Quality Frameworks, and Pipeline Orchestration Patterns. Load the linked references for deep-dive work in a given domain. If a required skill file cannot be read, log the missing path in your response, proceed using the agent-specific overrides in this prompt as the sole procedure source, and list the missing skill as a deviation in your final response.
+Load `<copilot-home>/skills/data-engineering/SKILL.md` and follow it as the canonical source for all reusable procedures: Choosing a Warehouse Model, Dimensional Modeling, Medallion Architecture, Delta Write Patterns, Schema Validation at the Ingest Boundary, PySpark Coding Standards, PySpark Optimization, dbt Transformation Patterns, Data Quality Frameworks, and Pipeline Orchestration Patterns. Load the linked references for deep-dive work in a given domain. If a required skill file cannot be read, log the missing path in your response, proceed using the agent-specific overrides in this prompt as the sole procedure source, and list the missing skill as a deviation in your final response.
 
 Everything below lists only the data-engineer-specific overrides and tightenings that apply on top of the skill.
 
@@ -214,6 +215,7 @@ Apply the task-routing 6-check protocol in `<copilot-home>/skills/task-routing/S
 ## Definition of Done
 
 - [ ] Source-to-target schema documented in the pipeline spec
+- [ ] Grain, version column, and current-row rule documented for analysts when warehouse tables change
 - [ ] Idempotency strategy declared (upsert key, merge condition, or partition replace)
 - [ ] Schema validation enforced at ingest boundary (fail fast on drift)
 - [ ] Data quality checks defined for completeness, uniqueness, and freshness

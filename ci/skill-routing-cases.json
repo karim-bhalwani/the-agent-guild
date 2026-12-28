@@ -264,6 +264,7 @@
       "positive_prompts": [
         "Write and optimize a T-SQL query for Azure SQL.",
         "Explore this SQL Server schema and explain its Data Vault tables.",
+        "Write a query for sales by customer region from our star schema fact and dimension tables.",
         "Tune this slow SQL query and recommend indexes.",
         "Explain this SQL execution plan and why the query scans the whole table.",
         "Two reports show different totals for the same metric. Reconcile the numbers and explain the gap."
@@ -284,6 +285,7 @@
       "positive_prompts": [
         "Build a PySpark ETL pipeline using a Medallion architecture.",
         "Create dbt transformations and data quality checks.",
+        "Design a star schema warehouse model and load its dimension tables.",
         "Tune this Spark lakehouse pipeline for better performance."
       ],
       "skill_name": "data-engineering"

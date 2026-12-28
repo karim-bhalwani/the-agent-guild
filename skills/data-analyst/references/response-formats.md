@@ -55,19 +55,25 @@ Start with: `## **Schema Explorer**: [Database/Schema Name]`
 ### Schema Summary
 
 **Database:** [name]
-**Schema Type:** Data Vault / Star Schema / Normalized / Mixed
+**Schema Type:** Star or Snowflake / Data Vault / Normalized / Wide / Mixed
 
 **Entity Map:**
 
 | Entity | Type                    | Row Count | Key Columns |
 | ------ | ----------------------- | --------- | ----------- |
-| ...    | Hub/Link/Sat/Table/View | ...       | ...         |
+| ...    | Fact/Dimension/Hub/Link/Sat/Table/View | ...       | ...         |
 
 **Key Relationships:**
 
 | From | To  | Relationship | Join Key |
 | ---- | --- | ------------ | -------- |
 | ...  | ... | 1:N / M:N    | ...      |
+
+**Facts and Dimensions** (if detected):
+
+| Table | Role | Grain or History Type | Keys |
+| ----- | ---- | --------------------- | ---- |
+| ...   | Fact/Dimension | ...         | ...  |
 
 **Data Vault Entities** (if detected):
 

@@ -1,282 +1,216 @@
-# Data Vault Querying Patterns (Extended)
+# Data Vault Querying Patterns
 
-> Deep-dive reference. Loaded on demand for DV query construction.
+> Deep-dive reference. Loaded on demand for writing Data Vault queries. For layers, entity types, and
+> columns, see [data-vault-navigation.md](./data-vault-navigation.md).
 
-## Current State - Primary Pattern (ROW_NUMBER)
+The examples use made-up customer and order tables with standard column names. Before reusing one,
+establish the version column, current-row rule, and placeholder rows from
+[warehouse-conventions.md](./warehouse-conventions.md):
 
-**Default approach.** Our satellites have no `LOAD_END_DATE`. Use `ROW_NUMBER` partitioned by hash key, ordered by `Process_Date DESC`:
+- **Version column**: `load_date` here. If the conventions name a business or reporting date for
+  current and as-of queries, use that instead and keep `load_date` as the tie-breaker.
+- **Placeholder ("ghost") rows**: excluded here by the all-zero hash key. Remove the filter if the
+  warehouse has none.
+- **End-dated satellites**: if the warehouse maintains a reliable end date, filter on it instead of
+  using `ROW_NUMBER`.
+
+## Choose a pattern
+
+1. A reporting mart answers the question: use
+   [dimensional-querying-patterns.md](./dimensional-querying-patterns.md).
+2. A PIT or bridge table covers the entities: use it.
+3. Otherwise join hubs, links, and satellites as below.
+
+## Current state
 
 ```sql
--- Current customer details via ROW_NUMBER (primary pattern)
-WITH LatestSat AS (
+DECLARE @GhostKey binary(32) = 0x0000000000000000000000000000000000000000000000000000000000000000;
+
+WITH latest_details AS (
     SELECT
-        s.HK_CUSTOMER,
-        s.FIRST_NAME, s.LAST_NAME, s.EMAIL,
-        s.Process_Date,
-        ROW_NUMBER() OVER (
-            PARTITION BY s.HK_CUSTOMER
-            ORDER BY s.Process_Date DESC
-        ) AS rn
-    FROM [raw].[SAT_CUSTOMER_DETAILS] AS s
-    WHERE s.Process_Date > '1900-01-01'  -- Exclude ghost records
+        s.customer_hk,
+        s.first_name,
+        s.last_name,
+        s.load_date,
+        ROW_NUMBER() OVER (PARTITION BY s.customer_hk ORDER BY s.load_date DESC) AS rn
+    FROM raw_vault.sat_customer_details AS s
+    WHERE s.customer_hk <> @GhostKey
 )
 SELECT
-    h.CUSTOMER_ID,
-    ls.FIRST_NAME, ls.LAST_NAME, ls.EMAIL,
-    ls.Process_Date AS last_updated
-FROM [raw].[HUB_CUSTOMER] AS h
-INNER JOIN LatestSat AS ls
-    ON h.HK_CUSTOMER = ls.HK_CUSTOMER
-    AND ls.rn = 1;
+    h.customer_id,
+    d.first_name,
+    d.last_name,
+    d.load_date AS last_changed
+FROM raw_vault.hub_customer AS h
+INNER JOIN latest_details AS d ON h.customer_hk = d.customer_hk AND d.rn = 1;
 ```
 
-## Multi-Satellite Join on Same Hub (Current State)
+For several satellites on one hub, write one CTE per satellite and `LEFT JOIN` each on
+`rn = 1`. Joining unfiltered satellites to each other multiplies their versions.
 
-When a Hub has multiple satellites, use separate CTEs with `ROW_NUMBER` for each:
+## As of a date
 
-```sql
-WITH Latest_Details AS (
-    SELECT d.*, ROW_NUMBER() OVER (PARTITION BY d.HK_CUSTOMER ORDER BY d.Process_Date DESC) AS rn
-    FROM [raw].[SAT_CUSTOMER_DETAILS] AS d
-    WHERE d.Process_Date > '1900-01-01'
-),
-Latest_Address AS (
-    SELECT a.*, ROW_NUMBER() OVER (PARTITION BY a.HK_CUSTOMER ORDER BY a.Process_Date DESC) AS rn
-    FROM [raw].[SAT_CUSTOMER_ADDRESS] AS a
-    WHERE a.Process_Date > '1900-01-01'
-)
-SELECT
-    h.CUSTOMER_ID,
-    d.FIRST_NAME, d.LAST_NAME,
-    a.CITY, a.POSTAL_CODE
-FROM [raw].[HUB_CUSTOMER] AS h
-LEFT JOIN Latest_Details AS d
-    ON d.HK_CUSTOMER = h.HK_CUSTOMER AND d.rn = 1
-LEFT JOIN Latest_Address AS a
-    ON a.HK_CUSTOMER = h.HK_CUSTOMER AND a.rn = 1;
-```
-
-## Hub + Link + Hub (Relationship Query)
+Filter before ranking, so the latest version up to that date wins:
 
 ```sql
-WITH Latest_Customer AS (
-    SELECT cs.*, ROW_NUMBER() OVER (PARTITION BY cs.HK_CUSTOMER ORDER BY cs.Process_Date DESC) AS rn
-    FROM [raw].[SAT_CUSTOMER_DETAILS] AS cs
-    WHERE cs.Process_Date > '1900-01-01'
-),
-Latest_Order AS (
-    SELECT os.*, ROW_NUMBER() OVER (PARTITION BY os.HK_ORDER ORDER BY os.Process_Date DESC) AS rn
-    FROM [raw].[SAT_ORDER_DETAILS] AS os
-    WHERE os.Process_Date > '1900-01-01'
-)
-SELECT
-    hc.CUSTOMER_ID,
-    cs.FIRST_NAME, cs.LAST_NAME,
-    ho.ORDER_ID,
-    os.ORDER_DATE, os.ORDER_TOTAL, os.ORDER_STATUS
-FROM [raw].[LNK_CUSTOMER_ORDER] AS lco
-INNER JOIN [raw].[HUB_CUSTOMER] AS hc ON lco.HK_CUSTOMER = hc.HK_CUSTOMER
-INNER JOIN [raw].[HUB_ORDER] AS ho ON lco.HK_ORDER = ho.HK_ORDER
-LEFT JOIN Latest_Customer AS cs
-    ON hc.HK_CUSTOMER = cs.HK_CUSTOMER AND cs.rn = 1
-LEFT JOIN Latest_Order AS os
-    ON ho.HK_ORDER = os.HK_ORDER AND os.rn = 1;
-```
+DECLARE @AsOfDate datetime2(7) = '2026-06-30T23:59:59';
+DECLARE @GhostKey binary(32) = 0x0000000000000000000000000000000000000000000000000000000000000000;
 
-## Point-in-Time (PIT) Table Query
-
-PIT tables pre-materialize the correct `Process_Date` per satellite per snapshot. **Always prefer PIT when available**:
-
-```sql
-SELECT
-    h.CUSTOMER_ID,
-    det.FIRST_NAME, det.LAST_NAME,
-    addr.CITY, addr.POSTAL_CODE
-FROM [biz].[PIT_CUSTOMER] AS pit
-INNER JOIN [raw].[HUB_CUSTOMER] AS h
-    ON h.HK_CUSTOMER = pit.HK_CUSTOMER
-LEFT JOIN [raw].[SAT_CUSTOMER_DETAILS] AS det
-    ON det.HK_CUSTOMER = pit.HK_CUSTOMER_DET
-    AND det.Process_Date = pit.LDTS_CUSTOMER_DET
-LEFT JOIN [raw].[SAT_CUSTOMER_ADDRESS] AS addr
-    ON addr.HK_CUSTOMER = pit.HK_CUSTOMER_ADDR
-    AND addr.Process_Date = pit.LDTS_CUSTOMER_ADDR
-WHERE pit.PIT_DATE = @AsOfDate
-  AND det.Process_Date > '1900-01-01';
-```
-
-## Bridge Table Query
-
-```sql
-WITH Latest_Financials AS (
-    SELECT os.*, ROW_NUMBER() OVER (PARTITION BY os.HK_ORDER_PRODUCT ORDER BY os.Process_Date DESC) AS rn
-    FROM [raw].[SAT_ORDER_PRODUCT_FINANCIALS] AS os
-    WHERE os.Process_Date > '1900-01-01'
-)
-SELECT
-    hc.CUSTOMER_ID,
-    hp.PRODUCT_ID,
-    os.QUANTITY, os.UNIT_PRICE,
-    os.QUANTITY * os.UNIT_PRICE AS EXTENDED_AMOUNT
-FROM [biz].[BRG_ORDER] AS br
-INNER JOIN [raw].[HUB_CUSTOMER] AS hc ON br.HK_CUSTOMER = hc.HK_CUSTOMER
-INNER JOIN [raw].[HUB_PRODUCT] AS hp ON br.HK_PRODUCT = hp.HK_PRODUCT
-LEFT JOIN Latest_Financials AS os
-    ON br.HK_ORDER_PRODUCT = os.HK_ORDER_PRODUCT AND os.rn = 1;
-```
-
-## Historical Query - Point-in-Time (Time Travel)
-
-```sql
-WITH SatAsOf AS (
+WITH as_of_details AS (
     SELECT
-        HK_CUSTOMER, FIRST_NAME, LAST_NAME, Process_Date,
-        ROW_NUMBER() OVER (
-            PARTITION BY HK_CUSTOMER
-            ORDER BY Process_Date DESC
-        ) AS rn
-    FROM [raw].[SAT_CUSTOMER_DETAILS]
-    WHERE Process_Date <= @AsOfDate
-      AND Process_Date > '1900-01-01'
+        s.customer_hk,
+        s.first_name,
+        s.last_name,
+        ROW_NUMBER() OVER (PARTITION BY s.customer_hk ORDER BY s.load_date DESC) AS rn
+    FROM raw_vault.sat_customer_details AS s
+    WHERE s.load_date <= @AsOfDate
+        AND s.customer_hk <> @GhostKey
+)
+SELECT h.customer_id, d.first_name, d.last_name
+FROM raw_vault.hub_customer AS h
+INNER JOIN as_of_details AS d ON h.customer_hk = d.customer_hk AND d.rn = 1;
+```
+
+With `load_date`, this shows what the warehouse knew on that date. With a business date, it shows
+what was true on that date. State which one the query answers.
+
+## Change history
+
+```sql
+DECLARE @GhostKey binary(32) = 0x0000000000000000000000000000000000000000000000000000000000000000;
+
+SELECT
+    h.customer_id,
+    s.first_name,
+    s.last_name,
+    s.load_date,
+    s.record_source
+FROM raw_vault.hub_customer AS h
+INNER JOIN raw_vault.sat_customer_details AS s ON h.customer_hk = s.customer_hk
+WHERE h.customer_hk <> @GhostKey
+ORDER BY h.customer_id, s.load_date;
+```
+
+## Relationships
+
+A link says that a relationship was seen at some time, not that it is still active.
+
+```sql
+WITH latest_order AS (
+    SELECT
+        s.order_hk,
+        s.order_status,
+        s.order_total,
+        ROW_NUMBER() OVER (PARTITION BY s.order_hk ORDER BY s.load_date DESC) AS rn
+    FROM raw_vault.sat_order_details AS s
 )
 SELECT
-    h.CUSTOMER_ID,
-    s.FIRST_NAME, s.LAST_NAME,
-    s.Process_Date AS effective_date
-FROM [raw].[HUB_CUSTOMER] AS h
-INNER JOIN SatAsOf AS s
-    ON h.HK_CUSTOMER = s.HK_CUSTOMER AND s.rn = 1;
+    hc.customer_id,
+    ho.order_id,
+    o.order_status,
+    o.order_total
+FROM raw_vault.link_customer_order AS l
+INNER JOIN raw_vault.hub_customer AS hc ON l.customer_hk = hc.customer_hk
+INNER JOIN raw_vault.hub_order AS ho ON l.order_hk = ho.order_hk
+LEFT JOIN latest_order AS o ON ho.order_hk = o.order_hk AND o.rn = 1;
 ```
 
-## Change History (All Versions)
+## Active relationships (effectivity satellite)
+
+An effectivity satellite belongs to a **link**, never a hub. This example is for insert-only loading:
+closing a relationship adds a new row instead of updating the old one.
 
 ```sql
-SELECT
-    h.CUSTOMER_ID,
-    s.FIRST_NAME, s.LAST_NAME, s.EMAIL,
-    s.Process_Date AS version_date,
-    s.Record_Source
-FROM [raw].[HUB_CUSTOMER] AS h
-INNER JOIN [raw].[SAT_CUSTOMER_DETAILS] AS s
-    ON h.HK_CUSTOMER = s.HK_CUSTOMER
-WHERE s.Process_Date > '1900-01-01'
-ORDER BY h.CUSTOMER_ID, s.Process_Date;
-```
+DECLARE @AsOfDate datetime2(7) = '2026-06-30T23:59:59';
 
-## Effectivity Satellite Query (Insert-Only Pattern)
-
-EffSats live on **Links** (never Hubs). Our EffSats use an **insert-only** pattern:
-
-- Relationship columns are named `<Link_Name>_Relationship_Begin` / `<Link_Name>_Relationship_End`
-- `Relationship_End` is never null; `9999-12-31 23:59:59.000` means still active
-- Use a **self-join with `MAX(Load_Date)` subquery** + `BETWEEN` on relationship dates
-
-```sql
--- Relationships active as of @AsOfDate (insert-only pattern)
-SELECT
-    [target].<Link_Name>_Hash_Key,
-    [target].Load_Date,
-    [target].Record_Source,
-    [target].System_Source,
-    MAX([target].<Link_Name>_Relationship_Begin) AS <Link_Name>_Relationship_Begin,
-    [target].<Link_Name>_Relationship_End,
-    [target].Process_Date
-FROM [schema].[EffSat_<Link_Name>] AS [target]
-INNER JOIN (
+WITH latest_load AS (
     SELECT
-        [t2].<Link_Name>_Hash_Key,
-        MAX([t2].Load_Date) AS Load_Date
-    FROM [schema].[EffSat_<Link_Name>] AS [t2]
-    WHERE [t2].Process_Date <= @AsOfDate
-    GROUP BY [t2].<Link_Name>_Hash_Key
-) AS [max_target]
-    ON  [target].<Link_Name>_Hash_Key = [max_target].<Link_Name>_Hash_Key
-    AND [target].Load_Date = [max_target].Load_Date
-WHERE
-    @AsOfDate BETWEEN [target].<Link_Name>_Relationship_Begin
-                  AND [target].<Link_Name>_Relationship_End
-    AND [target].Process_Date <= @AsOfDate
-GROUP BY
-    [target].<Link_Name>_Hash_Key,
-    [target].Load_Date,
-    [target].Record_Source,
-    [target].System_Source,
-    [target].<Link_Name>_Relationship_End,
-    [target].Process_Date
-ORDER BY
-    [target].<Link_Name>_Hash_Key;
+        e.customer_plan_hk,
+        e.effective_from,
+        e.effective_to,
+        RANK() OVER (PARTITION BY e.customer_plan_hk ORDER BY e.load_date DESC) AS load_rank
+    FROM raw_vault.eff_sat_customer_plan AS e
+    WHERE e.load_date <= @AsOfDate
+)
+SELECT
+    hc.customer_id,
+    hp.plan_id,
+    e.effective_from,
+    e.effective_to
+FROM latest_load AS e
+INNER JOIN raw_vault.link_customer_plan AS l ON e.customer_plan_hk = l.customer_plan_hk
+INNER JOIN raw_vault.hub_customer AS hc ON l.customer_hk = hc.customer_hk
+INNER JOIN raw_vault.hub_plan AS hp ON l.plan_hk = hp.plan_hk
+WHERE e.load_rank = 1
+    AND e.effective_from <= @AsOfDate
+    AND e.effective_to > @AsOfDate;
 ```
 
-**How this pattern works:**
+- `RANK` keeps every row of the latest load, because one load can write both a closed and a
+  reopened period.
+- Use `effective_to >= @AsOfDate` if this warehouse includes the end date, and handle `NULL` if
+  open rows use it.
+- If the vault updates end dates in place, skip the ranking and filter on the dates.
 
-1. Inner subquery: `MAX(Load_Date)` per hash key where `Process_Date <= @AsOfDate` finds the latest physical record.
-2. Outer join retrieves the full row at that `Load_Date`.
-3. `BETWEEN Relationship_Begin AND Relationship_End` checks business-time validity.
-4. `MAX(Relationship_Begin)` + `GROUP BY` resolves ties.
-5. For currently active: `Relationship_End = '9999-12-31 23:59:59.000'` passes the `BETWEEN`.
-6. For expired: `@AsOfDate` falls outside the validity window, naturally excluding them.
+## PIT table
+
+A point-in-time table stores, for each snapshot, which satellite version applied.
 
 ```sql
--- Concrete example: Coverage_Plan relationships active as of 2025-05-02
+DECLARE @SnapshotDate date = '20260630';
+
 SELECT
-    [target].Coverage_Plan_Hash_Key,
-    [target].Load_Date,
-    [target].Record_Source,
-    [target].System_Source,
-    MAX([target].Coverage_Plan_Relationship_Begin) AS Coverage_Plan_Relationship_Begin,
-    [target].Coverage_Plan_Relationship_End,
-    [target].Process_Date
-FROM DV.EffSat_Coverage_Plan AS [target]
-INNER JOIN (
+    h.customer_id,
+    d.first_name,
+    d.last_name,
+    a.city
+FROM business_vault.pit_customer AS p
+INNER JOIN raw_vault.hub_customer AS h ON p.customer_hk = h.customer_hk
+LEFT JOIN raw_vault.sat_customer_details AS d
+    ON p.details_hk = d.customer_hk
+    AND p.details_load_date = d.load_date
+LEFT JOIN raw_vault.sat_customer_address AS a
+    ON p.address_hk = a.customer_hk
+    AND p.address_load_date = a.load_date
+WHERE p.snapshot_date = @SnapshotDate;
+```
+
+Keep satellite conditions out of the `WHERE` clause. There they turn the `LEFT JOIN` into an inner
+join and drop customers who have no details yet. PIT tables often point such customers to a ghost row
+on purpose, and it returns empty attributes.
+
+## Bridge table
+
+```sql
+WITH latest_amounts AS (
     SELECT
-        [t2].Coverage_Plan_Hash_Key,
-        MAX([t2].Load_Date) AS Load_Date
-    FROM DV.EffSat_Coverage_Plan AS [t2]
-    WHERE [t2].Process_Date <= '2025-05-02 23:59:59.000'
-    GROUP BY [t2].Coverage_Plan_Hash_Key
-) AS [max_target]
-    ON  [target].Coverage_Plan_Hash_Key = [max_target].Coverage_Plan_Hash_Key
-    AND [target].Load_Date = [max_target].Load_Date
-WHERE
-    '2025-05-02 23:59:59.000' BETWEEN [target].Coverage_Plan_Relationship_Begin
-                                  AND [target].Coverage_Plan_Relationship_End
-    AND [target].Process_Date <= '2025-05-02 23:59:59.000'
-GROUP BY
-    [target].Coverage_Plan_Hash_Key,
-    [target].Load_Date,
-    [target].Record_Source,
-    [target].System_Source,
-    [target].Coverage_Plan_Relationship_End,
-    [target].Process_Date
-ORDER BY
-    [target].Coverage_Plan_Hash_Key;
-```
-
-## Information Mart Queries (Preferred for Reporting)
-
-```sql
--- SCD1 dimension (current state only)
-SELECT DIM_CUSTOMER_KEY, CUSTOMER_ID, FIRST_NAME, LAST_NAME, CITY
-FROM [mart].[DIM_CUSTOMER]
-WHERE CUSTOMER_ID = @CustomerId;
-
--- SCD2 dimension (historical)
-SELECT *
-FROM [mart].[DIM_CUSTOMER]
-WHERE CUSTOMER_ID = @CustomerId
-  AND IS_CURRENT = 1;
-
--- Fact + Dimension join (star schema pattern)
+        s.order_product_hk,
+        s.quantity,
+        s.unit_price,
+        ROW_NUMBER() OVER (PARTITION BY s.order_product_hk ORDER BY s.load_date DESC) AS rn
+    FROM raw_vault.sat_order_product AS s
+)
 SELECT
-    dc.CUSTOMER_ID, dc.FIRST_NAME,
-    dp.PRODUCT_NAME,
-    f.QUANTITY, f.UNIT_PRICE, f.EXTENDED_AMOUNT,
-    dd.CALENDAR_DATE AS ORDER_DATE
-FROM [mart].[FCT_SALES] AS f
-INNER JOIN [mart].[DIM_CUSTOMER] AS dc ON f.FK_CUSTOMER = dc.DIM_CUSTOMER_KEY
-INNER JOIN [mart].[DIM_PRODUCT] AS dp ON f.FK_PRODUCT = dp.DIM_PRODUCT_KEY
-INNER JOIN [mart].[DIM_DATE] AS dd ON f.FK_DATE = dd.DIM_DATE_KEY
-WHERE dc.IS_CURRENT = 1;
+    hc.customer_id,
+    hp.product_id,
+    SUM(a.quantity * a.unit_price) AS sales_amount
+FROM business_vault.bridge_customer_order_product AS b
+INNER JOIN raw_vault.hub_customer AS hc ON b.customer_hk = hc.customer_hk
+INNER JOIN raw_vault.hub_product AS hp ON b.product_hk = hp.product_hk
+LEFT JOIN latest_amounts AS a ON b.order_product_hk = a.order_product_hk AND a.rn = 1
+GROUP BY hc.customer_id, hp.product_id;
 ```
 
+If the bridge holds snapshots, filter on one snapshot date first.
 
+## Common mistakes
+
+| Mistake | Do this instead |
+| --- | --- |
+| Joining a satellite without choosing a version | Rank or filter to one version per hash key |
+| Joining an effectivity satellite to a hub | Join it to its parent link |
+| Treating a link as an active relationship | Check the effectivity satellite or status |
+| Assuming which date orders the versions | Establish it from the warehouse conventions |
+| Joining on business keys inside the vault | Join on hash keys; show business keys in the output |
+| Ranking satellites when a PIT table exists | Use the PIT table's keys and dates |
+| Querying the raw vault when a mart answers the question | Use the mart |

@@ -699,7 +699,7 @@ Skills use **progressive disclosure**: `SKILL.md` is the entry point, and `refer
 | `senior-developer` | General features, bug fixes, refactoring | "Implement auth module according to SPEC.md" |
 | `ai-engineer` | RAG, LLM agents, embeddings, prompts, evals | "Build RAG vector pipeline with Azure OpenAI" |
 | `data-engineer` | PySpark, Delta Lake, dbt, pipelines | "Build Bronze-to-Silver PySpark deduplication pipeline" |
-| `data-analyst` | T-SQL, Data Vault queries, tuning; uses the [MCP tools](#95-data-privacy-mcp-server) when registered | "Show top 10 customers by revenue and optimize query" |
+| `data-analyst` | T-SQL for any warehouse model, tuning; uses the [MCP tools](#95-data-privacy-mcp-server) when registered | "Show top 10 customers by revenue and optimize query" |
 | `data-scientist` | EDA, statistics, ML, forecasting | "Profile dataset and train churn prediction model" |
 | `debug-detective` | Root-cause analysis before any fix. It has no edit tool and is told not to change files, but it does have a terminal | "Debug 500 error on checkout with stack trace" |
 | `guardian` | Read-only review, audits, quality gates | "Review src/api for OWASP risks and adherence to spec" |
@@ -734,7 +734,7 @@ flowchart LR
 | Execution and delegation | `subagent-execution`, `task-routing`, `tdd-standards`, `systematic-debugging`, `performance-hints` | Dispatch contracts, delegation checks, Red/Green/Blue, evidence-first debugging, performance judgement. |
 | Review and security | `guardian`, `owasp-security-assessment`, `security-boundaries`, `documentation-drift` | Calibrated review, OWASP-mapped assessment, injection and trust-boundary rules, doc-versus-code drift. |
 | Project memory | `context-engineer`, `core-guidance`, `llm-mem` | Construct setup, shared evidence and lifecycle policy, LLM-curated knowledge store. |
-| Data | `data-analyst`, `data-engineering`, `data-science`, `data-deprecation-analysis`, `data-narrative` | T-SQL, pipelines, statistics and ML, unused-asset detection, evidence-grounded reports. |
+| Data | `data-analyst`, `data-engineering`, `data-science`, `data-deprecation-analysis`, `data-narrative` | Warehouse queries in T-SQL, warehouse design and pipelines, statistics and ML, unused-asset detection, evidence-grounded reports. |
 | Ops and AI | `ops`, `llm-app-patterns`, `prompt-library` | CI/CD and mechanical enforcement, LLM application patterns, prompt templates. |
 | Authoring and misc | `skill-authoring`, `decision-brief`, `excalidraw-diagram`, `evolve` | Skill-writing guidance, decision outlines, Excalidraw JSON diagrams, and one approved fix for a [TAG Evolve](#13-tag-evolve) card. Only the user can start `evolve`. |
 

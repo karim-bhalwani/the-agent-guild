@@ -130,39 +130,9 @@ WHERE p.is_ms_shipped = 0
 ORDER BY s.name, p.name;
 ```
 
-### Data Vault Schema Detection
+### Warehouse Model Detection
 
-```sql
-SELECT
-    s.name AS schema_name,
-    t.name AS table_name,
-    CASE
-        WHEN t.name LIKE 'Hub[_]%' OR t.name LIKE 'hub[_]%' OR t.name LIKE 'HUB[_]%' OR t.name LIKE 'h[_]%' THEN 'Hub'
-        WHEN t.name LIKE 'Link[_]%' OR t.name LIKE 'link[_]%' OR t.name LIKE 'LNK[_]%' OR t.name LIKE 'lnk[_]%' THEN 'Link'
-        WHEN t.name LIKE 'Eff[_]Sat[_]%' OR t.name LIKE 'EFF[_]SAT[_]%' OR t.name LIKE 'ESAT[_]%' OR t.name LIKE 'eff[_]sat[_]%' THEN 'Effectivity Satellite'
-        WHEN t.name LIKE 'Sat[_]%' OR t.name LIKE 'sat[_]%' OR t.name LIKE 'SAT[_]%' OR t.name LIKE 'LSAT[_]%' THEN 'Satellite'
-        WHEN t.name LIKE 'PIT[_]%' OR t.name LIKE 'pit[_]%' OR t.name LIKE 'Pit[_]%' THEN 'Point-in-Time'
-        WHEN t.name LIKE 'Bridge[_]%' OR t.name LIKE 'BRG[_]%' OR t.name LIKE 'brg[_]%' OR t.name LIKE 'br[_]%' THEN 'Bridge'
-        WHEN t.name LIKE 'Dim[_]%' OR t.name LIKE 'DIM[_]%' OR t.name LIKE 'dim[_]%' THEN 'Dimension'
-        WHEN t.name LIKE 'Fact[_]%' OR t.name LIKE 'FCT[_]%' OR t.name LIKE 'fct[_]%' THEN 'Fact'
-        WHEN t.name LIKE 'Ref[_]%' OR t.name LIKE 'REF[_]%' OR t.name LIKE 'ref[_]%' THEN 'Reference'
-        ELSE 'Unknown/Non-DV'
-    END AS dv_entity_type,
-    CASE
-        WHEN s.name IN ('raw', 'rdv', 'DV', 'dv') THEN 'Raw Vault'
-        WHEN s.name IN ('biz', 'bdv', 'bv') THEN 'Business Vault'
-        WHEN s.name IN ('mart', 'im', 'br', 'rpt') THEN 'Information Mart'
-        WHEN s.name IN ('staging', 'stg', 'psa') THEN 'Staging'
-        WHEN s.name IN ('Admin', 'meta', 'ctrl') THEN 'Metadata'
-        ELSE s.name
-    END AS dv_layer,
-    p.rows AS row_count
-FROM sys.tables AS t
-INNER JOIN sys.schemas AS s ON t.schema_id = s.schema_id
-INNER JOIN sys.partitions AS p ON t.object_id = p.object_id AND p.index_id IN (0, 1)
-WHERE t.is_ms_shipped = 0
-ORDER BY dv_layer, dv_entity_type, s.name, t.name;
-```
+Use the detection query in [schema-exploration-reference.md](./schema-exploration-reference.md#warehouse-model-detection).
 
 ## T-SQL Optimization
 
