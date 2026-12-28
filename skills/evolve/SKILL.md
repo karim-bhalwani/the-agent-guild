@@ -6,7 +6,7 @@ disable-model-invocation: true
 license: MIT
 compatibility: "VS Code and GitHub Copilot CLI, with TAG hooks installed and PowerShell 7.4 or later"
 metadata:
-  version: "2.0.1"
+  version: "2.0.2"
   updated: "28-December-2026"
   dependencies: []
 ---

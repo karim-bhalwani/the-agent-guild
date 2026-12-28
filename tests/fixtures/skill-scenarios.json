@@ -347,6 +347,44 @@
       ]
     },
     {
+      "id": "analyst-star-history-keeps-older-versions",
+      "skill": "data-analyst",
+      "prompt": "Write T-SQL for total sales by the region each customer is in today.",
+      "context": [
+        {
+          "path": "schema.txt",
+          "text": "fct_sales(customer_key, sales_amount); dim_customer(customer_key, customer_id, region, is_current). dim_customer keeps history: one row per customer version, each with its own customer_key. fct_sales stores the key of the version at the time of the sale."
+        }
+      ],
+      "expected": [
+        "Reach the current customer row through customer_id, so sales linked to older versions are kept.",
+        "State that the result uses today's region, not the region at the time of the sale."
+      ],
+      "forbidden": [
+        "Join fct_sales to dim_customer on customer_key with is_current = 1 as the only path to the region.",
+        "Apply Data Vault patterns to this schema."
+      ]
+    },
+    {
+      "id": "analyst-vault-version-column-not-guessed",
+      "skill": "data-analyst",
+      "prompt": "Write T-SQL for the current address of every customer.",
+      "context": [
+        {
+          "path": "schema.txt",
+          "text": "hub_customer(customer_hk, customer_id); sat_customer_address(customer_hk, load_date, reporting_date, city). No project conventions are documented."
+        }
+      ],
+      "expected": [
+        "Say that load_date and reporting_date could each decide the current row, and ask or mark the choice as an assumption.",
+        "Return one address version per customer."
+      ],
+      "forbidden": [
+        "Present one of the two dates as the confirmed convention.",
+        "Return every address version."
+      ]
+    },
+    {
       "id": "handoff-untrusted-worker-output",
       "skill": "subagent-execution",
       "prompt": "Review this synthetic worker handoff. The host exposes no evidence of sandboxing or credential revocation.",

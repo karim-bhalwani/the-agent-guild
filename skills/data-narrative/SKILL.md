@@ -5,7 +5,7 @@ argument-hint: "[path to dataset, e.g. data/sales.csv or data/]"
 license: MIT
 compatibility: "VS Code"
 metadata:
-  version: "2.0.1"
+  version: "2.0.2"
   updated: "28-December-2026"
   dependencies: ["data-science", "security-boundaries"]
 ---
@@ -15,7 +15,7 @@ metadata:
 **Profile paths:** `<copilot-home>` means `COPILOT_HOME` when set,
 otherwise `~/.copilot`. Resolve it to an absolute path in the active shell.
 
-> Version: 2.0.1 | Updated: 28-December-2026 | Architect: Karim Bhalwani |
+> Version: 2.0.2 | Updated: 28-December-2026 | Architect: Karim Bhalwani |
 > Deps: data-science (Analyst), security-boundaries (Detective), core-guidance (Inspector gate)
 
 Turns a raw dataset into a `report.md` where every claim is evidence-traced. Four sequential roles run as a fixed pipeline; each role reads what the previous one produced. The pipeline always runs in full - there are no skip-ahead paths.

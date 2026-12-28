@@ -5,7 +5,7 @@ user-invocable: false
 license: MIT
 compatibility: "VS Code"
 metadata:
-  version: "2.0.1"
+  version: "2.0.2"
   updated: "28-December-2026"
   source: "Extracted from copilot-instruction.instructions.md Section 9 to reduce auto-loaded context"
   dependencies: []
@@ -16,7 +16,7 @@ metadata:
 **Profile paths:** `<copilot-home>` means `COPILOT_HOME` when set,
 otherwise `~/.copilot`. Resolve it to an absolute path in the active shell.
 
-> Version: 2.0.1 | Updated: 28-December-2026 | Architect: Karim Bhalwani |
+> Version: 2.0.2 | Updated: 28-December-2026 | Architect: Karim Bhalwani |
 
 ## When to Load This Skill
 
@@ -34,9 +34,9 @@ Use this matrix to quickly map a problem/domain to the designated specialist age
 | Brownfield codebase onboarding & mapping       | `@brownfield-discovery` | "Map this legacy codebase and generate context"         |
 | System design, API contracts, SPEC authoring   | `@architect`            | "Design a REST API with JWT auth and RBAC"              |
 | General feature implementation, bug fixes      | `@senior-developer`     | "Implement auth module according to SPEC.md"            |
-| Data pipelines, Delta Lake, PySpark, dbt       | `@data-engineer`        | "Build Bronze-to-Silver PySpark deduplication pipeline" |
+| Warehouse modeling, pipelines, PySpark, dbt    | `@data-engineer`        | "Build Bronze-to-Silver PySpark deduplication pipeline" |
 | RAG, LLM agents, embeddings, prompt systems    | `@ai-engineer`          | "Build RAG vector pipeline with Azure OpenAI"           |
-| T-SQL, Data Vault queries, query tuning        | `@data-analyst`         | "Show top 10 customers by revenue and optimize query"   |
+| T-SQL, warehouse queries, query tuning         | `@data-analyst`         | "Show top 10 customers by revenue and optimize query"   |
 | Statistical tests, EDA, ML models, forecasting | `@data-scientist`       | "Profile dataset and train churn prediction model"      |
 | Complex root-cause analysis, production bugs   | `@debug-detective`      | "Debug 500 error on checkout with stack trace"          |
 | Code review, security audit, quality gates     | `@guardian`             | "Review src/api for OWASP risks and adherence to spec"  |

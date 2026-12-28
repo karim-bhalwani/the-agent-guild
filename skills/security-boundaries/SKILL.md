@@ -5,7 +5,7 @@ user-invocable: false
 license: MIT
 compatibility: "VS Code"
 metadata:
-  version: "2.0.1"
+  version: "2.0.2"
   updated: "28-December-2026"
   source: "Extracted from core-behavior.instructions.md Section 13 to reduce auto-loaded context"
   dependencies: []
@@ -16,7 +16,7 @@ metadata:
 **Profile paths:** `<copilot-home>` means `COPILOT_HOME` when set,
 otherwise `~/.copilot`. Resolve it to an absolute path in the active shell.
 
-> Version: 2.0.1 | Updated: 28-December-2026 | Architect: Karim Bhalwani |
+> Version: 2.0.2 | Updated: 28-December-2026 | Architect: Karim Bhalwani |
 
 ## When to Load This Skill
 

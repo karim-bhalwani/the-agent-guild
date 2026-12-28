@@ -131,12 +131,21 @@ GROUP BY s.name, t.name, i.name, i.type_desc, i.is_unique, i.is_primary_key
 ORDER BY s.name, t.name, i.name;
 ```
 
-## Data Vault Detection
+## Warehouse Model Detection
 
-Detect DV entities by naming convention (both PascalCase and UPPERCASE) **and** schema context:
+Classify tables by name and schema, then confirm with keys and columns. Names are only a hint: many
+warehouses use no prefixes, and one database can hold several models.
+
+| What you see | Likely model |
+| --- | --- |
+| `Dim`/`Fact` tables, facts with several surrogate keys | Star or snowflake |
+| `Hub`/`Link`/`Sat` tables, hash keys, record source columns | Data Vault, often with a star schema mart on top |
+| Many related tables with foreign keys and few repeated attributes | Normalized |
+| One table with many columns and repeated descriptive values | Wide table |
+| `sys.tables.temporal_type = 2` | System-versioned temporal table |
 
 ```sql
--- Identify Data Vault entities by naming pattern + schema layer
+-- Classify tables by naming pattern + schema layer
 SELECT
     s.name AS schema_name,
     t.name AS table_name,
@@ -150,8 +159,8 @@ SELECT
         WHEN t.name LIKE 'Dim[_]%' OR t.name LIKE 'DIM[_]%' OR t.name LIKE 'dim[_]%' THEN 'Dimension'
         WHEN t.name LIKE 'Fact[_]%' OR t.name LIKE 'FCT[_]%' OR t.name LIKE 'fct[_]%' THEN 'Fact'
         WHEN t.name LIKE 'Ref[_]%' OR t.name LIKE 'REF[_]%' OR t.name LIKE 'ref[_]%' THEN 'Reference'
-        ELSE 'Unknown/Non-DV'
-    END AS dv_entity_type,
+        ELSE 'Unclassified'
+    END AS entity_type,
     CASE
         WHEN s.name IN ('raw', 'rdv', 'DV', 'dv') THEN 'Raw Vault'
         WHEN s.name IN ('biz', 'bdv', 'bv') THEN 'Business Vault'
@@ -159,13 +168,13 @@ SELECT
         WHEN s.name IN ('staging', 'stg', 'psa', 'Staging') THEN 'Staging'
         WHEN s.name IN ('Admin', 'meta', 'ctrl') THEN 'Metadata/Control'
         ELSE s.name
-    END AS dv_layer,
+    END AS layer,
     p.rows AS row_count
 FROM sys.tables AS t
 INNER JOIN sys.schemas AS s ON t.schema_id = s.schema_id
 INNER JOIN sys.partitions AS p ON t.object_id = p.object_id AND p.index_id IN (0, 1)
 WHERE t.is_ms_shipped = 0
-ORDER BY dv_layer, dv_entity_type, s.name, t.name;
+ORDER BY layer, entity_type, s.name, t.name;
 ```
 
 ## DV Metadata Tables
@@ -186,29 +195,38 @@ WHERE s.name IN ('Admin', 'meta', 'ctrl', 'admin')
 ORDER BY s.name, t.name;
 ```
 
-## Satellite Column Detection
+## History Column Detection
 
-Verify satellite column naming conventions (`Process_Date`, `Hash_Difference`, `Record_Source`, `System_Source`):
+Find the columns that could mark row versions, before choosing a current-row rule. See
+[warehouse-conventions.md](./warehouse-conventions.md).
 
 ```sql
--- Check satellite column names and confirm no LOAD_END_DATE exists
+-- List candidate version, validity, and current-row columns
 SELECT
     s.name AS schema_name,
     t.name AS table_name,
-    MAX(CASE WHEN c.name LIKE '%Process_Date%' OR c.name LIKE '%process_date%' THEN 1 ELSE 0 END) AS has_process_date,
-    MAX(CASE WHEN c.name LIKE '%Hash_Difference%' OR c.name LIKE '%HASHDIFF%' OR c.name LIKE '%hash_diff%' THEN 1 ELSE 0 END) AS has_hashdiff,
-    MAX(CASE WHEN c.name LIKE '%System_Source%' THEN 1 ELSE 0 END) AS has_system_source,
-    MAX(CASE WHEN c.name LIKE '%LOAD_END%' OR c.name LIKE '%load_end%' THEN 1 ELSE 0 END) AS has_end_dating
+    c.name AS column_name,
+    ty.name AS data_type,
+    c.is_nullable
 FROM sys.tables AS t
 INNER JOIN sys.schemas AS s ON t.schema_id = s.schema_id
 INNER JOIN sys.columns AS c ON t.object_id = c.object_id
-WHERE (t.name LIKE 'Sat[_]%' OR t.name LIKE 'sat[_]%' OR t.name LIKE 'SAT[_]%'
-    OR t.name LIKE 'Eff[_]Sat[_]%' OR t.name LIKE 'EFF[_]SAT[_]%' OR t.name LIKE 'ESAT[_]%')
-GROUP BY s.name, t.name
-ORDER BY s.name, t.name;
+INNER JOIN sys.types AS ty ON c.user_type_id = ty.user_type_id
+WHERE t.is_ms_shipped = 0
+    AND (
+        LOWER(c.name) LIKE '%load%'
+        OR LOWER(c.name) LIKE '%valid%'
+        OR LOWER(c.name) LIKE '%effective%'
+        OR LOWER(c.name) LIKE '%current%'
+        OR LOWER(c.name) LIKE '%version%'
+        OR LOWER(c.name) LIKE '%snapshot%'
+        OR LOWER(c.name) LIKE '%deleted%'
+        OR ty.name IN ('date', 'datetime', 'datetime2', 'datetimeoffset')
+    )
+ORDER BY s.name, t.name, c.column_id;
 ```
 
-## Hash Key Column Detection
+## Hash Key Column Detection (Data Vault)
 
 Identify whether hash keys are stored as `BINARY(32)` (raw SHA-256) or `CHAR(64)` (hex string):
 

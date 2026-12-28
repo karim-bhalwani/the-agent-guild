@@ -1,20 +1,22 @@
 ---
 name: data-engineering
-description: "Data engineering reference: Medallion, Data Vault 2.0, PySpark, dbt, and data quality. USE FOR: building or tuning ETL/ELT pipelines, lakehouse schemas, and Spark/dbt performance. DO NOT USE FOR: ad-hoc SQL (use data-analyst), deprecation audits (use data-deprecation-analysis), RAG pipelines (use llm-app-patterns), or CI/CD (use ops)."
+description: "Design, build, and load data warehouses and pipelines: dimensional (star schema), Data Vault, and lakehouse models, PySpark, dbt, and data quality. USE FOR: choosing and building a warehouse model, building or tuning ETL/ELT pipelines, and Spark/dbt performance. DO NOT USE FOR: ad-hoc SQL or querying an existing warehouse (use data-analyst), deprecation audits (use data-deprecation-analysis), RAG pipelines (use llm-app-patterns), or CI/CD (use ops)."
 argument-hint: "[pipeline or data task]"
 license: MIT
 compatibility: "VS Code"
 metadata:
-  version: "2.0.1"
+  version: "2.0.2"
   updated: "28-December-2026"
   dependencies: []
 ---
 
 # Data Engineering Skill
 
-> Version: 2.0.1 | Updated: 28-December-2026 | Architect: Karim Bhalwani |
+> Version: 2.0.2 | Updated: 28-December-2026 | Architect: Karim Bhalwani |
 
-Unified reference for data pipeline design, implementation, and optimization. Covers the full stack: schema design, Spark tuning, dbt patterns, SQL optimization, and data quality.
+Designs, builds, and loads the warehouse: physical models, pipelines, Spark tuning, dbt, and data quality.
+
+**Role split**: this skill produces trusted tables. `data-analyst` answers questions from them. The architect approves the overall design; record the approved model in the spec before building it.
 
 ## Behavioral Directives
 
@@ -36,8 +38,8 @@ Answer these four questions in order to determine the correct pattern. If the pi
 - **No transformation** (raw ingestion) → Use **Bronze Layer** (append-only, schema-on-read)
 - **Deduplication, conformance, SCD** → Use **Silver Layer** (MERGE with schema enforcement)
   - Type 1 SCD (overwrite current) → Use `whenMatchedUpdateAll` in MERGE
-  - Type 2 SCD (preserve history) → Use Data Vault Satellites or `_valid_from` / `_valid_to` columns
-- **Aggregation, star schema** → Use **Gold Layer** (Materialized View or pre-aggregated table)
+  - Type 2 SCD (preserve history) → Use `valid_from` / `valid_to` columns, or satellites when the warehouse is a Data Vault
+- **Reporting model** → Use **Gold Layer** (star schema by default; see [Choosing a Warehouse Model](#choosing-a-warehouse-model))
 
 ### 3. What transformation framework?
 
@@ -59,6 +61,27 @@ Answer these four questions in order to determine the correct pattern. If the pi
 - **CDC or change feed** → Use MERGE with sequence column for deterministic ordering
 - **Append-only events** → Use Streaming write with checkpointing
 - **Windowed aggregation** → Use stateful streaming with watermark
+
+## Choosing a Warehouse Model
+
+Follow the model the project already uses. For a new warehouse, start from the need, and treat a Data Vault as an option rather than the default.
+
+| Model | Choose it when | Cost |
+| --- | --- | --- |
+| **Star schema** (default for reporting) | People and BI tools query it directly | History rules must be decided per attribute |
+| **Data Vault** | Many changing sources, strict audit needs, and a team that can automate loading | Many tables and joins; still needs reporting marts on top |
+| **Normalized core** (Inmon-style) | One agreed enterprise model is needed before the marts | Slow to agree on; also needs marts |
+| **Wide table** | One well-defined use, such as a dashboard or a feature set | Repeated values, and rebuilds when attributes change |
+
+These combine: a Data Vault or normalized core can feed star schemas. Medallion describes layers, not a model, so choose a model for silver and for gold.
+
+Whatever you choose, document the grain, version column, current-row rule, and placeholder rows as [warehouse conventions](../data-analyst/references/warehouse-conventions.md), so analysts do not have to guess.
+
+## Dimensional Modeling
+
+Declare the grain first, then the dimensions, then the facts. Use surrogate keys, an unknown member, and conformed dimensions. Keep history (Type 2) only for attributes whose past value matters, and look up the version that was valid when the event happened.
+
+> Fact types, history types, and loading code: [references/dimensional-modeling.md](./references/dimensional-modeling.md)
 
 ## Medallion Architecture
 
@@ -129,13 +152,13 @@ def validate_schema(df: DataFrame, expected: T.StructType) -> None:
 ### Gold (Business)
 
 - Pre-aggregated, query-optimized views
-- Star schema or wide denormalized tables
+- Star schema by default; a wide table for a single, well-defined use
 - Partition by common query dimensions (date, region)
 - Z-ORDER on high-cardinality filter columns
 
 ## Data Vault 2.0
 
-Three core table types: **Hubs** (business keys, append-only), **Links** (relationships between hubs), **Satellites** (descriptive attributes, Type 2 history). Hash keys use SHA-256 of uppercase-trimmed business keys. Load date = source system timestamp, not processing time.
+Applies only when the project uses or has approved a Data Vault. Three core table types: **Hubs** (business keys, append-only), **Links** (relationships between hubs), **Satellites** (descriptive attributes, Type 2 history). Hash keys use SHA-256 of normalized business keys. Load date = when the batch reached the warehouse; keep the source's own timestamp in a separate column.
 
 > Full DDL patterns, loading code, and PIT/Bridge tables: [references/data-vault.md](./references/data-vault.md)
 
@@ -189,6 +212,7 @@ Core rules: idempotent tasks (re-runnable without side effects), `execution_date
 ## Definition of Done
 
 - [ ] Pipeline is idempotent (re-runnable without side effects)
+- [ ] Grain stated and tested for uniqueness; warehouse conventions documented for analysts
 - [ ] Data quality checks pass (schema validation, null/range checks, uniqueness)
 - [ ] dbt tests pass (`unique`, `not_null`, `relationships` on all keys)
 - [ ] Spark jobs have no shuffle spills and partitions are within 128-256MB target
@@ -198,13 +222,14 @@ Core rules: idempotent tasks (re-runnable without side effects), `execution_date
 
 - Building or reviewing any data pipeline (ETL/ELT)
 - Optimizing Spark jobs or SQL queries
-- Designing data schemas (Medallion, Data Vault, star schema)
+- Choosing, designing, or changing a warehouse model
 - Implementing data quality checks
 - Working with dbt models or Airflow DAGs
 - Reviewing pipeline architecture
 
 ## Constraints
 
+- Does NOT answer ad-hoc business questions or write one-off report queries (use `data-analyst`)
 - Does NOT manage cloud infrastructure (use ops skill for IaC)
 - Does NOT build ML model training pipelines (use ai-engineer agent)
 - Does NOT implement real-time streaming without explicit architecture approval (see Streaming Patterns section for reference patterns that require this approval)
@@ -233,7 +258,7 @@ Core rules: idempotent tasks (re-runnable without side effects), `execution_date
 - **guardian**: Reviews pipeline code for quality, security (secret handling), and performance
 - **ops**: Handles CI/CD pipeline deployment and Airflow DAG scheduling
 - **context-engineer**: Documents data lineage and pipeline decisions in the Construct
-- **data-analyst**: Queries and analyzes data in Azure SQL / SQL Server using optimized T-SQL and Data Vault patterns
+- **data-analyst**: Answers questions from the finished tables. Give it the grain and warehouse conventions; it reports missing tables or slow models back
 
 ## References
 
@@ -243,7 +268,8 @@ Load these on demand for deep-dive guidance. Read the relevant reference before 
 
 - [PySpark Optimization](./references/pyspark-optimization.md) - partitioning, joins, broadcast, skew handling, shuffle reduction, memory tuning
 - [dbt Patterns](./references/dbt-patterns.md) - model organization, naming, incremental strategy, testing, documentation
-- [Data Vault 2.0](./references/data-vault.md) - hubs, links, satellites, hash key rules, load date conventions
+- [Dimensional Modeling](./references/dimensional-modeling.md) - grain, fact and dimension types, history, Type 2 and fact loading
+- [Data Vault 2.0](./references/data-vault.md) - hubs, links, satellites, hash key rules, load date conventions. **Load only for a Data Vault.**
 - [SQL Optimization](./references/sql-optimization.md) - index strategy, query patterns, EXPLAIN analysis, anti-patterns
 - [Data Quality](./references/data-quality.md) - Great Expectations, quality gate pattern, dbt tests, monitoring
 - [Pipeline Orchestration](./references/pipeline-orchestration.md) - Airflow best practices, error handling, retry patterns

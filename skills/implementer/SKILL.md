@@ -5,7 +5,7 @@ argument-hint: "[feature or code to implement]"
 license: MIT
 compatibility: "VS Code"
 metadata:
-  version: "2.0.1"
+  version: "2.0.2"
   updated: "28-December-2026"
   dependencies: ["architect", "guardian", "tdd-standards"]
 ---
@@ -15,7 +15,7 @@ metadata:
 **Profile paths:** `<copilot-home>` means `COPILOT_HOME` when set,
 otherwise `~/.copilot`. Resolve it to an absolute path in the active shell.
 
-> Version: 2.0.1 | Updated: 28-December-2026 | Architect: Karim Bhalwani
+> Version: 2.0.2 | Updated: 28-December-2026 | Architect: Karim Bhalwani
 
 > **Pipeline position**: **build** (4 of 4) - `brainstorming` -> `architect` -> `concise-planning` -> **`implementer`** for feature and architectural work. Localized fixes and behavior-preserving refactoring use the Execution Contract below, not a line-count shortcut.
 

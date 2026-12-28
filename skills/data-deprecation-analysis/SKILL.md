@@ -5,7 +5,7 @@ argument-hint: "[data warehouse or database to audit]"
 license: MIT
 compatibility: "VS Code"
 metadata:
-  version: "2.0.1"
+  version: "2.0.2"
   updated: "28-December-2026"
   dependencies: ["data-engineering", "data-analyst", "guardian"]
 ---
@@ -15,7 +15,7 @@ metadata:
 **Profile paths:** `<copilot-home>` means `COPILOT_HOME` when set,
 otherwise `~/.copilot`. Resolve it to an absolute path in the active shell.
 
-> Version: 2.0.1 | Updated: 28-December-2026 | Architect: Karim Bhalwani | Deps: data-engineering, data-analyst, guardian
+> Version: 2.0.2 | Updated: 28-December-2026 | Architect: Karim Bhalwani | Deps: data-engineering, data-analyst, guardian
 
 ## Dependencies
 

@@ -2,7 +2,7 @@
 name: "HTTP API Design Standards"
 description: "HTTP API and OpenAPI conventions: resource naming, RFC 9110 status codes, RFC 9457 problem details, pagination and security. Use when designing API routes or editing OpenAPI documents."
 applyTo: "**/openapi*.yaml, **/openapi*.yml, **/openapi*.json, **/*.openapi.yaml, **/*.openapi.json, **/routes/**/*.py, **/api/**/*.py, **/api/**/*.ts"
-version: "2.0.1"
+version: "2.0.2"
 updated: "28-December-2026"
 ---
 

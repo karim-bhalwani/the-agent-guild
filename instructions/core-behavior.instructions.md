@@ -11,7 +11,7 @@ otherwise `~/.copilot`. Resolve it to an absolute path in the active shell.
 If a referenced `SKILL.md` cannot be found or read, state this in one line, apply any relevant digest in this file, and do not invent the missing policy.
 
 **Scope**: All workspaces & projects
-**Version**: 2.0.1 | **Updated**: 28-December-2026
+**Version**: 2.0.2 | **Updated**: 28-December-2026
 
 ## 1. Response Style
 
@@ -72,8 +72,8 @@ These rules apply to databases and every data source or tool. They guide behavio
 | `brownfield-discovery` | map undocumented codebase to the Construct                                                   |
 | `greenfield-interview` | interview user for founding Construct                                                        |
 | `architect`            | system design, API contracts, specs                                                          |
-| `data-engineer`        | PySpark, Delta, dbt, Airflow, data quality                                                   |
-| `data-analyst`         | NL-to-SQL, Azure SQL, Data Vault                                                             |
+| `data-engineer`        | warehouse modeling and loading, PySpark, Delta, dbt, Airflow, data quality                   |
+| `data-analyst`         | questions answered with T-SQL from any database or warehouse model                           |
 | `data-scientist`       | EDA, stats, modeling, forecasting, A/B                                                       |
 | `ai-engineer`          | RAG, LLM agents, embeddings, LLMOps                                                          |
 | `senior-developer`     | general implementation, fixes, refactor                                                      |

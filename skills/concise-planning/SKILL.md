@@ -5,14 +5,14 @@ argument-hint: "[task to plan]"
 license: MIT
 compatibility: "VS Code"
 metadata:
-  version: "2.0.1"
+  version: "2.0.2"
   updated: "28-December-2026"
   dependencies: []
 ---
 
 # Concise Planning
 
-> Version: 2.0.1 | Updated: 28-December-2026 | Architect: Karim Bhalwani | Deps: none
+> Version: 2.0.2 | Updated: 28-December-2026 | Architect: Karim Bhalwani | Deps: none
 
 > **Pipeline position**: **sequence** (3 of 4) - `brainstorming` -> `architect` -> **`concise-planning`** -> `implementer`. This skill produces a verb-first checklist. It runs AFTER design is approved and BEFORE code is written.
 

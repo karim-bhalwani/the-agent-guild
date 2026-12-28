@@ -2,13 +2,13 @@
 name: "Data Privacy and Database Safety"
 description: "Data minimization, real-data handling, destructive and export SQL approval, synthetic fixtures, secret-free connections, and untrusted query results. Use when working with SQL, notebooks, migrations, seeds, fixtures, data files, or connection settings."
 applyTo: "**/*.sql, **/*.ipynb, **/migrations/**, **/Migrations/**, **/db/migrate/**, **/seeds/**, **/seeders/**, **/fixtures/**, **/testdata/**, **/test_data/**, **/test-data/**, **/*.csv, **/dbt_project.yml, **/profiles.yml, **/appsettings*.json, **/local.settings.json, **/secrets.json, **/.env*"
-version: "2.0.1"
+version: "2.0.2"
 updated: "28-December-2026"
 ---
 
 # Data Privacy and Database Safety
 
-**Version:** 2.0.1 | **Updated:** 28-December-2026
+**Version:** 2.0.2 | **Updated:** 28-December-2026
 
 These rules expand the always-on digest in `core-behavior.instructions.md` Section 4. They apply to any database, language, or tool. They guide agent behavior; they do not enforce permissions. Database permissions, host approvals, and provider data handling are separate controls.
 
