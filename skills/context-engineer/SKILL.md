@@ -5,14 +5,14 @@ user-invocable: false
 license: MIT
 compatibility: "VS Code"
 metadata:
-  version: "2.0.1"
+  version: "2.0.2"
   updated: "28-December-2026"
   dependencies: []
 ---
 
 # Context Engineer Skill - Project Context & Memory
 
-> Version: 2.0.1 | Updated: 28-December-2026 | Architect: Karim Bhalwani | Tiered: core (~150 lines) + on-demand references
+> Version: 2.0.2 | Updated: 28-December-2026 | Architect: Karim Bhalwani | Tiered: core (~150 lines) + on-demand references
 
 Unified reference for project initialization, context management, and persistent memory.
 

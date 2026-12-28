@@ -1,6 +1,6 @@
 # Sprint Contract Template
 
-> Version: 2.0.1 | Updated: 28-December-2026 | Architect: Karim Bhalwani |
+> Version: 2.0.2 | Updated: 28-December-2026 | Architect: Karim Bhalwani |
 
 Used by the Architect's sprint-contract workflow. The contract is a design-time simulation of the builder/Guardian negotiation that catches ambiguity before code is written. No code or review is produced here.
 

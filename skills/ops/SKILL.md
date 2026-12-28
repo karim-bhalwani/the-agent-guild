@@ -5,14 +5,14 @@ argument-hint: "[CI/CD or deployment task]"
 license: MIT
 compatibility: "VS Code"
 metadata:
-  version: "2.0.1"
+  version: "2.0.2"
   updated: "28-December-2026"
   dependencies: []
 ---
 
 # Ops Skill - CI/CD, Deployment & Automation
 
-> Version: 2.0.1 | Updated: 28-December-2026 | Architect: Karim Bhalwani | Tiered: core (~140 lines) + on-demand references
+> Version: 2.0.2 | Updated: 28-December-2026 | Architect: Karim Bhalwani | Tiered: core (~140 lines) + on-demand references
 
 Unified reference for operational automation. For copy-ready templates (GitHub Actions, Docker, Terraform, release checklists), load the deep-dive reference.
 

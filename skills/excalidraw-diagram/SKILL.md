@@ -5,14 +5,14 @@ argument-hint: "[diagram topic or system to visualize]"
 license: MIT
 compatibility: "VS Code"
 metadata:
-  version: "2.0.1"
+  version: "2.0.2"
   updated: "28-December-2026"
   dependencies: []
 ---
 
 # Excalidraw Diagram Creator
 
-> Version: 2.0.1 | Updated: 28-December-2026 | Architect: Karim Bhalwani | Deps: none
+> Version: 2.0.2 | Updated: 28-December-2026 | Architect: Karim Bhalwani | Deps: none
 
 ## Overview
 

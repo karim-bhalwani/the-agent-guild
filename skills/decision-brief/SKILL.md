@@ -5,7 +5,7 @@ argument-hint: "[decision and audience]"
 license: MIT
 compatibility: "VS Code"
 metadata:
-  version: "2.0.1"
+  version: "2.0.2"
   updated: "28-December-2026"
   dependencies: []
 ---

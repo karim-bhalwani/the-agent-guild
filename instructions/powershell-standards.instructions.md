@@ -2,7 +2,7 @@
 name: "PowerShell Coding Standards"
 description: "PowerShell 7 conventions: strict mode, advanced functions, ShouldProcess, safe path and command handling, object output, and PSScriptAnalyzer."
 applyTo: "**/*.ps1, **/*.psm1, **/*.psd1"
-version: "2.0.1"
+version: "2.0.2"
 updated: "28-December-2026"
 ---
 

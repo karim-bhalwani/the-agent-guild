@@ -2,7 +2,7 @@
 name: "YAML Coding Standards"
 description: "YAML conventions: no tabs, yamllint, YAML 1.1 versus 1.2 scalar quoting, anchor caveats, schema comments, secrets, and block scalars."
 applyTo: "**/*.yaml, **/*.yml"
-version: "2.0.1"
+version: "2.0.2"
 updated: "28-December-2026"
 ---
 

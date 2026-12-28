@@ -2,7 +2,7 @@
 name: "TypeScript / JavaScript Coding Standards"
 description: "TypeScript-first conventions: strict mode, explicit types at boundaries, ES modules, schema-validated input, async/await with timeouts, and current Node.js LTS targets."
 applyTo: "**/*.ts, **/*.tsx, **/*.js, **/*.jsx, **/*.mjs, **/*.cjs"
-version: "2.0.1"
+version: "2.0.2"
 updated: "28-December-2026"
 ---
 

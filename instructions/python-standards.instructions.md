@@ -2,7 +2,7 @@
 name: "Python Coding Standards"
 description: "Modern Python conventions: typing, logging, pathlib, safe subprocess and datetime use, ruff and ty checks, and uv dependency management."
 applyTo: "**/*.py"
-version: "2.0.1"
+version: "2.0.2"
 updated: "28-December-2026"
 ---
 

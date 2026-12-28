@@ -5,14 +5,14 @@ argument-hint: "[natural language query or database task]"
 license: MIT
 compatibility: "VS Code"
 metadata:
-  version: "2.0.1"
+  version: "2.0.2"
   updated: "28-December-2026"
   dependencies: []
 ---
 
 # Data Analyst Skill
 
-> Version: 2.0.1 | Updated: 28-December-2026 | Architect: Karim Bhalwani | Tiered: core (~150 lines) + on-demand references
+> Version: 2.0.2 | Updated: 28-December-2026 | Architect: Karim Bhalwani | Tiered: core (~150 lines) + on-demand references
 
 Translates natural language requests into optimized, production-safe T-SQL against Azure SQL / SQL Server. For detailed patterns, load the appropriate deep-dive reference.
 

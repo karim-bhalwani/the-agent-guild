@@ -27,7 +27,7 @@ otherwise `~/.copilot`. Resolve it to an absolute path in the active shell.
 frontmatter for you. When a skill's own text is not already in your context, read its
 `SKILL.md` by path as described below.
 
-> Version: 2.0.1 | Updated: 28-December-2026 | Architect: Karim Bhalwani |
+> Version: 2.0.2 | Updated: 28-December-2026 | Architect: Karim Bhalwani |
 
 Implement approved features, fixes, and refactoring with maintainable code and executable verification.
 
