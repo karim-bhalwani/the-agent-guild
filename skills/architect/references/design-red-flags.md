@@ -1,6 +1,6 @@
 # Design Red Flags
 
-> Version: 2.0.2 | Updated: 28-December-2026 | Architect: Karim Bhalwani |
+> Version: 2.0.3 | Updated: 29-December-2026 | Architect: Karim Bhalwani |
 
 Screen every candidate module boundary and the Caller Usage Sketch against these flags before writing API Contracts (Section 3). A red flag is a reason to revise or reject the shape, not a style note. Record any flag you keep deliberately in Section 11 (Risks) with the reason.
 

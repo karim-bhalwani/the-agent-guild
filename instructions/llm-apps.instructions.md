@@ -2,8 +2,8 @@
 name: "LLM Application Standards"
 description: "Secure, testable LLM application code and prompt files aligned with the current OWASP Top 10 for LLM Applications. Use when writing prompts, evals, RAG pipelines or agent code."
 applyTo: "**/*.prompt.md, **/*.prompty, **/prompts/**, **/evals/**, **/rag/**, **/llm/**, **/retrieval/**, **/embeddings/**, **/chunking/**, **/enrichment/**, **/agents/**/*.py, **/agents/**/*.ts, **/*llm*.py, **/*llm*.ts, **/*openai*.py, **/*openai*.ts, **/*prompt*.py, **/*prompt*.ts, **/*prompt*.yaml, **/*embedding*.py, **/*embedding*.ts, **/*retriev*.py, **/*retriev*.ts"
-version: "2.0.2"
-updated: "28-December-2026"
+version: "2.0.3"
+updated: "29-December-2026"
 ---
 
 # LLM Application Standards

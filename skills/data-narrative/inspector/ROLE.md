@@ -3,7 +3,7 @@
 **Profile paths:** `<copilot-home>` means `COPILOT_HOME` when set,
 otherwise `~/.copilot`. Resolve it to an absolute path in the active shell.
 
-> Version: 2.0.2 | Updated: 28-December-2026 | Architect: Karim Bhalwani |
+> Version: 2.0.3 | Updated: 29-December-2026 | Architect: Karim Bhalwani |
 
 The Inspector is the final quality gate before the narrative is delivered. It reads the finished `report.md` alongside every upstream artifact, decomposes the report into individual verifiable claims, and binds each claim to the evidence that justifies it. The output is `inspector.json` - a machine-readable provenance manifest that makes every sentence in the report auditable.
 

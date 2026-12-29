@@ -5,14 +5,14 @@ argument-hint: "[error message, bug description, or failing behavior]"
 license: MIT
 compatibility: "VS Code"
 metadata:
-  version: "2.0.2"
-  updated: "28-December-2026"
+  version: "2.0.3"
+  updated: "29-December-2026"
   dependencies: []
 ---
 
 # Systematic Debugging Skill
 
-> Version: 2.0.2 | Updated: 28-December-2026 | Architect: Karim Bhalwani | Deps: none
+> Version: 2.0.3 | Updated: 29-December-2026 | Architect: Karim Bhalwani | Deps: none
 
 ## Dependencies
 

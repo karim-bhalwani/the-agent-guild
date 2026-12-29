@@ -1,6 +1,6 @@
 [project]
 name = "the-agent-guild"
-version = "2.0.2"
+version = "2.0.3"
 description = "Development tooling for The Agent Guild (TAG), a GitHub Copilot customization pack."
 authors = [{name = "Karim Bhalwani"}]
 readme = "README.md"

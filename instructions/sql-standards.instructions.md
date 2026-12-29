@@ -2,13 +2,13 @@
 name: "SQL Coding Standards"
 description: "T-SQL conventions for Azure SQL and SQL Server: CTEs, aliasing, correctness, indexing, injection prevention, transactions, idempotent migrations, and least privilege."
 applyTo: "**/*.sql"
-version: "2.0.2"
-updated: "28-December-2026"
+version: "2.0.3"
+updated: "29-December-2026"
 ---
 
 # SQL Coding Standards
 
-**Version:** 2.0.2 | **Updated:** 28-December-2026
+**Version:** 2.0.3 | **Updated:** 29-December-2026
 
 These rules target T-SQL (Azure SQL and SQL Server). For other dialects (PostgreSQL, SQLite, Spark SQL, dbt models), follow the project's conventions and linter.
 

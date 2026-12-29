@@ -2,8 +2,8 @@
 name: "JSON / JSONC Standards"
 description: "JSON and JSONC conventions: JSONC comment rules, schema declarations, deterministic key order, value interoperability, JSONL logs, and secret handling."
 applyTo: "**/*.json, **/*.jsonc"
-version: "2.0.2"
-updated: "28-December-2026"
+version: "2.0.3"
+updated: "29-December-2026"
 ---
 
 # JSON / JSONC Standards

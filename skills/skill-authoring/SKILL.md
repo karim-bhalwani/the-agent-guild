@@ -5,14 +5,14 @@ argument-hint: "[skill name or path] [create | revise | review]"
 license: MIT
 compatibility: "VS Code, GitHub Copilot CLI, and other Agent Skills hosts"
 metadata:
-  version: "2.0.2"
-  updated: "28-December-2026"
+  version: "2.0.3"
+  updated: "29-December-2026"
   dependencies: []
 ---
 
 # Skill Authoring
 
-> Version: 2.0.2 | Updated: 28-December-2026 | Architect: Karim Bhalwani
+> Version: 2.0.3 | Updated: 29-December-2026 | Architect: Karim Bhalwani
 
 A skill is a package of procedural knowledge an agent loads on demand. Its description decides
 **when** it loads; its body decides **what changes** once loaded. Write only what the agent would
