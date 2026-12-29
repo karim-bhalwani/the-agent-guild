@@ -14,7 +14,7 @@
 
 **Validation strategy**: cite the exact advisory/scan result when claiming a vulnerable dependency; otherwise report "dependency X present, no scan evidence found" rather than asserting a vulnerability.
 
-**OWASP mappings**: Vulnerable and Outdated Components (Top 10); LLM04 Supply Chain; ASI04 Agentic Supply Chain.
+**OWASP mappings**: A03 Software Supply Chain Failures (Top 10:2025); LLM04 Supply Chain; ASI04 Agentic Supply Chain.
 
 **Remediation guidance**: add automated dependency scanning to CI, pin versions with a lockfile, verify model signatures/hashes, maintain an AI BOM.
 

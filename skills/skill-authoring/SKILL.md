@@ -32,7 +32,7 @@ otherwise get wrong.
 1. **Choose the layer.** Use the table below. Done when: you can name why a skill, and not another layer, is right.
 2. **Write the description first.** It is a routing contract. Done when: it states the capability, a `USE FOR:` list in the user's words, and a `DO NOT USE FOR:` list naming the owner of each near miss.
 3. **Draft the body.** Follow the anatomy below. Done when: each workflow step has a "Done when" condition.
-4. **Move detail out.** Anything over about 200 body lines, or loaded only in some cases, goes to `references/` with a "Load when" line. Done when: each bundle file is linked from `SKILL.md`.
+4. **Move detail out.** Keep rules that prevent harm in the body, because an agent may not open a reference. Anything else over about 200 body lines, or loaded only in some cases, goes to `references/` with a "Load when" line. Done when: each bundle file is linked from `SKILL.md`.
 5. **Declare deterministic parts.** Repeatable commands go in `scripts/`; fixed output shapes go in `templates/`. Done when: the body links them instead of inlining them.
 6. **Check triggers.** Write 3+ prompts that should load the skill and 2+ near-miss prompts that should not. Done when: each near miss routes to its named owner.
 7. **Run the host's gates.** Validate frontmatter and structure. Done when: the gates pass with fresh output.
@@ -104,6 +104,8 @@ each reference with one sentence saying when to load it.
 - The description says what the skill is, but not when to use it or what not to use it for.
 - Two skills would plausibly both load for the same prompt.
 - The body restates general knowledge or copies another skill's rules instead of linking them.
+- The skill loads other skills "before using this skill" instead of saying when each one is needed.
+- The same rule appears in the principles, the pitfalls, and the checklist.
 - A bundle file is not linked from `SKILL.md`, or a reference links onward to another reference.
 - Fenced commands are inlined that a script should own.
 - Flags are quoted strings, or the name differs from the directory.

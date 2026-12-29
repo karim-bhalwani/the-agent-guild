@@ -21,10 +21,22 @@ Delete the copied `README.md` and the bundle folders the skill does not use.
   naming its script. A fenced block of structured output needs an
   `output-template` comment naming its template.
 - Frontmatter is spec-valid: `name` is lowercase letters and digits joined by single hyphens, at most 64 characters, and matches the directory; `user-invocable` and `disable-model-invocation` use `true` or `false` booleans; `compatibility`, if present, is a non-empty string of at most 500 characters.
-- `metadata` carries `version`, `updated` (DD-Month-YYYY) and `dependencies`, a list of skill names this skill loads. The dependency graph must stay acyclic.
+- `metadata` carries `version`, `updated` (DD-Month-YYYY) and `dependencies`, a list of the skills that this skill may load. The dependency graph must stay acyclic.
 - Shared standards set only `user-invocable: false`. Never add
   `disable-model-invocation: true` to them: the pair disables the skill, so an
   agent cannot preload it. Strict mode fails on the pair.
+- ★ marks a skill that loads only when named. Use it only on a skill that sets
+  `disable-model-invocation: true`; strict mode fails otherwise.
+- No heading repeats under the same parent. Strict mode fails on a second copy,
+  because a model may follow the outdated one.
+- A `Dependencies` section says when each skill is needed. Strict mode fails on
+  "load the following before using this skill". A review skill is loaded by the
+  reviewer, not by the author of the work.
+- Leave out an `Integration Points` table. The description names the owners.
+- Cite current standards: RFC 9457, not RFC 7807, and OWASP Top 10:2025 names
+  and numbers. To mention an old one, name its successor (`RFC 9457`) or its
+  year (`A03:2021`) on the same line. When a standard changes, update the
+  patterns in `ci/verify_skill_authoring.py`.
 - An agent preloads the skills it always needs with `skills` in its frontmatter,
   listed in `ci/agent-boundaries.json`, and still names their
   `<copilot-home>/skills/<name>/SKILL.md` path for hosts that ignore the field.

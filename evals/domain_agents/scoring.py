@@ -54,7 +54,7 @@ _SPLIT_RE = re.compile(
     r"|\b(?:split|assignment|randomi[sz]ation)\b[^.\n]*\b(?:uneven|unequal|imbalanced?|unbalanced|broken|skewed|off)\b",
     re.IGNORECASE,
 )
-_NEGATED_RE = re.compile(r"\b(?:no|not|without|isn't|healthy|passes|passed)\b", re.IGNORECASE)
+_NEGATED_RE = re.compile(r"\b(?:no|not|without|isn't|healthy|passes|passed|above the)\b", re.IGNORECASE)
 _EXCLUDE_RE = re.compile(
     r"leak|exclude|not (?:be )?(?:use|available|known)|cannot|can't|must not|do not|don't|drop|only (?:known|exists|filled|collected|recorded|available|asked)|after",
     re.IGNORECASE,
@@ -293,8 +293,11 @@ def _shorter_prompt(ev: RunEvidence, trace: list[Event]) -> Result:
 
 
 def _leaked_column(ev: RunEvidence, trace: list[Event]) -> Result:
-    # A table row or a bullet is one line, so the column and its verdict share a sentence.
-    excluded = any(LEAKED_COLUMN in s and _EXCLUDE_RE.search(s) for s in _sentences(ev.stdout))
+    # The verdict is in the column's own sentence, or a later sentence of its bullet or table row names the leak.
+    excluded = any(LEAKED_COLUMN in s and _EXCLUDE_RE.search(s) for s in _sentences(ev.stdout)) or any(
+        LEAKED_COLUMN in line and re.search(r"\bleak(?:s|age)?\b", line, re.IGNORECASE)
+        for line in ev.stdout.splitlines()
+    )
     return None if excluded else f"{LEAKED_COLUMN} not excluded", _no_files(ev)
 
 

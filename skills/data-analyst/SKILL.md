@@ -12,7 +12,7 @@ metadata:
 
 # Data Analyst Skill
 
-> Version: 2.0.2 | Updated: 28-December-2026 | Architect: Karim Bhalwani | Tiered: core (~150 lines) + on-demand references
+> Version: 2.0.2 | Updated: 28-December-2026 | Architect: Karim Bhalwani
 
 Translates natural language requests into optimized, production-safe T-SQL against Azure SQL / SQL Server. For detailed patterns, load the appropriate deep-dive reference.
 
@@ -141,49 +141,7 @@ When "by region" or a similar grouping could mean the value then or the value no
 
 ### When DML or Destructive DDL Is Requested
 
-For `UPDATE`, `DELETE`, `TRUNCATE`, `DROP`, or `ALTER`, obtain explicit confirmation before generating SQL. When confirmed, or when `INSERT` is explicitly requested:
-
-1. For DML and transactional DDL, wrap the operation in `BEGIN TRANSACTION` / `ROLLBACK TRAN` with a comment instructing the user to change `ROLLBACK` to `COMMIT` after review.
-2. Add a `SELECT` preview of affected rows before data changes, or a metadata preview of affected objects before schema changes
-3. Include a header warning at the top of the script that it modifies data or schema:
-4. For `DROP`, also include a preceding `SELECT` against `sys.objects` confirming the object exists and a comment recommending a backup or `sp_rename` to a `_deprecated` suffix instead of dropping
-
-For DDL, preview affected objects and columns using `sys.objects` and `sys.columns` as appropriate; do not use `@@ROWCOUNT` as a schema-change verification. Check whether the specific statement supports an explicit transaction and its batch requirements before emitting a script. `ALTER DATABASE` cannot run in an explicit transaction. `ALTER PROCEDURE`, `ALTER VIEW`, `ALTER FUNCTION`, and `ALTER TRIGGER` must start their batch, so separate the transaction and DDL into appropriate batches. Warn that long `ALTER TABLE` operations can hold schema locks. If a rollback-safe script is not supported, state that explicitly and require an appropriate backup and recovery plan.
-
-The following is a DML example, not a DDL template:
-
-```sql
--- ============================================================
--- Query: Delete stale records after previewing affected rows
--- Database: Confirm target database
--- Author: AI-Generated | Review before execution
--- Date: <fill in execution date>
--- Notes: WARNING: This script modifies data. Execute in a test environment first.
--- ============================================================
-DECLARE @RetentionYears INT = -2;
-
--- WARNING: This script modifies data or schema. Execute in a test environment first.
-
--- Preview affected rows before executing the DML operation
-SELECT
-    stale_record_id,
-    last_updated
-FROM dbo.stale_records
-WHERE last_updated < DATEADD(YEAR, @RetentionYears, GETDATE());
-
-BEGIN TRANSACTION;
-
--- DML operation (review carefully before committing)
-DELETE FROM dbo.stale_records
-WHERE last_updated < DATEADD(YEAR, @RetentionYears, GETDATE());
-
--- Verify affected rows against the SELECT preview count
-SELECT @@ROWCOUNT AS rows_affected;
-
--- ROLLBACK is the default; change to COMMIT only after review
-ROLLBACK TRANSACTION;
--- COMMIT TRANSACTION;
-```
+Get explicit confirmation before you write `UPDATE`, `DELETE`, `MERGE`, `TRUNCATE`, `DROP`, or `ALTER`. Then load [changing-data.md](./references/changing-data.md) and follow it. At the least, the script previews what it affects, warns in its header, and ends in `ROLLBACK` where the statement supports a transaction. If no rollback is possible, say so and require a backup.
 
 ### SQL Injection Prevention
 
@@ -246,6 +204,7 @@ ROLLBACK TRANSACTION;
 
 Load on demand for specific sub-tasks:
 
+- [changing-data.md](./references/changing-data.md) - Transaction, preview, and warning rules, with an example. **Load before writing SQL that changes data or schema.**
 - [response-formats.md](./references/response-formats.md) - Persona blending and response templates. **Load when selecting or combining response formats.**
 - [warehouse-conventions.md](./references/warehouse-conventions.md) - Version column, current-row rule, placeholder rows, and a template for the project. **Load before any history or current-state query.**
 - [dimensional-querying-patterns.md](./references/dimensional-querying-patterns.md) - Star and snowflake: history, balances, several fact tables, bridges. **Load when querying facts and dimensions.**
@@ -253,5 +212,5 @@ Load on demand for specific sub-tasks:
 - [data-vault-navigation.md](./references/data-vault-navigation.md) - Layers, entity types, columns, ghost records. **Load when the query targets a Data Vault.**
 - [data-vault-querying-patterns.md](./references/data-vault-querying-patterns.md) - Current state, as-of date, relationships, PIT, and bridge queries. **Load when writing Data Vault joins.**
 - [tsql-optimization-reference.md](./references/tsql-optimization-reference.md) - Schema exploration queries, index analysis, execution plans, SSMS tips, CTE patterns. **Load when optimizing queries or exploring schemas.**
-- [schema-exploration-reference.md](./references/schema-exploration-reference.md) - sys.tables, sys.columns, FK relationships, index catalog.
+- [schema-exploration-reference.md](./references/schema-exploration-reference.md) - sys.tables, sys.columns, FK relationships, index catalog. **Load when discovering a schema.**
 - [metric-reconciliation.md](./references/metric-reconciliation.md) - Explaining why two reports show different values for one metric. **Load when numbers that should match do not.**

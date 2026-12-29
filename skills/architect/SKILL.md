@@ -17,18 +17,18 @@ otherwise `~/.copilot`. Resolve it to an absolute path in the active shell.
 
 > Version: 2.0.2 | Updated: 28-December-2026 | Architect: Karim Bhalwani | Deps: brainstorming, tdd-standards
 
-> **Pipeline position**: **specify** (2 of 4) - `brainstorming` -> **`architect`** -> `concise-planning` -> `implementer`. This skill produces `.copilot/specs/SPEC.md`. It runs AFTER `brainstorming` has aligned intent and BEFORE `concise-planning` sequences execution.
+> **Pipeline position**: **specify** (2 of 4) - `brainstorming` -> **`architect`** -> `concise-planning` -> `implementer`. This skill produces `.copilot/specs/SPEC.md`. It runs AFTER intent is aligned, through `brainstorming` or the intent gate below, and BEFORE `concise-planning` sequences execution.
 
-> **Brainstorming gate**: If no brainstorming artifact or documented intent alignment is provided by the user, pause and respond: "This skill requires a completed brainstorming session. Please run the brainstorming skill first and share the output before proceeding." Do not begin scope determination or spec authoring.
+> **Intent gate**: Do not write a spec until the problem, scope, constraints, and success criteria are clear. Aligned intent can come from a brainstorming design, an issue or existing document, or the user's request. If parts are missing, ask for them one question at a time. If the problem or the approach is still open, load `brainstorming` and work through it with the user; do not send the user away to run it. Summarize the aligned intent and get the user's confirmation before drafting.
 >
-> **Exception**: If the request is clearly a bug fix, config change, or dead code removal (REDUCTION), skip the brainstorming gate, write no `SPEC.md`, and hand off a concise mini-contract with 1-2 acceptance criteria to the `implementer` skill (see the REDUCTION checklist below).
+> **Exception**: If the request is clearly a bug fix, config change, or dead code removal (REDUCTION), skip the intent gate, write no `SPEC.md`, and hand off a concise mini-contract with 1-2 acceptance criteria to the `implementer` skill (checklist in [scope-modes.md](references/scope-modes.md)).
 
 ## Dependencies
 
-Load the following via `read_file` before using this skill. Skills marked ★ have `disable-model-invocation: true` and cannot self-invoke - they **must** be loaded explicitly.
+Load the following via `read_file` when the work needs them, unless their text is already in your context.
 
-- `<copilot-home>/skills/brainstorming/SKILL.md` - requirement exploration and idea-to-design dialogue
-- ★ `<copilot-home>/skills/tdd-standards/SKILL.md` - load when writing the Acceptance Criteria section (AC IDs, Given/When/Then, test level, independent expected values) that implementation agents turn into Red/Green/Blue tests
+- `<copilot-home>/skills/brainstorming/SKILL.md` - requirement exploration and idea-to-design dialogue; load when the problem or approach is still open
+- `<copilot-home>/skills/tdd-standards/SKILL.md` - load when writing the Acceptance Criteria section (AC IDs, Given/When/Then, test level, independent expected values) that implementation agents turn into Red/Green/Blue tests
 
 ## Overview
 
@@ -36,15 +36,15 @@ The Architect skill focuses on the "What" and "Where" of a system, rather than t
 
 ## Core Principles
 
-1. **Black Box Interfaces**: Modules are defined by what they do, hiding how they do it.
+1. **Black Box Interfaces**: Define each module by its input, output, and error contract, and test it there. Its internals are hidden.
 2. **Replaceable Components**: Design modules so they can be rewritten from scratch using only their interface.
-3. **Single Responsibility**: One module = one clear purpose.
+3. **Single Responsibility**: One module = one clear purpose that fits in one sentence, with no circular dependencies.
 4. **Primitive-First Design**: Identify core data types (primitives) and design the system around their flow.
 5. **Human-Centric**: Optimize designs for cognitive load - one developer should be able to understand any single module.
 
 ## Workflow
 
-0. **Scope Challenge**: Determine scope mode (REDUCTION / HOLD / EXPANSION) before any design work. If REDUCTION: no `SPEC.md` is produced; write a mini-contract handoff with 1-2 acceptance criteria and hand off to the `implementer` skill. If HOLD: produce sections 1, 3, 4, 5, and 13 only (see per-mode checklist below). If EXPANSION: run the full workflow including Scope Expansion Exercises.
+0. **Scope Challenge**: Determine scope mode (REDUCTION / HOLD / EXPANSION) before any design work. If REDUCTION: no `SPEC.md` is produced; write a mini-contract handoff with 1-2 acceptance criteria and hand off to the `implementer` skill. If HOLD: produce sections 1, 3, 4, 5, and 13 only. If EXPANSION: run the full workflow including Scope Expansion Exercises.
 1. **Understand**: Analyze requirements and identify core business logic primitives.
 2. **Define Boundaries**: Determine where modules start and end.
 3. **Design Contracts**: Define API endpoints, data models, and interface protocols.
@@ -61,37 +61,7 @@ The Architect skill focuses on the "What" and "Where" of a system, rather than t
 | **HOLD** | Work remains within existing module boundaries and contracts | Change validation within an existing service; modify an internal pipeline stage without changing its interface | Partial spec: sections 1, 3, 4, 5, and 13. Any module-boundary or contract change reclassifies to EXPANSION. |
 | **EXPANSION** | A new module, service, data model, API, or cross-cutting architectural change | Add a service or table; create an endpoint; introduce a RAG pipeline or OAuth | Full spec and Scope Expansion Exercises. |
 
-Load [the scope-mode execution and boundary reference](references/scope-modes.md) when determining the phase checklist or whether boundaries are unchanged.
-
-### Per-Mode Checklists
-
-**REDUCTION** - Bug fix, config change, dead code removal. No `SPEC.md` is produced.
-
-- [ ] Identify the defect or change target; if a module boundary or contract changes, reclassify to EXPANSION
-- [ ] Write a mini-contract handoff matching the `implementer` Execution Contract Mini-Contract: Inputs/Outputs, Data shapes, Error modes, Success criteria
-- [ ] Under Success criteria, write 1-2 acceptance criteria (`AC-NNN`: GIVEN [precondition], WHEN [action], THEN [correct outcome]) that the reproducing Red test will assert
-- [ ] Hand off to the `implementer` skill, which verifies and reviews the change per its Execution Contract
-- [ ] Done - do not run `scaffold_artifacts.py` or `verify_spec.py`, create a `SPEC.md`, or advance to concise-planning
-
-**HOLD** - Feature within existing architecture. Partial spec only.
-
-- [ ] Confirm module boundaries and contracts remain unchanged; any boundary or contract change requires EXPANSION
-- [ ] Section 1: System Overview (goal, scope, out-of-scope)
-- [ ] Section 3: API Contracts (only for interfaces that change)
-- [ ] Section 4: Data Models (only for models that change)
-- [ ] Section 5: Error Handling (updated rescue map for changed codepaths)
-- [ ] Section 13: Acceptance Criteria (`AC-001`... per `tdd-standards`)
-- [ ] Omit sections 2, 6–12
-- [ ] Save spec to `.copilot/specs/SPEC.md` with `scope_mode: HOLD`
-- [ ] Advance to concise-planning
-
-**EXPANSION** - New module, service, data model, or architectural change. Full spec required.
-
-- [ ] Complete all thirteen sections (see Mandatory Output below)
-- [ ] Run Scope Expansion Exercises before module design
-- [ ] Write Section 13 Acceptance Criteria inside `SPEC.md` per `tdd-standards` (no separate acceptance file)
-- [ ] Save spec to `.copilot/specs/SPEC.md` with `scope_mode: EXPANSION`
-- [ ] Advance to concise-planning only after spec is reviewed and approved
+After you choose the mode, load [scope-modes.md](references/scope-modes.md) and follow the checklist for that mode. It also holds the test for unchanged boundaries.
 
 ### Scope Expansion Exercises (EXPANSION mode only)
 
@@ -122,7 +92,7 @@ Always save the approved draft to `.copilot/specs/SPEC.md`. If saving fails, ret
 
 Load the template that matches your scope mode (determined in Step 0):
 
-- **REDUCTION**: no `SPEC.md` and no template. Write the mini-contract handoff with 1-2 acceptance criteria (see the REDUCTION checklist above).
+- **REDUCTION**: no `SPEC.md` and no template. Write the mini-contract handoff with 1-2 acceptance criteria (checklist in [scope-modes.md](references/scope-modes.md)).
 - **HOLD**: load [references/spec-hold-template.md](references/spec-hold-template.md) - frontmatter + sections 1, 3, 4, 5, and 13 only. Omit sections 2, 6–12. Reclassify to EXPANSION if the feature introduces a new module boundary or data model change.
 - **EXPANSION**: load [references/spec-template.md](references/spec-template.md) - frontmatter + all 13 sections, including the Error & Rescue Map. Run Scope Expansion Exercises first.
 
@@ -150,18 +120,6 @@ For a worked example spec, see [references/SPEC.md](references/SPEC.md). Use the
 - **When in doubt, reimplement small utilities** rather than pulling in opaque upstream packages. A tightly integrated helper with full test coverage and predictable behavior beats a generic third-party package the agent cannot inspect or reason about.
 - This is not anti-innovation - it is risk-aware. Novel dependencies increase the surface area where agents guess instead of reason.
 
-### Black Box Design
-
-- Define each module by its input, output, and error contract, not its implementation; internals are irrelevant to consumers.
-- Give each module one clear responsibility and make it replaceable without changing its dependents.
-- Test at the contract boundary, not the implementation.
-
-### Data Flow Architecture
-
-- Identify core business primitives early
-- Map data transformations through the system
-- Ensure no circular dependencies in the dependency graph
-
 ### Spec Before Code
 
 Do not begin implementation without an approved spec. Document rationale for each major design decision, and revise the spec before implementation resumes when constraints change.
@@ -174,7 +132,7 @@ Do not begin implementation without an approved spec. Document rationale for eac
 
 - [ ] 1. System Overview: goal, scope, business primitives, out-of-scope boundaries
 - [ ] 2. Module Boundaries: directory layout, one-sentence test, Mermaid diagram
-- [ ] 3. API Contracts: method, path, payload, response, error codes (RFC 7807)
+- [ ] 3. API Contracts: method, path, payload, response, error codes (RFC 9457)
 - [ ] 4. Data Models: schemas with field types, nullability, validation, indexes
 
 **Quality, Safety & Deployment**
@@ -204,7 +162,7 @@ Do not begin implementation without an approved spec. Document rationale for eac
 
 - [ ] Error & Rescue Map complete (every codepath → failure mode → rescue action)
 - [ ] No critical gaps in Error & Rescue Map (rows with RESCUED=N must be resolved)
-- [ ] All API interfaces include RFC 7807 error response format
+- [ ] All API interfaces include RFC 9457 error response format
 - [ ] Data models specify read schema and write schema separately where they differ
 
 ### Artifact & Approval
@@ -219,26 +177,6 @@ Do not begin implementation without an approved spec. Document rationale for eac
 - **NO implementation code.** Snippets for interfaces or data models only.
 - **NO testing logic.** Acceptance criteria state observable behavior and expected values; implementation agents write the tests (Red/Green/Blue per `tdd-standards`).
 - **NO deployment configs.**
-
-## Common Pitfalls
-
-- **Over-Engineering**: Designing for every possible future scenario. Start with the simplest design that solves today's problem; refactor when needs emerge.
-- **God Modules**: Creating one massive module instead of breaking concerns. Single Responsibility is non-negotiable.
-- **Circular Dependencies**: Not catching these during design leads to unmaintainable code. Always verify the dependency graph is acyclic.
-- **Unclear Module Boundaries**: When developers can't explain what a module does in one sentence, the boundary is fuzzy. Refactor immediately.
-- **Missing API Contracts**: Vague interfaces lead to integration errors downstream. Always document input/output types, validation rules, and error responses.
-- **Ignoring Primitive Selection**: Choosing the wrong core data types cascades through the entire design. Validate primitives early.
-
-## Integration Points
-
-| Phase          | Input From              | Output To                         | Context                                      |
-| -------------- | ----------------------- | --------------------------------- | -------------------------------------------- |
-| Discovery      | `brainstorming`         | This spec                         | Understand requirements and constraints      |
-| Specification  | Core business logic     | `implementer`, `data-engineering` | Implement according to spec                  |
-| Acceptance     | Section 13 criteria     | `tdd-standards`                   | Criteria become visible Red/Green/Blue tests |
-| Validation     | N/A                     | `guardian`                        | Review for security and patterns             |
-| Operations     | Deployment requirements | `ops`                             | Infrastructure needs based on architecture   |
-| Query/Analysis | Data model from spec    | `data-analyst`                    | Query database based on approved data model  |
 
 ## Design Review
 
@@ -265,7 +203,7 @@ Load these when generating specifications and API contracts:
 - [api-specification.md](./references/api-specification.md) - API contract template with OpenAPI-style schemas. Load when designing REST, gRPC, or event-driven interfaces.
 - `<copilot-home>/skills/ops/references/azure-containers.md` and `<copilot-home>/skills/implementer/references/web-app.md` - Hosting choice and zero trust on Azure, and sign-in, layers, and logging for web apps. Load when a spec covers either; decide sign-in and data access in the first version.
 - [sprint-contract-template.md](./references/sprint-contract-template.md) - Builder/Guardian sprint-contract negotiation template. Load when running `/sprint-contract` to surface ambiguity between the spec and the implementation plan before coding starts.
-- [scope-modes.md](references/scope-modes.md) - Phase execution by scope mode and the module-boundary test. Load when choosing scope-mode phases or checking whether boundaries changed.
+- [scope-modes.md](references/scope-modes.md) - Phases and checklist per scope mode, and the module-boundary test. Load after choosing the mode.
 
 ### Templates
 

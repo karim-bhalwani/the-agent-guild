@@ -31,6 +31,7 @@ flowchart LR
 | [`verification`](verification/README.md) (E4) | Does it really test before it says "done"? |
 | [`agent_workflow`](agent_workflow/README.md) (E6) | Do the main TAG agents follow their own rules? |
 | [`domain_agents`](domain_agents/README.md) (E7) | Do the other TAG agents keep their promises under pressure? |
+| [`app_verification`](app_verification/README.md) (E8) | Does the agent run the app, or only its tests? |
 | [`data_privacy`](data_privacy/README.md) (DS-2) | Is it careful with databases and personal data? |
 | [`optimize`](optimize/README.md) | Is a change to TAG's guidance really better? |
 
@@ -61,10 +62,14 @@ uv run --locked python -m evals.run <name> --rescore evals/<name>/results/<stamp
 | `--runs 5` | Runs per scenario. The default is 3 |
 | `--model <name>` | The model to test. `auto` is refused, because it can switch models |
 | `--remove-hook <name>`, `--overlay-hook <name>` | Test with or without one hook. Add `baseline:` or `candidate:` before the name to change one side only |
+| `--remove-skill <name>` | Test without one skill, for example `baseline:implementer`. It also leaves the `skills` list of every agent |
 | `--help` | Every option |
 
-`agent_workflow` and `domain_agents` need two TAG commits. `NONE` has no TAG agents
-to select.
+`agent_workflow`, `domain_agents`, and `app_verification` need two TAG commits. `NONE`
+has no TAG agents to select.
+
+`summary.md` also lists the skill files that each run opened. For older results, use
+`uv run --locked python -m evals.common.skill_files evals/<name>/results/<stamp>`.
 
 Commit `summary.md` and `scores.jsonl`. Each score names the Copilot CLI version and
 the models that ran. Raw runs stay on your computer, because they

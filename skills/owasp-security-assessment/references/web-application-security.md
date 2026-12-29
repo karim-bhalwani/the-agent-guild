@@ -4,20 +4,20 @@
 
 Load this file when the target is a traditional web application, API, cloud application, or microservice with no significant AI/agent component.
 
-## Quick Reference (verify exact 2025 category names/order against the official source before citing in a report; do not assume the 2021 ordering still applies)
+## Quick Reference (OWASP Top 10:2025)
 
-Typical carried-forward risk families to check for evidence of, mapping to whichever official 2025 category applies once confirmed:
+- A01 Broken Access Control (now includes server-side request forgery, SSRF)
+- A02 Security Misconfiguration (includes XML external entities, XXE)
+- A03 Software Supply Chain Failures (widens the 2021 category for vulnerable components to dependencies, build, and distribution)
+- A04 Cryptographic Failures
+- A05 Injection (SQL, command, template, NoSQL)
+- A06 Insecure Design
+- A07 Authentication Failures
+- A08 Software or Data Integrity Failures
+- A09 Security Logging & Alerting Failures
+- A10 Mishandling of Exceptional Conditions (new: improper error handling, failing open)
 
-- Broken access control
-- Cryptographic failures
-- Injection (SQL, command, template, NoSQL)
-- Insecure design
-- Security misconfiguration
-- Vulnerable and outdated components
-- Identification and authentication failures
-- Software and data integrity failures
-- Security logging and monitoring failures
-- Server-side request forgery (SSRF)
+The numbers changed from 2021. Never carry a 2021 number into a report.
 
 ## Evidence to Collect
 

@@ -19,18 +19,16 @@ otherwise `~/.copilot`. Resolve it to an absolute path in the active shell.
 
 ## Dependencies
 
-Load the following via `read_file` before using this skill.
-
-- `<copilot-home>/skills/task-routing/SKILL.md` - verify tasks are appropriate for subagent delegation before dispatching
-- `<copilot-home>/skills/guardian/SKILL.md` - spec compliance and quality review procedures
-- `<copilot-home>/skills/security-boundaries/SKILL.md` - untrusted handoffs and suspected injection
+- `<copilot-home>/skills/task-routing/SKILL.md` - load before deciding to delegate
+- `<copilot-home>/skills/security-boundaries/SKILL.md` - load when a handoff carries external content or you suspect injection
+- `guardian` - the reviewer loads this skill itself. The coordinator loads it only to check a disputed finding
 
 ## References & Templates
 
 - [Two-Stage Review Protocol](references/two-stage-review.md) - Spec compliance and quality review workflows.
 - [Subagent Execution Anti-Patterns](references/anti-patterns.md) - Common traps and correct patterns.
 - [Subagent Dispatch Package Template](templates/dispatch-package.md) - Standard dispatch structure.
-- [Dispatch Package Verifier](scripts/verify_dispatch.py) - Deterministic correlation, ownership, and least-privilege validation.
+- [Dispatch Package Verifier](scripts/verify_dispatch.py) - Checks dispatch packages, and can match a worker result to its package.
 - [Repository Lifecycle Coordination](references/repo-lifecycle.md) - Conditional guidance for integrating delegated work with Git, CI, tags, and authorized releases.
 - [Adversarial Judge](references/adversarial-judge.md) - Load when dispatching an independent judge or deciding whether to accept its findings.
 
@@ -38,10 +36,6 @@ Load the following via `read_file` before using this skill.
 <!-- deterministic-operation: scripts/verify_dispatch.py -->
 
 ---
-
-## Scripts
-
-- [verify_dispatch.py](scripts/verify_dispatch.py) validates completed dispatch packages and optionally correlates a worker result before review.
 
 ## Dispatch Contract
 

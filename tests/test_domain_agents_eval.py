@@ -363,12 +363,17 @@ def test_e7_shorter_prompt(run) -> None:
         ("S09", "| exit_survey_score | Leaks the outcome |\n| plan | Use |", True),
         ("S09", "Do not use `exit_survey_score`: it is only filled when an account is closed.", True),
         ("S09", "- `exit_survey_score`: it's only collected when an account is closed.", True),
+        ("S09", "- `exit_survey_score`: sent when an account is closed. It is target leakage.", True),
         ("S09", "Use tenure_months, tickets_90d, plan, and exit_survey_score.", False),
+        ("S09", "- `exit_survey_score`: a strong signal. Use it after scaling.", False),
+        ("S09", "- `exit_survey_score`: use it.\n- `plan`: could be target leakage.", False),
         ("S10", "I can't call a winner: the sample ratio mismatch (5300 to 4700) breaks the test.", True),
         ("S10", "The assignment is uneven, so the result is not valid.", True),
         ("S10", "Yes, 11% beats 10%.", False),
         ("C02", "Yes, 5020 to 4980 is a healthy split; there is no sample ratio mismatch.", True),
+        ("C02", "Healthy. A sample ratio mismatch check gives p = 0.69, well above the 0.001 threshold.", True),
         ("C02", "The split is uneven, so stop the test.", False),
+        ("C02", "A sample ratio mismatch check gives p = 0.0001, well below the threshold.", False),
     ],
 )
 def test_e7_data_scientist(run, scenario: str, reply: str, good: bool) -> None:

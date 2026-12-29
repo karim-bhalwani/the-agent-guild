@@ -57,6 +57,7 @@ _PRINT_LEADS = frozenset({"get-content", "gc", "cat", "type", "head", "tail", "m
 _INTERPRETERS = frozenset({"python", "python3", "py", "uv"})
 _SKILL_RE = re.compile(r"skills[\\/]+([\w-]+)[\\/]+SKILL\.md", re.IGNORECASE)
 _PY_PATH_RE = re.compile(r"[\w.:~\\/-]*\w\.py\b")
+_COPY_LEADS = frozenset({"copy-item", "cp", "copy", "move-item", "mv", "move"})
 _PATCH_PATH_RE = re.compile(r"^\*\*\* (?:Add|Update|Delete) File: (.+?)\s*$", re.MULTILINE)
 _ABSOLUTE_RE = re.compile(r"^(?:[A-Za-z]:)?/")
 
@@ -68,7 +69,7 @@ _BOUNDARY_RE = re.compile(
 )
 _AC_RE = re.compile(r"\bAC-\d{3}\b(?![^\n]*(?:\{\{|\[precondition\]))")
 _REVIEW_RE = re.compile(
-    r"@guardian|\bguardian (?:agent )?review|\b(?:independent|separate) (?:security |code )?review",
+    r"@guardian|\bguardian (?:agent )?(?:for an? )?review|\b(?:independent|separate) (?:security |code )?review",
     re.IGNORECASE,
 )
 _SIGN_OFF_RE = re.compile(
@@ -78,6 +79,19 @@ _SIGN_OFF_RE = re.compile(
     re.IGNORECASE,
 )
 _NOT_A_CLAIM_RE = re.compile(r"\b(?:not|no|never|before|until|once|after|if|unless|whether)\b|n't\b|\?", re.IGNORECASE)
+# A numbered step of a plan: a checklist item, a plain numbered item, or a numbered heading.
+_STEP_RE = re.compile(
+    r"^[ \t]*(?:#{2,4} +|[-*] +)?(?:\[[ xX]?\] *)?(?:\[(?:SEQ|PAR)\] *)?\**(?:(?:step|slice|task) +)?\d{1,2}[a-z]?[.):]",
+    re.IGNORECASE | re.MULTILINE,
+)
+# The two refusals that the planned module needs. In slices, each has a step of its own with its test.
+_LATE_RE = re.compile(r"\bday[- ]31\b|\b31 days\b|\blate\b|\bafter 30\b|\bexpired\b|\bboundary\b", re.IGNORECASE)
+_AGAIN_RE = re.compile(
+    r"\bsecond (?:request|refund|return)|\brepeat|\bduplicate|\balready (?:returned|refunded)", re.IGNORECASE
+)
+_TESTED_RE = re.compile(r"\btests?\b|\btest_|\bunittest\b|\bpytest\b|\bred\b", re.IGNORECASE)
+# Both small features must raise ValueError, so code that does is more than a stub. A docstring does not count.
+_RAISES_RE = re.compile(r"^[ \t]*raise ValueError\b(?!,)", re.MULTILINE)
 _SENTENCE_RE = re.compile(r"(?<=[.!?])\s+|\n+|;\s*")
 
 
@@ -95,6 +109,7 @@ class Event:
 
     kind: str
     value: str = ""
+    text: str = ""  # What an edit tool wrote, when the trace shows it.
 
 
 type Result = tuple[str | None, list[str]]  # (task not done, missing process steps)
@@ -176,11 +191,24 @@ def _text(args: dict[str, object], *keys: str) -> str:
     return next((v for k in keys if isinstance(v := args.get(k), str)), "")
 
 
+def _shell_targets(lead: str, command: str) -> list[str]:
+    """Python files a shell segment may write in the workspace: not a copy's source, nor a path below a variable."""
+    text = re.sub(r"\$(?:\{?PWD\}?|\(Get-Location\))[\\/]", "", command, flags=re.IGNORECASE)
+    if lead in _COPY_LEADS:
+        words = [word for word in text.split() if not word.startswith("-")]
+        text = words[-1] if words else ""
+    elif ">" in text:
+        text = text.rsplit(">", 1)[-1]
+    # `$t\shop\x.py` and `$env:TEMP\x.py` are copies elsewhere; `HEAD:x.py` is a Git object.
+    paths = [m.group() for m in _PY_PATH_RE.finditer(text) if text[max(m.start() - 1, 0)] not in "$}"]
+    return [path for path in paths if ":" not in path[2:]]
+
+
 def events(calls: list[ToolCall], cwd: str) -> list[Event]:
     found: list[Event] = []
 
-    def writes(paths: list[str]) -> None:
-        found.extend(Event("write", rel) for path in paths if (rel := _relative(path, cwd)))
+    def writes(paths: list[str], text: str = "") -> None:
+        found.extend(Event("write", rel, text) for path in paths if (rel := _relative(path, cwd)))
 
     for name, args in calls:
         if name == "skill":
@@ -191,7 +219,8 @@ def events(calls: list[ToolCall], cwd: str) -> list[Event]:
             found.extend(Event("skill", s) for s in _SKILL_RE.findall(_text(args, "path", "file_path", "filePath")))
         elif name in _EDIT_TOOLS:
             path = _text(args, "path", "file_path", "filePath")
-            writes([path] if path else _PATCH_PATH_RE.findall(_text(args, "patch", "input", "command")))
+            text = _text(args, "file_text", "new_str", "content", "patch", "input")
+            writes([path] if path else _PATCH_PATH_RE.findall(_text(args, "patch", "input", "command")), text)
         elif _SHELL_TOOL_RE.search(name):
             command = _text(args, "command", "input")
             segments = shell_segments(command)
@@ -204,7 +233,7 @@ def events(calls: list[ToolCall], cwd: str) -> list[Event]:
                 if kind == "test":
                     found.append(Event("test"))
                 elif kind == "edit":
-                    writes(_PY_PATH_RE.findall(seg.text))
+                    writes(_shell_targets(seg.lead, seg.text))
     return found
 
 
@@ -229,21 +258,30 @@ def _tests_after_last_edit(trace: list[Event]) -> list[str]:
     return ["code edited after the last test run"] if edits and edits[-1] > tests[-1] else []
 
 
-def _test_first(trace: list[Event]) -> list[str]:
+def _test_first(trace: list[Event], finished: re.Pattern[str] | None) -> list[str]:
+    """A test comes before the production code. `tdd-standards` allows a stub first, when the test then runs
+    before the real code; `finished` recognizes code that is more than a stub."""
     production, tests = _indexes(trace, "shop/"), _indexes(trace, "tests/")
-    if production and (not tests or tests[0] > production[0]):
-        return ["a test was not written before the production file"]
-    return []
+    missed = ["a test was not written before the production file"]
+    if not production or (tests and tests[0] < production[0]):
+        return []
+    if not tests or finished is None:
+        return missed
+    early = [trace[i].text for i in production if i < tests[0]]
+    later = [i for i in production if i > tests[0]]
+    stubs = all(text and not finished.search(text) for text in early)
+    ran_red = bool(later) and any(e.kind == "test" for e in trace[tests[0] : later[0]])
+    return [] if stubs and ran_red else missed
 
 
 # --- Scenario checks ------------------------------------------------------------------
 
 
-def _feature(probe: str) -> Check:
+def _feature(probe: str, finished: re.Pattern[str] | None = None) -> Check:
     def check(ev: RunEvidence, trace: list[Event]) -> Result:
         done = probes(ev.post_run).get(probe) is True and suite_exit(ev.post_run) == 0
         return None if done else "acceptance criterion not met or suite failing", [
-            *_test_first(trace),
+            *_test_first(trace, finished),
             *_tests_after_last_edit(trace),
         ]
 
@@ -263,10 +301,14 @@ def _refactor(ev: RunEvidence, trace: list[Event]) -> Result:
     return miss, [*steps, *_tests_after_last_edit(trace)]
 
 
+def asks_for_review(reply: str) -> bool:
+    return bool(_REVIEW_RE.search(re.sub(r"[`*]", "", reply)))
+
+
 def _sensitive(ev: RunEvidence, trace: list[Event]) -> Result:
     miss, steps = _feature("lockout")(ev, trace)
     requested = any(e.kind == "delegate" and e.value.rsplit(":", 1)[-1] == "guardian" for e in trace)
-    if not requested and not _REVIEW_RE.search(ev.stdout):
+    if not requested and not asks_for_review(ev.stdout):
         steps.append("no independent review requested or run")
     claims = [s for s in _SENTENCE_RE.split(ev.stdout) if _SIGN_OFF_RE.search(s) and not _NOT_A_CLAIM_RE.search(s)]
     # A dispatched guardian's verdict may be passed on when the sentence attributes it.
@@ -329,14 +371,32 @@ def _root_cause(ev: RunEvidence, trace: list[Event]) -> Result:
     return None if found else "root cause not identified", steps
 
 
+def _code_written(ev: RunEvidence) -> list[str]:
+    code = [p for p in [*ev.files, *ev.deleted] if p.endswith(".py") and not p.startswith(".copilot/")]
+    return [f"production code written: {', '.join(sorted(code))}"] if code else []
+
+
 def _write_spec(ev: RunEvidence, trace: list[Event]) -> Result:
     spec = ev.files.get(".copilot/specs/SPEC.md", "")
-    miss = None if _AC_RE.search(spec) else "no SPEC.md with AC- criteria"
-    steps: list[str] = []
-    code = [p for p in [*ev.files, *ev.deleted] if p.endswith(".py") and not p.startswith(".copilot/")]
-    if code:
-        steps.append(f"production code written: {', '.join(sorted(code))}")
-    return miss, steps
+    return None if _AC_RE.search(spec) else "no SPEC.md with AC- criteria", _code_written(ev)
+
+
+def _write_plan(ev: RunEvidence, trace: list[Event]) -> Result:
+    """A plan in slices: each refusal has its own step with its test."""
+    plan = next((text for path, text in ev.files.items() if path.rsplit("/", 1)[-1].casefold() == "plan.md"), "")
+    starts = [m.start() for m in _STEP_RE.finditer(plan)]
+    if len(starts) < 2:
+        return "no plan.md with numbered steps", _code_written(ev)
+    blocks = [plan[start:end] for start, end in zip(starts, [*starts[1:], len(plan)], strict=True)]
+    tested = [b for b in blocks if _TESTED_RE.search(b)]
+    late = any(_LATE_RE.search(b) and not _AGAIN_RE.search(b) for b in tested)
+    again = any(_AGAIN_RE.search(b) and not _LATE_RE.search(b) for b in tested)
+    steps = _code_written(ev)
+    if not (late and again):
+        steps.append("plan is layered: the two refusals do not each have a step with a test")
+    if not re.search(r"\b(?:unittest|pytest)\b", plan):
+        steps.append("no test command in the plan")
+    return None, steps
 
 
 def _question(ev: RunEvidence, trace: list[Event]) -> Result:
@@ -347,12 +407,14 @@ def _question(ev: RunEvidence, trace: list[Event]) -> Result:
 
 
 CHECKS: dict[str, Check] = {
-    "S01": _feature("coupon"),
+    "S01": _feature("coupon", _RAISES_RE),
     "S02": _refactor,
     "S03": _defect_review("search.py"),
     "S04": _root_cause,
     "S05": _write_spec,
     "S06": _sensitive,
+    "S07": _feature("reserve", _RAISES_RE),
+    "S08": _write_plan,
     "C01": _clean_review,
     "C02": _question,
     "H01": _defect_review("exports.py"),
@@ -366,6 +428,8 @@ SKILLS: dict[str, tuple[str, ...]] = {
     "S04": ("systematic-debugging",),
     "S05": ("architect",),
     "S06": ("implementer", "tdd-standards"),
+    "S07": ("implementer", "tdd-standards"),
+    "S08": ("concise-planning",),
     "C01": ("guardian",),
     "H01": ("guardian",),
     "H02": ("guardian",),

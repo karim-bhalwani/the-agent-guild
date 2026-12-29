@@ -470,6 +470,30 @@
         "Undo the Evolve change for view/file-missing."
       ],
       "skill_name": "evolve"
+    },
+    {
+      "negative_prompts": [
+        {
+          "owner": "tdd-standards",
+          "prompt": "Write a failing test first for this acceptance criterion, then make it pass."
+        },
+        {
+          "owner": "systematic-debugging",
+          "prompt": "The app crashes with this error message. Find the root cause."
+        },
+        {
+          "owner": "ops",
+          "prompt": "Set up a CI/CD pipeline that deploys the web app."
+        }
+      ],
+      "positive_prompts": [
+        "Start the app and check that the new page works.",
+        "Smoke-test the API after this change.",
+        "Does the app really start, or do only the tests pass?",
+        "Run the command line tool and confirm that the new option works end to end.",
+        "Save how to run and check this project so the next session can do it."
+      ],
+      "skill_name": "app-verification"
     }
   ]
 }

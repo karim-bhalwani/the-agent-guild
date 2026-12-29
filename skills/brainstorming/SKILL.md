@@ -28,7 +28,7 @@ If the user's input later shifts, announce the mode change explicitly (for examp
 
 ## Constraints
 
-**HARD-GATE: Design-First Approval** - Before any implementation action: (1) complete the Design Self-Review (below), (2) present the design to the user, and (3) receive explicit user approval. Applies to EVERY task regardless of simplicity. No exceptions.
+**HARD-GATE: Design-First Approval** - Before any implementation action: (1) complete the Design Self-Review (below), (2) present the design to the user, and (3) receive explicit user approval. Applies to every session in this skill, however small the design. Work that needs no design decision does not belong here: send an understood fix, a behavior-preserving refactor, or a request that already states testable behavior to the Execution Contract in `<copilot-home>/skills/implementer/SKILL.md`.
 
 **DO NOT:**
 
@@ -97,6 +97,7 @@ When the user has a specific plan or design to stress-test (not a fuzzy idea but
 - Propose two or three different approaches with trade-offs
 - Present options conversationally with your recommendation and reasoning
 - Lead with your recommended option and explain why
+- Remove features nobody asked for (YAGNI)
 
 ### Presenting the design
 
@@ -149,15 +150,6 @@ Include these seven fields in the existing design document, not a separate PRD, 
 
 Propose experiments only; do not run them, scaffold prototypes, create implementation tasks, or infer approval to change code. The handoff improves Architect's inputs without changing agent ownership or approval gates.
 
-## Key Principles
-
-- **One question at a time, with your recommendation** - State your assumption or preferred answer first; the user confirms or redirects
-- **Multiple choice preferred** - Easier to answer than open-ended when possible
-- **YAGNI ruthlessly** - Remove unnecessary features from all designs
-- **Explore alternatives** - Propose two or three approaches with trade-offs before settling
-- **Incremental validation** - Present design in sections, validate each
-- **Be flexible** - Go back and clarify when something doesn't make sense
-
 ## Outputs & Deliverables
 
 - **Primary Output**: Design document (markdown) with architecture, components, data flow, error handling, and the seven product framing handoff fields
@@ -173,24 +165,6 @@ Propose experiments only; do not run them, scaffold prototypes, create implement
 - [ ] Acceptance criteria are specific and measurable
 - [ ] All seven product framing handoff fields are complete, with assumptions and unavailable baselines labeled
 - [ ] Design is ready for handoff to `architect`
-
-## Common Pitfalls
-
-- **Leading with Solutions**: Jumping to "build a dashboard" before understanding the actual problem. Always start with "what problem are we solving?"
-- **Vague Acceptance Criteria**: Ending with "sounds good" instead of specific, measurable success criteria. Define success metrics before moving forward.
-- **Skipping Tradeoff Analysis**: In open exploration mode, not exploring alternatives leaves the team with one perspective. Present 2-3 approaches with trade-offs in that mode.
-- **Rushing Validation**: Presenting the entire design at once instead of section-by-section validation. This leads to rework and frustration.
-- **Ignoring Constraints**: Designing without understanding budget, timeline, or technical limits. Ask constraints early.
-- **Assuming Shared Understanding**: "We all agree what this means" leads to misalignment. Define terms explicitly and check agreement.
-
-## Integration Points
-
-| Phase       | Input From             | Output To          | Context                                                                                                   |
-| ----------- | ---------------------- | ------------------ | --------------------------------------------------------------------------------------------------------- |
-| Exploration | User vision            | Design validation  | Ask refining questions to understand intent                                                               |
-| Design      | Validated requirements | `architect`        | Pass to architect for technical specification                                                             |
-| Handoff     | Approved design        | `architect`        | Provide validated design, product framing, requirements, and acceptance criteria for formal specification |
-| Planning    | Design scope           | `concise-planning` | Feed into implementation planning                                                                         |
 
 ## References
 

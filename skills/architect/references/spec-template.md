@@ -32,7 +32,7 @@ Bumping a schema version is a **breaking change**: every consumer must be update
 
 1. **System Overview**: High-level goal, scope boundaries, identified business primitives, and the problem being solved. What is explicitly out of scope.
 2. **Module Boundaries**: Proposed directory and file layout; responsible module per concern; one-sentence description test for every module; Mermaid component diagram showing component flow. Must include a **Caller Usage Sketch** (see below).
-3. **API Contracts**: Method, path, payload, and response for every interface (RFC 7807 for errors). Includes event schemas for async interfaces. Input/output types and validation rules must be fully specified.
+3. **API Contracts**: Method, path, payload, and response for every interface (RFC 9457 for errors). Includes event schemas for async interfaces. Input/output types and validation rules must be fully specified.
 4. **Data Models**: Table/object schemas with field types, nullability, validation rules, and index strategy. Includes read schema and write schema separately where they differ.
 
 ## Operational Sections (5–9): Quality, Safety & Deployment

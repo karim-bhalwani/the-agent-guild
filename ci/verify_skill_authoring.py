@@ -89,6 +89,42 @@ _MISSPELLED_FLAGS = {
     "user-invokable": "user-invocable",
     "user_invocable": "user-invocable",
 }
+_FENCE_LINE_RE = re.compile(r"^ {0,3}(?P<fence>`{3,}|~{3,})(?P<info>.*)$")
+_HEADING_LINE_RE = re.compile(r"^(?P<marks>#{2,4})\s+(?P<title>.+?)\s*$")
+_EXPLICIT_LOAD_MARKER = "★"
+_SKILL_PATH_RE = re.compile(r"skills/(?P<name>[a-z0-9-]+)/SKILL\.md")
+_DEPENDENCIES_SECTION_RE = re.compile(r"^## Dependencies\s*$\n(?P<text>.*?)(?=^## |\Z)", re.MULTILINE | re.DOTALL)
+_ALWAYS_LOAD_RE = re.compile(
+    r"\bload (?:the following|these|all)\b[^.:\n]*\b(?:before (?:using this skill|starting)|first)\b", re.IGNORECASE
+)
+_TEXT_SUFFIXES = frozenset({".json", ".md", ".ps1", ".py", ".txt", ".yaml", ".yml"})
+_OLD_PROBLEM_DETAILS_RE = re.compile(r"\bRFC[ -]?7807\b", re.IGNORECASE)
+_OWASP_LABEL_RE = re.compile(r"\bA(?P<number>0[1-9]|1[01])(?::2025)?[:*\s-]+(?P<title>[A-Za-z][A-Za-z -]*)")
+# OWASP Top 10:2025 number for the start of each category name. None marks a 2021 category that is gone.
+_OWASP_2025_NUMBERS: dict[str, int | None] = {
+    "broken access": 1,
+    "security misconfig": 2,
+    "misconfig": 2,
+    "software supply chain": 3,
+    "cryptographic": 4,
+    "injection": 5,
+    "insecure design": 6,
+    "auth": 7,
+    "software or data": 8,
+    "data integrity": 8,
+    "security logging": 9,
+    "logging": 9,
+    "mishandling": 10,
+    "vulnerable": None,
+    "server-side request": None,
+    "ssrf": None,
+}
+_OWASP_2021_NAMES = (
+    "vulnerable and outdated components",
+    "identification and authentication failures",
+    "software and data integrity failures",
+    "security logging and monitoring failures",
+)
 
 
 class _SkillFrontmatterLoader(yaml.SafeLoader):
@@ -198,6 +234,121 @@ def _semantic_headings(body: str) -> set[str]:
         title = match.group("title").strip().strip("`").casefold()
         headings.add(_HEADING_NUMBER_RE.sub("", title))
     return headings
+
+
+def _duplicate_headings(body: str) -> list[str]:
+    """Return headings that repeat under the same parent, ignoring fenced text."""
+    fence = ""
+    parents: dict[int, str] = {}
+    counts: dict[tuple[str, ...], int] = {}
+    titles: dict[tuple[str, ...], str] = {}
+    for line in body.splitlines():
+        fence_match = _FENCE_LINE_RE.match(line)
+        if fence:
+            closes = fence_match is not None and fence_match["fence"].startswith(fence)
+            if closes and not fence_match["info"].strip():
+                fence = ""
+            continue
+        if fence_match is not None:
+            fence = fence_match["fence"]
+            continue
+        heading = _HEADING_LINE_RE.match(line)
+        if heading is None:
+            continue
+        level = len(heading["marks"])
+        title = _HEADING_NUMBER_RE.sub("", heading["title"].strip("`"))
+        parents = {parent: name for parent, name in parents.items() if parent < level}
+        parents[level] = title.casefold()
+        key = (str(level), *parents.values())
+        counts[key] = counts.get(key, 0) + 1
+        titles.setdefault(key, title)
+    return [titles[key] for key, count in counts.items() if count > 1]
+
+
+def _disables_model_invocation(skill_md: Path) -> bool:
+    """Return whether a skill exists and only loads when it is named."""
+    if not skill_md.is_file():
+        return False
+    frontmatter, _ = _parse_frontmatter(skill_md.read_text(encoding="utf-8"))
+    return frontmatter is not None and frontmatter.get("disable-model-invocation") is True
+
+
+def _false_flag_claims(body: str, skills_dir: Path) -> list[str]:
+    """Return skills marked for explicit loading whose frontmatter does not say so."""
+    named = {
+        match["name"]
+        for line in body.splitlines()
+        if _EXPLICIT_LOAD_MARKER in line
+        for match in _SKILL_PATH_RE.finditer(line)
+    }
+    return sorted(name for name in named if not _disables_model_invocation(skills_dir / name / "SKILL.md"))
+
+
+def _superseded_standard(line: str) -> str | None:
+    """Return a correction when a line cites a replaced standard without dating it."""
+    if _OLD_PROBLEM_DETAILS_RE.search(line) and "9457" not in line:
+        return "RFC 7807 is obsolete; cite RFC 9457"
+    if "2021" in line:
+        return None
+    lowered = line.casefold()
+    if any(name in lowered for name in _OWASP_2021_NAMES):
+        return "OWASP Top 10:2021 category name; use the 2025 name"
+    for label in _OWASP_LABEL_RE.finditer(line):
+        number = int(label["number"])
+        title = label["title"].casefold()
+        expected = next((value for name, value in _OWASP_2025_NUMBERS.items() if title.startswith(name)), number)
+        if number > 10 or expected != number:
+            return f"'{label.group().strip()}' does not match OWASP Top 10:2025"
+    return None
+
+
+def _contradiction_findings(skill_md: Path, body: str, skills_dir: Path, mode: Mode) -> list[Finding]:
+    """Report text that contradicts itself, another skill, or a current standard."""
+    severity = _authoring_severity(mode)
+    location = _relative_location(skills_dir, skill_md)
+    findings = [
+        Finding(
+            code="SKILL_AUTHORING_DUPLICATE_HEADING",
+            location=location,
+            message=f"heading '{title}' appears more than once under the same parent; keep one",
+            severity=severity,
+        )
+        for title in _duplicate_headings(body)
+    ]
+    findings.extend(
+        Finding(
+            code="SKILL_AUTHORING_FALSE_FLAG_CLAIM",
+            location=location,
+            message=f"{_EXPLICIT_LOAD_MARKER} marks '{name}', which does not set disable-model-invocation: true",
+            severity=severity,
+        )
+        for name in _false_flag_claims(body, skills_dir)
+    )
+    findings.extend(
+        Finding(
+            code="SKILL_AUTHORING_UNCONDITIONAL_LOAD",
+            location=location,
+            message="Dependencies loads every listed skill up front; say when each one is needed",
+            severity=severity,
+        )
+        for section in _DEPENDENCIES_SECTION_RE.finditer(body)
+        if _ALWAYS_LOAD_RE.search(section["text"])
+    )
+    for path in sorted(skill_md.parent.rglob("*")):
+        if not path.is_file() or path.suffix not in _TEXT_SUFFIXES:
+            continue
+        for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
+            correction = _superseded_standard(line)
+            if correction is not None:
+                findings.append(
+                    Finding(
+                        code="SKILL_AUTHORING_SUPERSEDED_STANDARD",
+                        location=_relative_location(skills_dir, path),
+                        message=f"line {number}: {correction}",
+                        severity=severity,
+                    )
+                )
+    return findings
 
 
 def _validate_declaration(
@@ -342,6 +493,8 @@ def _validate_skill(skill_md: Path, skills_dir: Path, mode: Mode) -> list[Findin
                     severity=_authoring_severity(mode),
                 )
             )
+
+    findings.extend(_contradiction_findings(skill_md, body, skills_dir, mode))
 
     headings = _semantic_headings(body)
     if not headings & _COMPLETION_HEADINGS:

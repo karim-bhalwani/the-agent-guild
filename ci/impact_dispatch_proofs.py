@@ -195,6 +195,12 @@ def _prove_guardian_contract() -> None:
     for required in ("Impact Proof", "Central Safety Invariant", "Proof Level", "Cleared Risks"):
         if required not in skill and required not in reference:
             raise AssertionError(f"Guardian impact-proof contract is missing {required!r}")
+    # Guardian has no terminal, so it must hand an executable proof over instead of claiming one.
+    if "execute" in (REPO_ROOT / "agents" / "guardian.agent.md").read_text(encoding="utf-8").split("---")[1]:
+        raise AssertionError("Guardian now has a terminal; review the proof hand-over in impact-proof.md")
+    for required in ("Without a terminal", "Requested proof"):
+        if required not in reference:
+            raise AssertionError(f"Guardian impact-proof contract is missing {required!r}")
 
 
 def main() -> int:

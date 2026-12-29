@@ -19,7 +19,7 @@ def get_user(name: str) -> dict:
 
 **Why**: Direct string interpolation in SQL allows injection. Attacker sends `'; DROP TABLE users; --` as `name`.
 
-**Severity**: Critical (A03: Injection)
+**Severity**: Critical (A05: Injection)
 
 **Remediation**:
 
@@ -76,7 +76,7 @@ def run_llm_suggested_command(user_request: str) -> str:
 
 **Why**: LLM output is untrusted. The model could generate `rm -rf /` or exfiltrate data via curl. Using `shell=True` with unvalidated input is command injection.
 
-**Severity**: Critical (LLM Trust Boundary + A03: Injection)
+**Severity**: Critical (LLM Trust Boundary + A05: Injection)
 
 **Remediation**: Never execute LLM output as shell commands. If command execution is required, use an allowlist of permitted commands and validate arguments against a strict schema.
 
@@ -116,7 +116,7 @@ class PaymentGateway:
 
 **Why**: A real secret committed to version control is exposed to anyone with repo access and requires rotation. The placeholder above is illustrative, not a credential.
 
-**Severity**: Critical (A02: Cryptographic Failures)
+**Severity**: Critical (A04: Cryptographic Failures)
 
 **Remediation**: Move to environment variable or vault. Use `os.environ["STRIPE_API_KEY"]`.
 
@@ -134,7 +134,7 @@ async def summary(request: Request):
 
 **Why**: LLM output could contain `<script>` tags (via prompt injection or training data). Rendering it as raw HTML enables stored XSS.
 
-**Severity**: Critical (LLM Trust Boundary + A03: Injection)
+**Severity**: Critical (LLM Trust Boundary + A05: Injection)
 
 **Remediation**: Escape output with `html.escape(text)` or use a template engine with auto-escaping.
 

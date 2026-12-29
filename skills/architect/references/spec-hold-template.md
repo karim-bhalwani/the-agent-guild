@@ -35,7 +35,7 @@ scope_mode: "HOLD" # REDUCTION | HOLD | EXPANSION
 
 ### 3. API Contracts (only for interfaces that change)
 
-- Method, path, payload, and response for every modified interface (RFC 7807 for errors).
+- Method, path, payload, and response for every modified interface (RFC 9457 for errors).
 - Only document interfaces that are new or changing. Reference existing specs for unchanged interfaces.
 
 ### 4. Data Models (only for models that change)

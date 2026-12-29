@@ -35,7 +35,9 @@ A higher number is not automatically required. Match the proof to the risk and a
 
 **Prose is not a level.** A reviewer's explanation, a docstring, a commit message, or an author's statement that the code is safe establishes nothing on its own. If the only support for an invariant is assertion, its result is `Unproven`, whatever the confidence in the argument.
 
-**Prefer Executable proof when it is cheap.** When a short, deterministic script or focused test can call the real code path and reject the unsafe state within a few minutes, run it instead of stopping at levels 1-2. A level 1-2 proof is enough only when the evidence is a direct contract or exhaustive path trace, not a sampled reading. Never substitute mocks of the code under proof for the real path at level 3.
+**Prefer Executable proof when it is cheap.** When a short, deterministic script or focused test can call the real code path and reject the unsafe state within a few minutes, it should be run instead of stopping at levels 1-2. A level 1-2 proof is enough only when the evidence is a direct contract or exhaustive path trace, not a sampled reading. Never substitute mocks of the code under proof for the real path at level 3.
+
+**Without a terminal, hand the proof over.** `@guardian` cannot run commands. Name the one check to run, the result that would show the invariant false, and where to save the output, under `Requested proof`. The author runs it and sends the unedited output back. Until you have read that output, the invariant stays at the level that your own evidence shows, or `Unproven`. Never report an executable proof that nobody ran.
 
 **Name the strongest disconfirming check.** For each invariant, state the one observation that would show it false, and record whether that observation was made. A proof that never ran its disconfirming check stays at the level of evidence actually gathered.
 
@@ -60,6 +62,8 @@ Stop when the selected invariants are proven, disproven, or explicitly marked un
 | Central Safety Invariant | Proof Level | Evidence | Result |
 | ------------------------ | ----------- | -------- | ------ |
 | [Falsifiable claim]      | [1-4]       | [Direct evidence] | Proven / Disproven / Unproven |
+
+**Requested proof**: [command or test to run, the result that would disprove the invariant, and the output file, or "None"]
 
 **Changed behavior beyond the visible diff**: [Callers, consumers, state, and lifecycle impact]
 

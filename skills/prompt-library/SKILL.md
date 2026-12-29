@@ -88,13 +88,6 @@ If the requested category is not listed above, first name the closest listed tem
 - Does NOT guarantee model behavior (outputs vary by model, temperature, and context)
 - Does NOT store sensitive data in prompt templates
 
-## Integration Points
-
-- **prompt-builder**: Uses templates from this library as starting points for new prompts
-- **ai-engineer**: Consumes prompt patterns for RAG and agent system prompts
-- **brainstorming**: Supplies brainstorming-style prompt templates for use inside a brainstorming session
-- **guardian**: Reviews prompts for security (injection resistance) and quality
-
 ## References
 
 Load these when building or reviewing prompts:

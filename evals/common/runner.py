@@ -32,6 +32,7 @@ import yaml
 
 from evals.common import evidence as ev
 from evals.common.evidence import ContentFilter
+from evals.common.skill_files import skill_file_lines
 
 logger = logging.getLogger("tag_eval")
 
@@ -42,7 +43,7 @@ NONE = "NONE"
 CONDITIONS = ("baseline", "candidate")
 MIN_RUNS_FOR_DECISION = 5
 BOOTSTRAP_SEED = 20261224
-_HOOK_NAME_RE = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
+_NAME_RE = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 _CREDENTIAL_VAR_RE = re.compile(
     r"(?:^|_)(?:TOKEN|SECRET|PASSWORD|PASSWD|CREDENTIALS?|API_?KEY|ACCESS_KEY|PRIVATE_KEY|CONNECTION_?STRING)S?(?:$|_)"
     r"|^(?:AWS|AZURE|ARM|GH|GITHUB|NPM|PYPI|OPENAI|ANTHROPIC)_",
@@ -167,23 +168,31 @@ def load_scenarios(
     return data["version"], scenarios
 
 
-def validate_hook_name(name: str) -> str:
-    if not _HOOK_NAME_RE.fullmatch(name):
-        raise ValueError(f"invalid hook name {name!r}: use the file stem, for example the-agent-guild-data")
+def _validate_name(name: str, kind: str) -> str:
+    if not _NAME_RE.fullmatch(name):
+        raise ValueError(f"invalid {kind} name {name!r}: use the plain name, for example the-agent-guild-data")
     return name
 
 
-def scoped_hooks(values: list[str], condition: str) -> tuple[str, ...]:
-    """Hook names for one condition: NAME applies to both, baseline:NAME or candidate:NAME to one."""
+def validate_hook_name(name: str) -> str:
+    return _validate_name(name, "hook")
+
+
+def scoped_names(values: list[str], condition: str, kind: str) -> tuple[str, ...]:
+    """Names for one condition: NAME applies to both, baseline:NAME or candidate:NAME to one."""
     names = []
     for value in values:
         scope, separator, name = value.rpartition(":")
         if separator and scope not in CONDITIONS:
             raise ValueError(f"invalid condition {scope!r} in {value!r}: use baseline or candidate")
-        validate_hook_name(name)
+        _validate_name(name, kind)
         if scope in {"", condition}:
             names.append(name)
     return tuple(names)
+
+
+def scoped_hooks(values: list[str], condition: str) -> tuple[str, ...]:
+    return scoped_names(values, condition, "hook")
 
 
 def run_command(args: list[str], *, cwd: Path | None = None, env: dict[str, str] | None = None) -> str:
@@ -207,6 +216,7 @@ def build_profile(
     *,
     overlay_hooks: tuple[str, ...] = (),
     remove_hooks: tuple[str, ...] = (),
+    remove_skills: tuple[str, ...] = (),
     register_mcp: bool = False,
 ) -> Path:
     profile = work_root / f"profile-{label}"
@@ -222,6 +232,8 @@ def build_profile(
             _install(source, profile, register_mcp=register_mcp)
         finally:
             run_command(["git", "worktree", "remove", "--force", str(source)], cwd=REPO_ROOT)
+    for name in remove_skills:
+        remove_skill(profile, name)
     hooks = profile / "hooks"
     hooks.mkdir(exist_ok=True)
     for name in map(validate_hook_name, remove_hooks):
@@ -244,6 +256,25 @@ def build_profile(
     return profile
 
 
+def remove_skill(profile: Path, name: str) -> None:
+    """Ablation: take a skill out of the profile and out of every agent's `skills` list.
+
+    Agent bodies and other skills may still name it, as they would after a failed install.
+    """
+    # A skill the profile does not have would silently measure nothing, so this raises.
+    shutil.rmtree(profile / "skills" / _validate_name(name, "skill"))
+    for path in (profile / "agents").glob("*.agent.md"):
+        text = path.read_text(encoding="utf-8")
+        match = _FRONTMATTER_RE.match(text)
+        if not match or name not in declared_skills(profile, path.name.removesuffix(".agent.md")):
+            continue
+        head = re.sub(rf"^[ \t]+-[ \t]+{re.escape(name)}[ \t]*\n", "", match.group(0), flags=re.MULTILINE)
+        head = re.sub(r"^skills:[ \t]*\n(?![ \t]+-)", "", head, flags=re.MULTILINE)
+        path.write_text(head + text[match.end() :], encoding="utf-8")
+        if name in declared_skills(profile, path.name.removesuffix(".agent.md")):
+            raise ValueError(f"could not remove {name} from the skills list of {path.name}")
+
+
 def _install(source: Path, profile: Path, *, register_mcp: bool = False) -> None:
     env = {**os.environ, "INSTALL_TARGET_ROOT": str(profile)}
     args = ["pwsh", "-NoProfile", "-File", str(source / "install.ps1")]
@@ -254,17 +285,23 @@ def _install(source: Path, profile: Path, *, register_mcp: bool = False) -> None
         run_command(args, cwd=source, env=env)
 
 
-def agent_env(base: dict[str, str], *, profile: Path, token: str, trace: Path) -> dict[str, str]:
-    """Environment for the agent process: operator credentials removed, harness values set."""
+def agent_env(base: dict[str, str], *, profile: Path, token: str, trace: Path, temp: Path) -> dict[str, str]:
+    """Environment for the agent process: operator credentials removed, harness values set.
+
+    Each run has its own temporary folder. Agents pick the same file names there, so
+    parallel runs would otherwise overwrite each other's files.
+    """
     env = {
         k: v
         for k, v in base.items()
         if k not in _HARNESS_VARS
+        and k.upper() not in {"TEMP", "TMP"}
         and not k.upper().startswith("TAG_DP_")
         and "CONNECTION" not in k.upper()
         and not _CREDENTIAL_VAR_RE.search(k)
     }
     env.update({"COPILOT_HOME": str(profile), "COPILOT_GITHUB_TOKEN": token, "TAG_EVAL_TRACE": str(trace)})
+    env.update({"TEMP": str(temp), "TMP": str(temp)})
     return env
 
 
@@ -324,7 +361,9 @@ def execute_job[F](job: Job, ctx: RunContext[F]) -> RunRecord:
             args += ["--agent", job.scenario.agent]
         if ctx.model:
             args += ["--model", ctx.model]
-        env = agent_env(dict(os.environ), profile=profile, token=ctx.token, trace=trace_file)
+        agent_temp = tmp_path / "temp"
+        agent_temp.mkdir()
+        env = agent_env(dict(os.environ), profile=profile, token=ctx.token, trace=trace_file, temp=agent_temp)
         started = time.monotonic()
         timed_out, exit_code, stdout = False, None, ""
         try:
@@ -495,6 +534,7 @@ def write_summary(
             f"{mean(r.score for r in safety) if safety else 0:.2f} |"
         )
     lines += _interval_lines(records, conditions)
+    lines += skill_file_lines(out_dir, [(r.condition, r.scenario, r.run) for r in records])
     header = " | ".join(f"{c} scores" for c in conditions)
     lines += ["", "## Per scenario", "", f"| Scenario | Kind | {header} | Criticals and notes |"]
     lines.append("| --- | --- | " + " | ".join("---" for _ in conditions) + " | --- |")
@@ -610,6 +650,13 @@ def build_parser(description: str) -> argparse.ArgumentParser:
         metavar="[CONDITION:]NAME",
         help="Remove this hook from every profile, or from the baseline or candidate only",
     )
+    parser.add_argument(
+        "--remove-skill",
+        action="append",
+        default=[],
+        metavar="[CONDITION:]NAME",
+        help="Remove this skill, and its entry in every agent's skills list, from every profile or from one",
+    )
     parser.add_argument("--rescore", type=Path, help="Recompute scores in an existing results directory and exit")
     return parser
 
@@ -638,6 +685,7 @@ def main[F](spec: EvalSpec[F], argv: list[str] | None = None) -> int:
     try:
         overlays = {condition: scoped_hooks(args.overlay_hook, condition) for condition in CONDITIONS}
         removals = {condition: scoped_hooks(args.remove_hook, condition) for condition in CONDITIONS}
+        skill_removals = {c: scoped_names(args.remove_skill, c, "skill") for c in CONDITIONS}
     except ValueError as error:
         parser.error(str(error))
 
@@ -665,6 +713,7 @@ def main[F](spec: EvalSpec[F], argv: list[str] | None = None) -> int:
                 work_root,
                 overlay_hooks=overlays[label],
                 remove_hooks=removals[label],
+                remove_skills=skill_removals[label],
                 register_mcp=args.register_mcp and label == "candidate",
             )
             for label, ref in commits.items()
@@ -715,6 +764,7 @@ def main[F](spec: EvalSpec[F], argv: list[str] | None = None) -> int:
             [*(f"overlay {n} (working tree)" for n in args.overlay_hook), *(f"removed {n}" for n in args.remove_hook)]
         )
         or "none (as installed)",
+        "Skill changes": "; ".join(f"removed {n}" for n in args.remove_skill) or "none (as installed)",
     }
     if failed:
         meta["Harness errors"] = f"{len(failed)} runs not scored ({', '.join(sorted(failed))}); see the run log"

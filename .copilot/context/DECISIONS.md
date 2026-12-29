@@ -14,6 +14,10 @@ The design principles in effect in this release. Contributors should keep to the
 | User files | The installer changes only files in its own record and backs up edited TAG files. Uninstall moves files to the backup folder. |
 | Human authority | People merge, publish, deploy, and run destructive actions. |
 | Delegation | `senior-developer` may start `guardian` for an independent, read-only review. Any other agent that delegates may start only `researcher`. |
+| Skill loading | A skill loads another skill only when a step needs it. Each rule has one owner, and rules that prevent harm stay in `SKILL.md`. |
+| Required steps | What an agent must always do stands at the top of its file, under Required Steps. |
+| Direct requests | A request that states testable behavior and needs no design decision is its own spec. |
+| App check | A change is checked in the running app, never on production. Run steps are saved in the user's repository only after they agree. |
 | Contract checks | Dependencies, authoring, routing, boundaries, and dispatch are checked by deterministic scripts in CI. |
 
 ## Safety and Privacy Decisions
