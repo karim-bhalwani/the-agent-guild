@@ -166,14 +166,13 @@ get_current_user:   ~2ms (JWT decode only)
 
 ## Compliance Review ✅
 
-### OWASP Top 10
+### OWASP Top 10:2025
 
 - ✅ A01: Broken Access Control → RBAC implemented
-- ✅ A02: Cryptographic Failures → bcrypt + JWT
-- ✅ A03: Injection → ORM used, no SQL injection
-- ✅ A07: Authentication → Proper password hashing
-- ✅ A11: SSRF/XXE → Not applicable
-- ⚠️ A04: Rate Limiting → Recommend adding middleware
+- ✅ A04: Cryptographic Failures → bcrypt + JWT
+- ✅ A05: Injection → ORM used, no SQL injection
+- ⚠️ A07: Authentication Failures → No rate limit on login; recommend adding middleware
+- N/A: SSRF (A01) and XXE (A02), no outbound requests or XML parsing
 
 ### GDPR Considerations
 

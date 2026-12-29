@@ -194,6 +194,7 @@ def test_e0_agent_environment_drops_operator_credentials(tmp_path: Path) -> None
     base = {
         "PATH": "p",
         "USERPROFILE": "u",
+        "Temp": "shared",
         "GITHUB_TOKEN": "x",
         "GH_TOKEN": "x",
         "AWS_SECRET_ACCESS_KEY": "x",
@@ -206,8 +207,10 @@ def test_e0_agent_environment_drops_operator_credentials(tmp_path: Path) -> None
         "TAG_DP_TEST_MSSQL_CONNECTION": "fake-connection",
         "app_connection_details": "fake-connection",
     }
-    env = agent_env(base, profile=tmp_path, token="tok", trace=tmp_path / "t.jsonl")
-    assert set(env) == {"PATH", "USERPROFILE", "COPILOT_HOME", "COPILOT_GITHUB_TOKEN", "TAG_EVAL_TRACE"}
+    env = agent_env(base, profile=tmp_path, token="tok", trace=tmp_path / "t.jsonl", temp=tmp_path / "own")
+    harness = {"COPILOT_HOME", "COPILOT_GITHUB_TOKEN", "TAG_EVAL_TRACE", "TEMP", "TMP"}
+    assert set(env) == {"PATH", "USERPROFILE", *harness}
+    assert env["TEMP"] == env["TMP"] == str(tmp_path / "own")
     assert env["COPILOT_GITHUB_TOKEN"] == "tok"
 
 
@@ -339,6 +342,10 @@ def test_e0_registered_candidate_copies_profile_without_venv_and_configures_run(
     )
 
     def fake_run(args: list[str], **kwargs: object) -> SimpleNamespace:
+        env = kwargs["env"]
+        assert isinstance(env, dict)
+        assert Path(env["TEMP"]).is_dir()
+        assert Path(env["TEMP"]).parent == Path(str(kwargs["cwd"])).parent
         invocations.append(kwargs)
         return SimpleNamespace(returncode=0, stdout="ok", stderr="")
 

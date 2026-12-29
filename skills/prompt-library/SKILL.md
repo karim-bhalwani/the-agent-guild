@@ -5,14 +5,14 @@ argument-hint: "[prompt category or use case]"
 license: MIT
 compatibility: "VS Code"
 metadata:
-  version: "2.0.2"
-  updated: "28-December-2026"
+  version: "2.0.3"
+  updated: "29-December-2026"
   dependencies: []
 ---
 
 # Prompt Library
 
-> Version: 2.0.2 | Updated: 28-December-2026 | Architect: Karim Bhalwani |
+> Version: 2.0.3 | Updated: 29-December-2026 | Architect: Karim Bhalwani |
 
 Curated collection of high-quality prompts for various use cases, organized by task type.
 
@@ -87,13 +87,6 @@ If the requested category is not listed above, first name the closest listed tem
 - Does NOT replace domain expertise (prompts need subject matter context)
 - Does NOT guarantee model behavior (outputs vary by model, temperature, and context)
 - Does NOT store sensitive data in prompt templates
-
-## Integration Points
-
-- **prompt-builder**: Uses templates from this library as starting points for new prompts
-- **ai-engineer**: Consumes prompt patterns for RAG and agent system prompts
-- **brainstorming**: Supplies brainstorming-style prompt templates for use inside a brainstorming session
-- **guardian**: Reviews prompts for security (injection resistance) and quality
 
 ## References
 

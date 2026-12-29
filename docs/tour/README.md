@@ -5,7 +5,7 @@ parts work together.
 
 ## 1. A disciplined team
 
-![Title slide: a disciplined team for GitHub Copilot, with 13 agents, 28 skills, and 17 instruction files](01-title.svg)
+![Title slide: a disciplined team for GitHub Copilot, with 13 agents, 29 skills, and 17 instruction files](01-title.svg)
 
 ## 2. The problem
 

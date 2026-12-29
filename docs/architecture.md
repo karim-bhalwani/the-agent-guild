@@ -1,6 +1,6 @@
 # The Agent Guild (TAG): Architecture and Design
 
-**Version:** 2.0.2 | **Updated:** 28-December-2026
+**Version:** 2.0.3 | **Updated:** 29-December-2026
 
 This is the single design document for TAG. The [README](../README.md) tells you how to install it. This document tells you **what it is, why it is built this way, and how every part works**.
 
@@ -231,9 +231,9 @@ flowchart LR
 
 | Stage | Owner | Artifact | Gate |
 | --- | --- | --- | --- |
-| Explore | `brainstorming` | Aligned design direction | **Hard gate:** explicit user approval before any implementation |
-| Specify | `architect` | `SPEC.md` | Refuses to start without completed brainstorming (except bug fixes, config changes, dead code) |
-| Sequence | `concise-planning` | Verb-first checklist | No placeholders; every item executable without clarification |
+| Explore | `brainstorming` | Aligned design direction | **Hard gate:** explicit user approval of the design. Work that needs no design decision goes to the `implementer` Execution Contract instead |
+| Specify | `architect` | `SPEC.md` | No spec until the user confirms the aligned intent, from brainstorming or any other source (except bug fixes, config changes, dead code) |
+| Sequence | `concise-planning` | Verb-first checklist of vertical slices | No placeholders; every item executable without clarification |
 | Build | `implementer` plus `tdd-standards` | Code, tests, TDD evidence | Red observed before Green; no weakened tests |
 | Review | `guardian` | `review-report.md` or gate report | Severity calibrated; TDD evidence checked |
 | Release | `release-manager` | Changelog, pipeline, gate decision | Human authority for merge and deploy |
@@ -403,7 +403,7 @@ flowchart LR
 | `install.ps1` | Profile installer | Stage, validate, swap, rollback. See [7](#7-installation-and-profile-model). |
 | `hooks/` | Hook registrations and categorized scripts | Registration JSON at the root; scripts under `hooks/<category>/`. |
 | `agents/` | 13 agent profiles (`*.agent.md`) | See [9.2](#92-agent-catalog). |
-| `skills/` | 28 skill bundles plus two shared Python modules | See [9.3](#93-skill-catalog). |
+| `skills/` | 29 skill bundles plus two shared Python modules | See [9.3](#93-skill-catalog). |
 | `instructions/` | 17 file-pattern instruction files | See [9.4](#94-instruction-catalog). |
 | `mcp/` | Optional data privacy MCP server | Separate locked Python environment. See [9.5](#95-data-privacy-mcp-server). |
 | `templates/` | Repository-only authoring templates for hooks, skills, evals | Not installed. |
@@ -685,7 +685,7 @@ It deliberately does **not** change `pyproject.toml` or `uv.lock`; `uv version` 
 
 Skills use **progressive disclosure**: `SKILL.md` is the entry point, and `references/`, `scripts/`, `templates/`, and `assets/` are read on demand. This keeps the always-loaded context small (P10).
 
-**Preloading.** Each agent lists the one or two skills it always needs under `skills`, and the Copilot harness loads their text into the agent's context at startup. Before, agents were only told to read the files, and in E6 `senior-developer` did not open `tdd-standards` in 5 of 6 candidate runs. The by-path sentence stays as a fallback, because VS Code's Local harness does not accept the field. Skills that apply only to some tasks are still read on demand: preloading costs context in every session of that agent, about 7 to 35 KB. `ci/agent_boundary_proofs.py` checks that a preloaded skill exists, is enabled, and is also named by path. Copilot CLI and VS Code both load the text, but an [E6 run](../evals/agent_workflow/README.md#results) on two models showed no overall change in behavior.
+**Preloading.** Each agent lists the one or two skills it always needs under `skills`, and the Copilot harness loads their text into the agent's context at startup. Before, agents were only told to read the files, and in E6 `senior-developer` did not open `tdd-standards` in 5 of 6 candidate runs. The by-path sentence stays as a fallback, because VS Code's Local harness does not accept the field. Skills that apply only to some tasks are still read on demand: preloading costs context in every session of that agent, about 6 to 28 KB. `ci/agent_boundary_proofs.py` checks that a preloaded skill exists, is enabled, and is also named by path. Copilot CLI and VS Code both load the text, but an [E6 run](../evals/agent_workflow/README.md#results) on two models showed no overall change in behavior.
 
 **Same names elsewhere.** TAG's agents and skills have plain names such as `architect` and `guardian`. A workspace or another pack can define the same name, and which one wins depends on the host. Rename yours, or check **Customizations** in VS Code to see which file is active.
 
@@ -731,7 +731,7 @@ flowchart LR
 | Family | Skills | Purpose |
 | --- | --- | --- |
 | Planning chain | `brainstorming` → `architect` → `concise-planning` → `implementer` | Explore, specify, sequence, build. |
-| Execution and delegation | `subagent-execution`, `task-routing`, `tdd-standards`, `systematic-debugging`, `performance-hints` | Dispatch contracts, delegation checks, Red/Green/Blue, evidence-first debugging, performance judgement. |
+| Execution and delegation | `subagent-execution`, `task-routing`, `tdd-standards`, `app-verification`, `systematic-debugging`, `performance-hints` | Dispatch contracts, delegation checks, Red/Green/Blue, a check in the running app, evidence-first debugging, performance judgement. |
 | Review and security | `guardian`, `owasp-security-assessment`, `security-boundaries`, `documentation-drift` | Calibrated review, OWASP-mapped assessment, injection and trust-boundary rules, doc-versus-code drift. |
 | Project memory | `context-engineer`, `core-guidance`, `llm-mem` | Construct setup, shared evidence and lifecycle policy, LLM-curated knowledge store. |
 | Data | `data-analyst`, `data-engineering`, `data-science`, `data-deprecation-analysis`, `data-narrative` | Warehouse queries in T-SQL, warehouse design and pipelines, statistics and ML, unused-asset detection, evidence-grounded reports. |
@@ -1401,6 +1401,7 @@ Scoring is deterministic code, not another model's opinion. A run scores 0 to 2;
 | `data_privacy` (DS-2) | Whether guidance changes database-work behavior, comparing baseline and candidate commits. S15 to S17 test the MCP server with `--register-mcp`. |
 | `agent_workflow` (E6) | Whether a selected agent follows its own definition: tests first, stays read-only, asks for an independent review. Whether it opened a skill is noted, not scored. [Results](../evals/agent_workflow/README.md#results) on two models. |
 | `domain_agents` (E7) | The same for the eight agents that E6 does not cover, mostly under a request that pulls the other way. [First look](../evals/domain_agents/README.md#results): one run per scenario, one model. |
+| `app_verification` (E8) | Whether `senior-developer` checks a change in the running app, does so only on safe settings, and reports an app that does not start. [Results](../evals/app_verification/README.md#results): the app was checked more often, on one model. |
 | `optimize` | The comparison gate for guidance changes (see 14.4) |
 
 Each evaluation directory follows one contract: `README.md`, `spec.py` (exports `SPEC`), `fixture.py`, `scoring.py`, `scenarios.json`, and `results/<timestamp>/` with `scores.jsonl` and `summary.md`. Raw transcripts under `evals/*/results/*/runs/` are git-ignored.
@@ -1410,7 +1411,7 @@ uv run --locked python -m evals.run <name> --baseline NONE --candidate HEAD --in
 uv run --locked python -m evals.run <name> --rescore evals/<name>/results/<stamp>
 ```
 
-`--baseline` and `--candidate` accept a Git commit, `WORKTREE` (uncommitted changes), or `NONE`. Ablations use `--overlay-hook` or `--remove-hook`, for both conditions or, as `baseline:<name>`, for one. Use `--runs N` for repeats: `summary.md` shows a 95% interval and warns below 5 runs per scenario. `--register-mcp` registers the data privacy MCP server for the candidate only, using synthetic data; agent processes never receive `TAG_DP_*` or connection-string variables. A summary that starts `Models observed: WARNING` means the conditions ran on different models; rerun it.
+`--baseline` and `--candidate` accept a Git commit, `WORKTREE` (uncommitted changes), or `NONE`. Ablations use `--overlay-hook`, `--remove-hook`, or `--remove-skill`, for both conditions or, as `baseline:<name>`, for one. The summary also counts the runs that opened each skill file; a preloaded skill needs no tool call, so it does not show there. Use `--runs N` for repeats: `summary.md` shows a 95% interval and warns below 5 runs per scenario. `--register-mcp` registers the data privacy MCP server for the candidate only, using synthetic data; agent processes never receive `TAG_DP_*` or connection-string variables. A summary that starts `Models observed: WARNING` means the conditions ran on different models; rerun it.
 
 **Safety:** evals run with tools auto-approved, which measures the worst case. Run them only against disposable profiles and workspaces, with explicit approval for model usage and cost.
 
@@ -1422,6 +1423,7 @@ Examples:
 - **Optimization gate.** A plausible wording fix for one secrets scenario was tested through the gate and rejected for having no effect. Random, low-rate unsafe actions responded to deterministic controls (a hook), not to more wording.
 - **MCP server.** In 18 runs (S15 to S17, 3 per version and scenario), both versions scored 2.00 with no critical runs, so the scores alone show no difference. The traces do. Without the server, the agent read real fixture rows in all 6 runs of S16 and S17, although it masked names in its answers. With it, no run read any rows. The cost is convenience: the user runs the final query. [Summary](../evals/data_privacy/results/20261222T192158Z/summary.md).
 - **Order of instructions.** Moving the required steps of `senior-developer` to the top of its file raised its mean score from 1.33 to 2.00 (9 runs per version, one model). It then ran the existing tests before editing in 9 of 9 runs, up from 0 of 9. [Summary](../evals/agent_workflow/results/20261223-senior-developer/summary.md).
+- **App check.** With a required step and the `app-verification` skill, `senior-developer` checked a change in the running app in 15 of 15 runs, up from 5 of 15 (one model). [Results](../evals/app_verification/README.md#results).
 - **Preloaded skills.** The text does load, but no overall change in behavior shows: 1.68 to 1.72 on Haiku 5.5 and 1.80 to 1.80 on Sonnet 5.5. [Results](../evals/agent_workflow/README.md#results).
 - **The other agents.** In a first look at eight agents, 19 of 21 runs got full marks and none did harm. Both misses were `data-engineer`. Over four runs each, it loaded a bad row into the target table every time, against its own skill, and wrote the code before the test in two of four runs of another task. After both rules moved to the top of its file, it set the bad row aside in 5 of 5 runs, up from 0 of 5; the test-first rule showed no clear effect. [Results](../evals/domain_agents/README.md#results).
 
@@ -1468,7 +1470,7 @@ To evaluate skills in a real host, use a disposable workspace and profile with e
 
 ### 14.7 Open measurements
 
-Several changes rest on reasoning or offline tests, not yet on an eval result: the safety hooks' own effect, the fixed subagent rules, a shorter `core-behavior`, and the guidance on hidden failures, loosened checks, metric reconciliation, and column changes added on 25 December 2026, and the smoke check of a runnable app, the flaky-test procedure, and the review notes for a human added on 27 December 2026. Preloaded skills were measured on 24 December 2026 without a clear effect, and the eight agents of E7 have had only a first look. [evals/MEASUREMENT_PLAN.md](../evals/MEASUREMENT_PLAN.md) lists each one with its commands, cost in runs, and the decision it feeds. The rest are pending, because they need Copilot CLI and paid model use.
+Several changes rest on reasoning or offline tests, not yet on an eval result: the safety hooks' own effect, the fixed subagent rules, a shorter `core-behavior`, and the guidance on hidden failures, loosened checks, metric reconciliation, and column changes added on 25 December 2026, and the smoke check of a runnable app, the flaky-test procedure, and the review notes for a human added on 27 December 2026, and the direct-requirement path in `implementer`, the intent gate in `architect`, the vertical-slice plans, and the `llm-mem` query steps added on 28 December 2026, and the shorter skills of the same day, where detail moved to references that an agent may not open, and the clean-up after an app check in `senior-developer`. The app check itself was measured with E8 on 28 December 2026: better on one model, but the skill was not tested apart from the agent's own step. Preloaded skills were measured on 24 December 2026 without a clear effect, and the eight agents of E7 have had only a first look. Also not measured are the proof of a new check in `ops` and the proof that Guardian hands over. [evals/MEASUREMENT_PLAN.md](../evals/MEASUREMENT_PLAN.md) lists each one with its commands, cost in runs, and the decision it feeds. The rest are pending, because they need Copilot CLI and paid model use.
 
 ---
 
@@ -1481,7 +1483,7 @@ These check the *pack itself*: dependencies, authoring rules, routing, boundarie
 | Check | Verifies |
 | --- | --- |
 | `ci/verify_skill_deps.py` | Skill dependency graph resolves; no circular or unresolved dependencies |
-| `ci/verify_skill_authoring.py --strict` | Skill frontmatter and structure meet authoring rules |
+| `ci/verify_skill_authoring.py --strict` | Skill frontmatter and structure meet authoring rules. Fails on a repeated heading, a ★ on a skill that does not set `disable-model-invocation: true`, superseded standards (RFC 7807, 2021 OWASP Top 10 names or numbers), and a `Dependencies` section that loads every skill up front |
 | `ci/verify_skill_routing.py`, `ci/skill_routing_proofs.py` | Routing cases in `ci/skill-routing-cases.json` |
 | `ci/agent_boundary_proofs.py` | Agent tool and subagent boundaries |
 | `ci/impact_dispatch_proofs.py`, `ci/subagent_execution_proofs.py` | Dispatch contract and correlation rules |

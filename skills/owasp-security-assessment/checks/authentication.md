@@ -14,7 +14,7 @@
 
 **Validation strategy**: confirm the exact hashing/token library and configuration in code , do not assume weak auth from the mere presence of a login form.
 
-**OWASP mappings**: Identification and Authentication Failures (Top 10); ASI03/ASI07 (agentic identity/auth) if agent-related.
+**OWASP mappings**: A07 Authentication Failures (Top 10:2025); ASI03/ASI07 (agentic identity/auth) if agent-related.
 
 **Remediation guidance**: use vetted libraries (argon2/bcrypt), short-lived rotated tokens, enforce MFA for privileged operations, per-agent scoped credentials.
 

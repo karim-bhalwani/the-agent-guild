@@ -1,139 +1,37 @@
 # Example: Concise Feature Plan
 
-**Feature**: User Authentication System  
-**Date**: 2026-01-24  
-**Owner**: Backend Team
+A worked example for an approved `SPEC.md` with five acceptance criteria. Names and paths are examples.
 
----
+```markdown
+# Plan
 
-## Approach
-
-Implement JWT-based authentication with email/password login, supporting role-based access control (RBAC). Use bcrypt for password hashing and HS256 for token signing. Integrate with FastAPI middleware for transparent token validation on protected routes.
-
-**Why this approach**: JWT is stateless (scales to multiple servers), bcrypt is industry-standard (slow by design), HS256 is simple and sufficient for internal APIs.
-
----
+Add email and password sign-in to the API. Build registration first, because it proves that the route,
+service, and database connect. Then add one behavior at a time, each with its test.
 
 ## Scope
 
-### ✅ In Scope
-
-- User registration (email, username, password)
-- User login with JWT token generation
-- Token validation and refresh mechanism
-- Role-based access control (admin, user, guest)
-- Password strength validation (min 8 chars, mixed case, numbers, special)
-- Secure password hashing with bcrypt (cost 12)
-- HTTP exception handlers with proper error codes
-- Unit tests (90%+ coverage)
-
-### ❌ Out of Scope
-
-- OAuth2 / Social login (future sprint)
-- Multi-factor authentication (future sprint)
-- Email verification (future sprint)
-- Password reset flow (future sprint)
-- User account management UI (frontend team)
-
----
+- In: registration, login, token check on protected routes, admin-only access
+- Out: social login, multi-factor authentication, password reset, user interface
 
 ## Action Items
 
-### Phase 1: Design (1 hour)
+[ ] [SEQ] 1. Add the `users` table migration and test database fixture in `migrations/` and `tests/conftest.py` (depends on: none)
+[ ] [SEQ] 2. Add `POST /register` end to end: route, `UserService.register()`, hashed password, test - AC-001; check: `pytest tests/test_register.py` (depends on: 1)
+[ ] [PAR] 3. Add a 409 response for a duplicate email in `UserService.register()` - AC-002; check: `pytest tests/test_register.py` (depends on: 2)
+[ ] [PAR] 4. Add `POST /login` that returns a token, and 401 for a wrong password - AC-003; check: `pytest tests/test_login.py` (depends on: 2)
+[ ] [SEQ] 5. Add a 401 response for a missing or expired token on `GET /me` in `src/auth/middleware.py` - AC-004; check: `pytest tests/test_me.py` (depends on: 4)
+[ ] [SEQ] 6. Add a 403 response on `GET /admin/users` for a user without the admin role in `src/auth/roles.py` - AC-005; check: `pytest tests/test_admin.py` (depends on: 5)
+[ ] [SEQ] 7. Verify with `pytest`, `ruff check`, and `ty check` (depends on: 3, 6)
+[ ] [SEQ] 8. Verify the change in a security review, then commit (depends on: 7)
 
-1. ✅ Define data models (User, Token, roles)
-2. ✅ Write API contract (endpoints, requests, responses)
-3. ✅ Design error handling (400 validation, 401 auth, 409 conflict)
-4. ✅ Diagram: Auth flow, module dependencies
+## Open Questions
 
-**Deliverable**: `spec.md` with all contracts and models
+- How long should a token stay valid? The plan assumes 30 minutes.
+```
 
-### Phase 2: Implementation (4 hours)
+## Why This Split Works
 
-5. Create `security.py` with password hasher and JWT handler
-6. Create `models.py` with User, Token, RoleEnum entities
-7. Create `service.py` with AuthenticationService business logic
-8. Create `routes.py` with FastAPI endpoints
-9. Create `middleware.py` for token validation on protected routes
-10. Add type hints to all functions (Pydantic models for requests/responses)
-
-**Deliverable**: Working authentication API with all endpoints
-
-### Phase 3: Testing (2 hours)
-
-11. Write unit tests for PasswordHasher (hash/verify)
-12. Write unit tests for JWTHandler (generate/validate tokens)
-13. Write integration tests for registration endpoint (happy path + errors)
-14. Write integration tests for login endpoint (valid/invalid credentials)
-15. Write integration tests for protected endpoints (with/without token)
-16. Achieve 90%+ code coverage
-
-**Deliverable**: pytest suite with 100+ test cases
-
-### Phase 4: Quality & Docs (1 hour)
-
-17. Run linting and type checks (mypy)
-18. Add docstrings to all public functions (Google style)
-19. Create README with curl examples for each endpoint
-20. Document error codes and recovery steps
-
-**Deliverable**: Passing linter, type checker, and documentation
-
----
-
-## Validation
-
-✅ **Unit Test Coverage**: 90%+ (all logic paths covered)  
-✅ **Integration Tests**: All endpoints tested (happy + error paths)  
-✅ **Linting**: No PEP8 violations (flake8)  
-✅ **Type Checking**: No mypy errors  
-✅ **Manual Testing**: All endpoints tested with curl  
-✅ **Security Review**: guardian skill reviews auth code  
-✅ **Performance**: Login < 200ms (bcrypt cost 12)  
-
----
-
-## Timeline
-
-| Phase | Duration | Status |
-|-------|----------|--------|
-| Design | 1h | Ready |
-| Implementation | 4h | In Progress |
-| Testing | 2h | Ready |
-| Quality & Docs | 1h | Ready |
-| **Total** | **8h** | - |
-
----
-
-## Risks & Mitigations
-
-| Risk | Impact | Mitigation |
-|------|--------|-----------|
-| Bcrypt slow (design choice) | Login latency | Acceptable tradeoff for security |
-| Token expiration edge cases | Auth failures | Comprehensive test suite |
-| SQL injection in email lookup | Security | Use ORM parameterized queries |
-| Password stored in logs | Security breach | Never log passwords, use redaction |
-
----
-
-## Success Criteria
-
-- ✅ All 4 endpoints implemented and tested
-- ✅ Zero security vulnerabilities (OWASP top 10)
-- ✅ 90%+ test coverage
-- ✅ Response times < 500ms (including bcrypt)
-- ✅ Documentation complete with examples
-- ✅ Code passes linting and type checks
-- ✅ Guardian skill approves security review
-
----
-
-## Next Steps (After Completion)
-
-1. Move to staging environment
-2. Load testing (100 concurrent users)
-3. Security penetration testing
-4. Integration with user management endpoints
-5. Documentation for frontend team
-
-
+- After step 2, a user can register. Each later step adds one behavior that can be tested on its own.
+- No step is "create all models" or "write the tests". Each slice adds the code and test it needs.
+- Steps 3 and 4 depend only on step 2 and mainly touch different code, so they may run at the same time.
+- Security-sensitive work ends with a review step. The plan does not replace that gate.

@@ -5,14 +5,14 @@ argument-hint: "[CI/CD or deployment task]"
 license: MIT
 compatibility: "VS Code"
 metadata:
-  version: "2.0.2"
-  updated: "28-December-2026"
+  version: "2.0.3"
+  updated: "29-December-2026"
   dependencies: []
 ---
 
 # Ops Skill - CI/CD, Deployment & Automation
 
-> Version: 2.0.2 | Updated: 28-December-2026 | Architect: Karim Bhalwani | Tiered: core (~140 lines) + on-demand references
+> Version: 2.0.3 | Updated: 29-December-2026 | Architect: Karim Bhalwani | Tiered: core (~140 lines) + on-demand references
 
 Unified reference for operational automation. For copy-ready templates (GitHub Actions, Docker, Terraform, release checklists), load the deep-dive reference.
 
@@ -34,8 +34,9 @@ Unified reference for operational automation. For copy-ready templates (GitHub A
 
 1. **Trigger**: behavioral rule caused rework 2+ times
 2. **Action**: write a mechanical check (pre-commit hook, lint rule, or CI job)
-3. **Record**: log in `.copilot/context/DECISIONS.md` as an ADR
-4. **Remove redundancy**: move the original prompt instruction verbatim into `.copilot/context/DECISIONS.md` under the relevant ADR entry, then delete it from the prompt.
+3. **Prove**: run the check on the original mistake (the old commit, or a scratch copy with the mistake put back) and see it fail for that reason. Then run it on the current code and see it pass. A check that has never failed may be checking nothing. If the mistake cannot be reproduced, say that the check is unproven.
+4. **Record**: log in `.copilot/context/DECISIONS.md` as an ADR
+5. **Remove redundancy**: only after the proof, move the original prompt instruction verbatim into `.copilot/context/DECISIONS.md` under the relevant ADR entry, then delete it from the prompt.
 
 ### Enforcement Layers
 
@@ -117,13 +118,6 @@ For full templates and examples of all patterns above, load [cicd-patterns-deep-
 - Secret leakage: never echo secrets in logs
 - Flaky tests in CI: find the cause with `systematic-debugging`. Quarantine only if the user agrees, with an owner and a date
 - Manual steps in "automated" pipelines: if it requires human intervention, it's not automated
-
-## Integration Points
-
-- **guardian**: Reviews CI/CD configurations for security and quality
-- **release-manager**: Consumes pipeline outputs for release decisions
-- **architect**: Provides infrastructure architecture and deployment topology
-- **data-engineering**: Deploys data pipelines via Airflow/Databricks workflows
 
 ## References
 

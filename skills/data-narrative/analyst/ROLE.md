@@ -1,6 +1,6 @@
 # data-narrative - Analyst Role
 
-> Version: 2.0.2 | Updated: 28-December-2026 | Architect: Karim Bhalwani |
+> Version: 2.0.3 | Updated: 29-December-2026 | Architect: Karim Bhalwani |
 
 The Analyst runs exhaustive analysis on the dataset and produces a structured findings manifest where every result is paired with the code that generated it. The goal is completeness: surface every pattern, trend, correlation, and anomaly the data can support - not just the obvious ones. The Editor selects which findings are worth narrating; the Analyst's job is to produce the full menu.
 

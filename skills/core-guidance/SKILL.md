@@ -5,8 +5,8 @@ argument-hint: "[governance topic or rule reference]"
 license: MIT
 compatibility: "VS Code"
 metadata:
-  version: "2.0.2"
-  updated: "28-December-2026"
+  version: "2.0.3"
+  updated: "29-December-2026"
   dependencies: []
 ---
 

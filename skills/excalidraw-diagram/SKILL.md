@@ -5,14 +5,14 @@ argument-hint: "[diagram topic or system to visualize]"
 license: MIT
 compatibility: "VS Code"
 metadata:
-  version: "2.0.2"
-  updated: "28-December-2026"
+  version: "2.0.3"
+  updated: "29-December-2026"
   dependencies: []
 ---
 
 # Excalidraw Diagram Creator
 
-> Version: 2.0.2 | Updated: 28-December-2026 | Architect: Karim Bhalwani | Deps: none
+> Version: 2.0.3 | Updated: 29-December-2026 | Architect: Karim Bhalwani | Deps: none
 
 ## Overview
 
@@ -48,7 +48,7 @@ Before designing, determine what level of detail this diagram needs:
 - **Simple/Conceptual**: Abstract shapes, labels, relationships. Use for mental models, philosophies, quick overviews.
 - **Comprehensive/Technical**: Concrete examples, real data formats, actual event names. Use for systems, architectures, tutorials.
 
-For technical diagrams, research actual specifications before drawing. Look up real event names, API endpoints, data formats - never use generic placeholders.
+Technical diagrams embed evidence: code snippets, JSON payloads, or real event names in dark rectangles with colored text (colors in `references/color-palette.md`). Research actual specifications before drawing. Look up real event names, API endpoints, data formats - never use generic placeholders.
 If the required specifics are not available in the workspace or provided by the user, stop and ask for them before generating a technical diagram. If the user declines or cannot provide them, produce a Simple/Conceptual diagram instead and state that concrete artifacts were omitted. Never invent event names, endpoints, or payload formats.
 
 ### Step 1: Understand Deeply
@@ -102,26 +102,6 @@ If a file with the chosen name already exists, do not overwrite it unless the us
 ### Step 6: Verify Structure
 
 After generating JSON, review the file against the Definition of Done checklist below. Verify element bindings, spacing, and that every relationship has an arrow or line.
-
-## Depth Levels
-
-### Simple / Conceptual Diagrams
-
-Use abstract shapes when:
-
-- Explaining a mental model or philosophy
-- The audience does not need technical specifics
-- The concept IS the abstraction (e.g., "separation of concerns")
-
-### Comprehensive / Technical Diagrams
-
-Use concrete examples when:
-
-- Diagramming a real system, protocol, or architecture
-- The audience needs to understand what things actually look like
-- You are showing how multiple technologies integrate
-
-**For technical diagrams, include evidence artifacts** - code snippets, JSON payloads, real event names embedded directly in the diagram using dark-background rectangles with colored text. See `references/color-palette.md` for evidence artifact colors.
 
 ## Multi-Zoom Architecture
 
@@ -217,7 +197,7 @@ After all sections are in place, review the complete JSON for binding correctnes
 
 ### Structural Checks
 
-- [ ] Connections: Every relationship has an arrow or line
+- [ ] Connections: Every relationship has an arrow or line, and every arrow binding names an element that exists
 - [ ] Flow: Clear visual path for the eye to follow
 - [ ] Hierarchy: Important elements are larger and more isolated
 
@@ -244,34 +224,13 @@ After all sections are in place, review the complete JSON for binding correctnes
 - **NO implementation code.** Diagrams only - do not implement systems shown in diagrams.
 - **NO inventing colors.** All colors must come from `references/color-palette.md`.
 
-## Common Pitfalls
-
-- **Uniform Card Grids**: Making every concept the same rectangle in a grid. Each concept should use a visual pattern that mirrors its behavior.
-- **Everything in Boxes**: Putting every label in a rectangle. Default to free-floating text; add containers only when they carry meaning.
-- **Generic Placeholders**: Using "Event 1", "Step A", "Input" instead of real terminology. Research actual names, formats, and data.
-- **Missing Connections**: Placing elements near each other without arrows. Proximity does not show relationships - arrows do.
-- **Ignoring Scale Hierarchy**: Making all elements the same size. Important elements should be visually dominant (larger, more whitespace).
-- **Broken Bindings**: Arrow `startBinding`/`endBinding` referencing element IDs that do not exist, or missing `boundElements` on the target shape.
-- **Token Overflow on Large Diagrams**: Generating entire comprehensive diagrams in one pass. Build section-by-section to stay within output limits.
-
-## Integration Points
-
-| Phase        | Input From         | Output To              | Context                                      |
-| ------------ | ------------------ | ---------------------- | -------------------------------------------- |
-| Architecture | `architect`        | `SPEC.md` companion    | Visual architecture alongside specification  |
-| Data Design  | `data-engineering` | Pipeline documentation | ETL/Medallion/Data Vault visualizations      |
-| AI Systems   | `llm-app-patterns` | Pattern documentation  | RAG pipeline and agent architecture diagrams |
-| Planning     | `concise-planning` | Workflow visualization | Process flow diagrams for implementation     |
-| Discovery    | `brainstorming`    | Idea visualization     | Visual exploration of design options         |
-| Review       | `guardian`         | Review documentation   | Architecture review visual aids              |
-
 ## References
 
-Load these before generating any diagram:
+Load the color palette and element templates before generating a diagram. Load the others when their line applies:
 
 ### Reference Documents
 
 - [color-palette.md](./references/color-palette.md) - Single source of truth for all color choices. Load before generating any diagram. Contains semantic shape colors, text hierarchy colors, and evidence artifact colors.
 - [element-templates.md](./references/element-templates.md) - Copy-paste JSON templates for each Excalidraw element type (text, rectangle, arrow, line, ellipse, diamond). Pull colors from color-palette.md based on each element's semantic purpose.
-- [json-schema.md](./references/json-schema.md) - Excalidraw JSON format reference. Element types, common properties, text-specific properties, arrow bindings, and the top-level file structure.
-- [visual-patterns.md](./references/visual-patterns.md) - Visual pattern library with ASCII examples. Nine reusable patterns (fan-out, convergence, tree, timeline, cycle, cloud, assembly line, side-by-side, gap/break) with when-to-use guidance and implementation notes.
+- [json-schema.md](./references/json-schema.md) - Excalidraw JSON format reference. Load when creating a file from scratch or fixing an invalid one. Element types, common properties, text-specific properties, arrow bindings, and the top-level file structure.
+- [visual-patterns.md](./references/visual-patterns.md) - Visual pattern library with ASCII examples. Load when choosing patterns in Step 2. Nine reusable patterns (fan-out, convergence, tree, timeline, cycle, cloud, assembly line, side-by-side, gap/break) with when-to-use guidance and implementation notes.

@@ -109,7 +109,7 @@ async def login(credentials: LoginRequest):
 | | Grade | Reason |
 |---|---|---|
 | **Wrong** | Medium | "Consider adding rate limiting" |
-| **Correct** | High | Authentication endpoints without rate limiting enable brute-force attacks. This is a concrete security gap (A04: Insecure Design), not a nice-to-have. |
+| **Correct** | High | Authentication endpoints without rate limiting enable brute-force attacks. This is a concrete security gap (A07: Authentication Failures), not a nice-to-have. |
 
 **Rule**: Missing security controls on auth endpoints are **High**, not Medium. Rate limiting, lockout, and logging are required, not recommended.
 
@@ -125,7 +125,7 @@ except DatabaseError as e:
 | | Grade | Reason |
 |---|---|---|
 | **Wrong** | Low | "Consider using a generic error message" |
-| **Correct** | High | `str(e)` on a DatabaseError exposes table names, column names, query structure, and potentially connection strings. This is information disclosure (A09) that aids further attacks. |
+| **Correct** | High | `str(e)` on a DatabaseError exposes table names, column names, query structure, and potentially connection strings. This is information disclosure (A10: Mishandling of Exceptional Conditions) that aids further attacks. |
 
 **Rule**: Error messages that leak internal structure to external users are **High**. Internal-only error messages (logged, not returned) are fine.
 
@@ -143,7 +143,7 @@ async def upload_model(file: UploadFile):
 | | Grade | Reason |
 |---|---|---|
 | **Wrong** | Medium | "Consider using a safer serialization format" |
-| **Correct** | Critical | `pickle.loads` on untrusted input is Remote Code Execution. An attacker uploads a crafted pickle that executes arbitrary code on the server. This is not a suggestion, it's a showstopper (A08: Data Integrity Failures). |
+| **Correct** | Critical | `pickle.loads` on untrusted input is Remote Code Execution. An attacker uploads a crafted pickle that executes arbitrary code on the server. This is not a suggestion, it's a showstopper (A08: Software or Data Integrity Failures). |
 
 **Rule**: Deserialization of untrusted input (`pickle`, `eval`, `exec`, `yaml.load` without SafeLoader) is always **Critical**.
 

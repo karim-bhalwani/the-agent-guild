@@ -5,8 +5,8 @@ argument-hint: "[LLM pattern to apply]"
 license: MIT
 compatibility: "VS Code"
 metadata:
-  version: "2.0.2"
-  updated: "28-December-2026"
+  version: "2.0.3"
+  updated: "29-December-2026"
   dependencies: ["architect", "data-engineering", "ops"]
 ---
 
@@ -15,112 +15,37 @@ metadata:
 **Profile paths:** `<copilot-home>` means `COPILOT_HOME` when set,
 otherwise `~/.copilot`. Resolve it to an absolute path in the active shell.
 
-> Version: 2.0.2 | Updated: 28-December-2026 | Architect: Karim Bhalwani | Deps: architect, data-engineering, ops
+> Version: 2.0.3 | Updated: 29-December-2026 | Architect: Karim Bhalwani | Deps: architect, data-engineering, ops
 
 ## Dependencies
 
-Load the following via `read_file` before using this skill:
+Work from this skill and its references first. Load another skill only when its condition applies:
 
-- `<copilot-home>/skills/architect/SKILL.md` - module boundary and API contract patterns; LLM app components (retriever, generator, evaluator) are black-box modules
-- `<copilot-home>/skills/data-engineering/SKILL.md` - ingestion and pipeline patterns for corpus preparation, embedding pipelines, and index refresh
-- `<copilot-home>/skills/ops/SKILL.md` - CI/CD and deployment patterns for LLMOps pipelines, model versioning, and evaluation automation
+- `<copilot-home>/skills/architect/SKILL.md` - when the work adds or changes a module boundary, an API contract, or a data model. Treat the retriever, generator, and evaluator as replaceable modules.
+- `<copilot-home>/skills/data-engineering/SKILL.md` - when you build or change the pipeline that ingests, embeds, or refreshes the corpus.
+- `<copilot-home>/skills/ops/SKILL.md` - when you set up deployment, CI/CD, or model release for the application.
 
-If any dependency SKILL.md cannot be loaded, notify the user of the missing dependency and proceed only with the capabilities that do not require it, clearly stating which guidance may be incomplete.
-
-Expert in production LLM application patterns and architectures.
+If a needed skill cannot be loaded, name it and say which guidance may be incomplete.
 
 ## When to Use This Skill
 
-Use when:
-
-- Building production RAG (Retrieval-Augmented Generation) pipelines
-- Implementing AI agents with tool use and multi-step reasoning
-- Designing prompt engineering strategies and template systems
-- Setting up LLMOps: monitoring, logging, tracing, and evaluation
-- Deploying LLM applications with caching, rate limiting, and fallbacks
-- Choosing between different agent architectures (ReAct, function calling, plan-execute, multi-agent)
-- Optimizing retrieval: chunking strategies, vector databases, hybrid search
-- Building production-ready systems: cost optimization, reliability, observability
-
----
-
-## Core Capabilities
-
-This skill provides production-proven patterns for:
-
-1. **RAG Pipelines** - Document ingestion, chunking, embedding, retrieval, generation
-2. **Agent Architectures** - ReAct, function calling, plan-execute, multi-agent collaboration
-3. **Prompt Engineering** - Templates, versioning, A/B testing, chaining
-4. **LLMOps & Monitoring** - Metrics, logging, tracing, evaluation frameworks
-5. **Production Patterns** - Caching, rate limiting, retry logic, fallbacks
-
----
+- Building or reviewing retrieval-augmented generation (RAG), agents with tools, or prompt templates inside an application
+- Choosing between a plain prompt, RAG, and an agent, or between agent architectures
+- Setting up evaluation, monitoring, caching, rate limits, and fallbacks for LLM calls
 
 ## Pattern References
 
-For detailed implementation guidance, see:
+Load the reference for the task before designing or writing code. Load more than one when the task needs it, such as an agent that retrieves. If a file cannot be loaded, say which one is missing and that detailed guidance is unavailable.
 
-### [RAG Pipelines](references/rag-pipelines.md)
-
-**Use when:** Building search-augmented LLM applications
-
-Covers:
-
-- Document ingestion and preprocessing
-- Chunking strategies (fixed, semantic, sliding window)
-- Vector database selection and configuration
-- Retrieval patterns (dense, sparse, hybrid, multi-vector)
-- Generation with retrieved context
-
-### [Agent Architectures](references/agent-architectures.md)
-
-**Use when:** Building agents that use tools or multi-step reasoning
-
-Covers:
-
-- ReAct pattern (Reasoning + Acting)
-- Function calling for structured tool use
-- Plan-and-execute for complex tasks
-- Multi-agent collaboration patterns
-- Architecture decision matrix
-
-### [Prompt Engineering](references/prompt-engineering.md)
-
-**Use when:** Designing prompt templates and chains within an LLM application (not for building a standalone reusable prompt template library - use prompt-library for that)
-
-Covers:
-
-- Prompt templates with variables
-- Versioning and A/B testing
-- Prompt chaining (only where intermediate outputs must be inspected)
-- Few-shot learning patterns
-- Prompting current reasoning models: effort vs. prompt, long-context layout, structured outputs, untrusted input, migration
-
-### [LLMOps & Observability](references/llmops-observability.md)
-
-**Use when:** Setting up monitoring and evaluation
-
-Covers:
-
-- Key metrics to track (performance, quality, cost, reliability)
-- Logging and distributed tracing
-- Evaluation frameworks and benchmarking
-- Caching strategies for cost reduction
-- Rate limiting and retry patterns
-- Fallback strategies for reliability
-
----
-
-## Quick Decision Guide
-
-| Goal                                     | Reference                                                    |
-| :--------------------------------------- | :----------------------------------------------------------- |
-| Answer questions from your docs          | [RAG Pipelines](references/rag-pipelines.md)                 |
-| Build tool-using agent                   | [Agent Architectures](references/agent-architectures.md)     |
-| Design prompt templates for your LLM app | [Prompt Engineering](references/prompt-engineering.md)       |
-| Monitor production system                | [LLMOps & Observability](references/llmops-observability.md) |
-
----
+| Load when | Reference |
+| --- | --- |
+| Unsure which pattern applies | [pattern_summary.md](./references/pattern_summary.md) - one-page decision guide |
+| The app answers questions from documents or data | [rag-pipelines.md](./references/rag-pipelines.md) - ingestion, chunking, retrieval, generation |
+| The app uses tools or takes several reasoning steps | [agent-architectures.md](./references/agent-architectures.md) - ReAct, function calling, plan-and-execute, multi-agent |
+| Writing or reviewing prompts inside the app | [prompt-engineering.md](./references/prompt-engineering.md) - templates, versioning, structured output, reasoning models |
+| Setting up evals, tracing, cost, or reliability | [llmops-observability.md](./references/llmops-observability.md) - metrics, evaluation, caching, retries, fallbacks |
+| Using the team's Azure stack | [azure-stack.md](./references/azure-stack.md) - team defaults |
+| Retrieval runs on Azure AI Search | [azure-ai-search.md](./references/azure-ai-search.md) - index design, hybrid queries, permission filters, re-indexing |
 
 ## Definition of Done
 
@@ -141,28 +66,5 @@ Covers:
 
 ## Common Pitfalls
 
-- **Over-engineering RAG**: Start with naive RAG before adding reranking, hybrid search, or agentic retrieval
-- **Ignoring cost**: LLM API costs scale with query volume; always estimate and set budgets
-- **Missing fallbacks**: Every LLM call needs a fallback strategy (retry, cheaper model, cached response)
-- **Prompt drift**: Unversioned prompts silently degrade; version-control all prompt templates
-- **Evaluation gaps**: Deploy without eval framework = flying blind. Measure before and after every change
-
-## Integration Points
-
-- **architect**: Defines overall system architecture into which LLM patterns fit
-- **data-engineering**: Manages data pipelines feeding RAG knowledge bases
-- **owasp-security-assessment**: Audits LLM/agent applications for security vulnerabilities
-- **ai-engineer**: Implements the patterns defined by this skill
-- **ops**: Deploys and monitors LLM applications in production
-
-## References
-
-Load these to apply the correct pattern for the task at hand. If the task spans multiple references (e.g., an agentic RAG system requiring both agent-architectures.md and rag-pipelines.md), load all relevant references and synthesize guidance, noting where the references interact. If a reference file cannot be loaded, tell the user which file is missing and answer from the summary in this document, explicitly noting that detailed implementation guidance is unavailable.
-
-- [rag-pipelines.md](./references/rag-pipelines.md) - RAG architecture patterns (naive, advanced, agentic). Load when designing or reviewing any retrieval-augmented generation system.
-- [agent-architectures.md](./references/agent-architectures.md) - LLM agent topology patterns (ReAct, Plan-and-Execute, multi-agent). Load when designing autonomous agent systems or tool-use workflows.
-- [prompt-engineering.md](./references/prompt-engineering.md) - Prompt design patterns (templates, few-shot, structured output, prompting current reasoning models). Load when writing or reviewing system prompts or task prompts.
-- [llmops-observability.md](./references/llmops-observability.md) - LLMOps monitoring and evaluation patterns. Load when setting up eval frameworks, tracing, or production observability for LLM applications.
-- [azure-stack.md](./references/azure-stack.md) - Team Azure stack defaults. Load when implementing the ai-engineer's Azure stack.
-- [azure-ai-search.md](./references/azure-ai-search.md) - Azure AI Search index design, hybrid queries, permission filters, and re-indexing. Load when building or reviewing retrieval on Azure AI Search.
-- [pattern_summary.md](./references/pattern_summary.md) - One-page pattern decision guide. Load first when unsure which pattern applies - use to select the right reference file before diving deeper.
+- **Over-engineering RAG**: start with naive RAG before adding reranking, hybrid search, or agentic retrieval.
+- **No measurement**: without evals before and after a change, you cannot tell whether it helped.

@@ -64,7 +64,7 @@ scope_mode: "EXPANSION"
 
 ## 3. API Contracts
 
-<!-- Method, path, payload, response, and RFC 7807 errors for every interface -->
+<!-- Method, path, payload, response, and RFC 9457 errors for every interface -->
 
 ## 4. Data Models
 

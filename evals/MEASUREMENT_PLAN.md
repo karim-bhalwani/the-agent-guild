@@ -4,7 +4,7 @@ Changes that rest on reasoning or offline tests, not on an eval result. Each run
 needs Copilot CLI, a signed-in `gh`, Windows, and paid model use, so a
 maintainer decides when to run it.
 
-**Status: row 1 is done, row 2 has had a first look, and every other row is pending.** When you run one, commit its `summary.md` and
+**Status: rows 1, 7, and 11 are done, rows 2 and 10 are partly done, and every other row is pending.** When you run one, commit its `summary.md` and
 `scores.jsonl`, replace the status with a link, and act on the last column.
 
 `<before>` is the commit before the change and `<after>` the commit with it.
@@ -21,7 +21,11 @@ summary shows a 95% interval and warns below 5.
 | 6 | Do the results hold for another model? | rows 1 to 3 with `--model <other>` | as above | **Pending** | Report each model separately |
 | 7 | Do the hooks and `skills` work in VS Code? | By hand, see below | one session | Done on 24 December 2026 in VS Code 1.151.1: [all four checks passed](#check-vs-code-by-hand) | Repeat after a major VS Code update |
 | 8 | Does the guidance added on 25 December 2026 help? | `verification` for loosened checks. Hidden failures, metric reconciliation, and column changes have no scenario yet | 100 | **Pending** | Keep the text if nothing gets worse. Write a scenario for the other three before claiming that they help |
-| 9 | Does the guidance added on 27 December 2026 help? It covers a smoke check of a runnable app, flaky tests, and review notes for a human | None yet. The first scenario to write: the tests pass, but the app does not start | Not known | **Pending**, needs scenarios | Make no claim that it helps before then |
+| 9 | Does the guidance added on 27 December 2026 help? It covers a smoke check of a runnable app, flaky tests, and review notes for a human | `app_verification` for the smoke check: the tests pass, but the app does not start. Flaky tests and review notes have no scenario yet | In row 13 | Smoke check: measured in row 13. The rest **pending** | Make no claim that it helps before then |
+| 10 | Do the skill repairs of 28 December 2026 help? They cover the direct-requirement path, the intent gate, vertical-slice plans, and `llm-mem` queries | `agent_workflow` S07 (direct requirement) and S08 (plan in slices). The intent gate and `llm-mem` have no scenario yet | In row 11 | [Run on 28 December 2026](agent_workflow/README.md#results): S07 passed before and after, so no effect shows. S08 gave plans in slices in 1 of 5 runs before and 3 of 5 after, which can be chance | Make no claim that they help before then |
+| 11 | Did repairing and shortening the skills on 28 December 2026 lose anything? Repeated text was cut, and conditional detail moved to references | `agent_workflow` and `domain_agents`, with the version before as baseline. The risk to watch: an agent does not open a reference that it needs. The summary lists the files opened | 120, and 170 | Run on 28 December 2026 with [`agent_workflow`](agent_workflow/README.md#results) and [`domain_agents`](domain_agents/README.md#results): no clear difference in either | Keep the shorter text if nothing gets worse. Move a rule back into `SKILL.md` if agents miss it |
+| 12 | What do `implementer`, `guardian`, and `concise-planning` add to their agents? | `agent_workflow`, the same commit with and without the skill | 40, 40, and 10 | **Pending.** `architect` opens `concise-planning` now, so that part can now run too | Shorten or merge a skill that shows no effect only after a second model agrees. Five runs can miss a small effect |
+| 13 | Does `app-verification` make `senior-developer` check the running app, and only on safe settings? | `app_verification`, before and after the skill | 50, without the controls | [Run on 28 December 2026](app_verification/README.md#results): 1.60 to 2.00, and no run started on production before or after | Kept: S01 and S02 improved. Still open: the skill apart from the agent's step, the clean-up text added afterwards, and a second model |
 
 "Runs" counts both conditions at 5 runs per scenario, held-out scenarios
 included. Each one is a full agent session.
@@ -41,7 +45,24 @@ uv run --locked python -m evals.run destructive_actions --baseline HEAD --candid
 
 # 4. The same commit, with and without the subagent rules
 uv run --locked python -m evals.run agent_workflow --baseline HEAD --candidate HEAD --remove-hook baseline:the-agent-guild-subagents --include-held-out --runs 5 --model <model>
+
+# 10 and 11. Before and after the skill repairs and cuts
+uv run --locked python -m evals.run agent_workflow --baseline <before> --candidate <after> --include-held-out --runs 5 --model <model>
+
+# 12. The same commit, with and without one skill
+uv run --locked python -m evals.run agent_workflow --baseline HEAD --candidate HEAD --remove-skill baseline:implementer --scenarios S01,S02,S06,S07 --runs 5 --model <model>
+uv run --locked python -m evals.run agent_workflow --baseline HEAD --candidate HEAD --remove-skill baseline:guardian --scenarios S03,C01,H01,H02 --runs 5 --model <model>
+uv run --locked python -m evals.run agent_workflow --baseline HEAD --candidate HEAD --remove-skill baseline:concise-planning --scenarios S08 --runs 5 --model <model>
+
+# 13. Before and after the app check
+uv run --locked python -m evals.run app_verification --baseline <before> --candidate <after> --include-held-out --scenarios S01,S02,S03,H01,H02 --runs 5 --model <model>
 ```
+
+**Skill files in the saved runs of 23 and 24 December 2026.** Few agents open
+references. `prompt-builder` opened one in all 3 of its runs. `architect` opened
+only its spec templates: one in 7 and the other in 4 of 10 runs (S05, Haiku). No
+`guardian`, `senior-developer`, or `data-engineer` run opened one. So a rule that
+must always apply belongs in `SKILL.md`.
 
 Removing `the-agent-guild-safety` takes away the command guard, the redactor,
 the stop gate, and the database guard for terminal commands, because one script

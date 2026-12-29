@@ -5,8 +5,8 @@ user-invocable: false
 license: MIT
 compatibility: "VS Code"
 metadata:
-  version: "2.0.2"
-  updated: "28-December-2026"
+  version: "2.0.3"
+  updated: "29-December-2026"
   dependencies: []
 ---
 
@@ -15,7 +15,7 @@ metadata:
 **Profile paths:** `<copilot-home>` means `COPILOT_HOME` when set,
 otherwise `~/.copilot`. Resolve it to an absolute path in the active shell.
 
-> Version: 2.0.2 | Updated: 28-December-2026 | Architect: Karim Bhalwani
+> Version: 2.0.3 | Updated: 29-December-2026 | Architect: Karim Bhalwani
 
 ## Related Skills
 
@@ -23,7 +23,7 @@ This skill is a leaf standard: it loads no other skill. The skills below load it
 
 - `<copilot-home>/skills/architect/SKILL.md` - writes the acceptance criteria in `SPEC.md`
 - `<copilot-home>/skills/implementer/SKILL.md` - execution contract and verification selection for implementation agents
-- `<copilot-home>/skills/guardian/SKILL.md` - review gate that checks TDD evidence
+- `<copilot-home>/skills/guardian/SKILL.md` - review gate; its TDD Evidence Review section owns how Guardian checks this evidence
 
 ## When to Load This Skill
 
@@ -125,15 +125,6 @@ Behavior-preserving refactors use the baseline-and-replay procedure in the imple
 Implementation agents include a **TDD Evidence** section in the report they provide to Guardian using
 [tdd-evidence.md](./templates/tdd-evidence.md). It lists, per acceptance criterion: the test, the Red command and
 failure reason, the Green command and result, and the Blue checks.
-
-## Guardian Review
-
-Guardian:
-
-1. Confirms every `AC-*` in `SPEC.md` maps to at least one test, and reports unmapped criteria as High severity.
-2. Confirms TDD Evidence lists the full affected-suite command and result. If either is missing, marks it "not executed by Guardian" and asks the user or orchestrator to run it.
-3. Reviews test diffs for anti-gaming violations; any violation is High severity and blocks the gate.
-4. Spot-checks one Red claim by reading the diff.
 
 ## Definition of Done
 

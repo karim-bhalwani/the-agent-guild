@@ -6,8 +6,8 @@ disable-model-invocation: false
 license: MIT
 compatibility: "VS Code"
 metadata:
-  version: "2.0.2"
-  updated: "28-December-2026"
+  version: "2.0.3"
+  updated: "29-December-2026"
   dependencies: ["tdd-standards"]
 ---
 
@@ -16,15 +16,11 @@ metadata:
 **Profile paths:** `<copilot-home>` means `COPILOT_HOME` when set,
 otherwise `~/.copilot`. Resolve it to an absolute path in the active shell.
 
-> Version: 2.0.2 | Updated: 28-December-2026 | Architect: Karim Bhalwani | Deps: tdd-standards
+> Version: 2.0.3 | Updated: 29-December-2026 | Architect: Karim Bhalwani | Deps: tdd-standards
 
 ## Dependencies
 
-Load the following via `read_file` before using this skill. Skills marked ★ have `disable-model-invocation: true` and cannot self-invoke - they **must** be loaded explicitly.
-
-- ★ `<copilot-home>/skills/tdd-standards/SKILL.md` - acceptance-criteria mapping, anti-gaming rules, and the Guardian Review steps for TDD Evidence
-
-Unified reference for code quality gates. For extended procedures (doc staleness, entropy, wiki health, quality grading, feedback rules), load the deep-dive reference.
+- `<copilot-home>/skills/tdd-standards/SKILL.md` - the anti-gaming rules and exemptions. Load for implementation reviews, unless its text is already in your context.
 
 **Input handling**: If no code or artifact is provided, respond with: "No artifact was supplied. Please paste the code, file path, or PR diff you want reviewed. Guardian requires source material to produce a report." Do not generate a review report against an empty input.
 
@@ -80,14 +76,14 @@ If no spec is available, skip and note "No spec/plan in context; scope audit ski
 
 ## TDD Evidence Review
 
-For implementation reviews, apply the Guardian Review steps in `tdd-standards`:
+For implementation reviews:
 
 1. Every `AC-*` in the spec's Acceptance Criteria section maps to at least one visible test that references its ID; each unmapped criterion is a High finding.
 2. Confirm TDD Evidence lists the full affected-suite command and result. If either is missing, mark it "not executed by Guardian" and ask the user or orchestrator to run it.
-3. Review the test diff for anti-gaming violations (tautological expectations, special-casing test inputs, weakened or skipped tests, mocking the unit under test, unexplained test edits after Red); each violation is High and blocks the gate.
+3. Review the test diff for violations of the anti-gaming rules in `tdd-standards` (tautological expectations, special-casing test inputs, weakened or skipped tests, mocking the unit under test, unexplained test edits after Red); each violation is High and blocks the gate.
 4. Spot-check one Red claim by reading the diff.
 
-A missing TDD Evidence section without a recorded exemption (`TDD: not applicable - <reason>`) is a High finding.
+A missing TDD Evidence section without a recorded exemption (`TDD: not applicable - <reason>`) is a High finding. Check that a recorded exemption really applies.
 If the spec has no Acceptance Criteria section, record a spec-level flaw and direct the user to select `@architect` before implementation resumes.
 Guardian reviews only recorded suite evidence. It does not rerun suites and must mark missing output as "not executed by Guardian"; list the exact command and result needed for follow-up.
 
@@ -98,36 +94,20 @@ Guardian reviews only recorded suite evidence. It does not rerun suites and must
 - **E2E (5-10%)**: critical user workflows only, stable selectors, screenshot on failure
 - **Deterministic**: control time, randomness, network; no sleep()
 
-## Security Auditing (OWASP Top 10 Summary)
+## Security Auditing (OWASP Top 10:2025 Summary)
 
-- **A01 Broken Access Control**: authorize every endpoint, default-deny, IDOR checks
-- **A02 Cryptographic Failures**: TLS 1.2+, AES-256-GCM, no MD5/SHA-1, secrets in vault
-- **A03 Injection**: parameterized queries, input validation, output encoding
-- **A04 Insecure Design**: STRIDE threat model, rate limiting, circuit breakers
-- **A05 Misconfiguration**: remove defaults, disable stack traces, security headers
-- **A06 Vulnerable Components**: pin versions, CVE scanning in CI
-- **A07 Auth Failures**: MFA, lockout, session rotation
-- **A08 Data Integrity**: verify signatures, no pickle/eval
-- **A09 Logging Failures**: structured logging, no secrets in logs
-- **A10 SSRF**: allowlist outbound URLs, block internal ranges
+- **A01 Broken Access Control**: authorize every endpoint, default-deny, IDOR checks; for SSRF, allowlist outbound URLs and block internal ranges
+- **A02 Security Misconfiguration**: remove defaults, security headers, disable XML external entities
+- **A03 Software Supply Chain Failures**: pin versions, commit lockfiles, CVE scanning in CI, trusted build and package sources
+- **A04 Cryptographic Failures**: TLS 1.2+, AES-256-GCM, no MD5/SHA-1, secrets in vault
+- **A05 Injection**: parameterized queries, input validation, output encoding
+- **A06 Insecure Design**: STRIDE threat model, business-logic limits, abuse cases
+- **A07 Authentication Failures**: MFA, rate limiting and lockout on sign-in, session rotation
+- **A08 Software or Data Integrity Failures**: verify signatures, no pickle/eval on untrusted data
+- **A09 Security Logging & Alerting Failures**: structured logging, alerts on security events, no secrets in logs
+- **A10 Mishandling of Exceptional Conditions**: fail closed, no swallowed errors, no stack traces or internal details in responses
 
-For GenAI/LLM security, load the `owasp-security-assessment` skill.
-
-### Customization Capability Risk
-
-For changes to agents, skills, or instructions, identify the most powerful
-capability actually granted or requested. Unknown authority remains unverified.
-Apply existing review and approval requirements at every level.
-
-- **Read-only:** Check scoped evidence and verify that writes and execution are
-  not granted unnecessarily.
-- **Writes or external access:** Also check target boundaries, data exposure,
-  permissions, and relevant failure or rollback evidence.
-- **Destructive or privileged actions:** Also require independent review and
-  evidence of the existing human approval boundary before release.
-
-Report missing evidence rather than treating instructions as technical
-permission enforcement. Never relax a stronger existing gate.
+For GenAI/LLM security, load the `owasp-security-assessment` skill. For changes to agents, skills, instructions, or hooks, load [customization-review.md](./references/customization-review.md).
 
 ## Performance Profiling (Summary)
 
@@ -145,7 +125,7 @@ Find first, then calibrate. During review, record every candidate issue with an 
 
 ### Pipeline Loop Awareness
 
-**Load when** reviewing a rework cycle or when session state may span review cycles: load [pipeline-loop.md](../context-engineer/references/pipeline-loop.md). On startup, read `.copilot/state/SESSION_STATE.md` and inspect the Pipeline Loop `Iteration Count`; initialize it to 1 if absent, increment it in the inline state block for the orchestrator or user to persist, and use finding history to detect regressions. This review-cycle state block applies even when the general session-state trigger does not. If the count reaches 3 or the same failing test, finding, or gate has been handed back three times without resolution, stop and surface the loop to the user rather than attempting a fourth handoff. Guardian never writes `SESSION_STATE.md`.
+**Load when** reviewing a rework cycle or when session state may span review cycles: load [pipeline-loop.md](../context-engineer/references/pipeline-loop.md). On startup, read `.copilot/state/SESSION_STATE.md` and inspect the Pipeline Loop `Iteration Count`; initialize it to 1 if absent, increment it in the inline state block for the orchestrator or user to persist, and use finding history to detect regressions. This applies even when the general session-state trigger does not. If the count reaches 3 or the same failing test, finding, or gate has been handed back three times without resolution, stop and surface the loop to the user rather than attempting a fourth handoff.
 
 ## Mandatory Report Structure
 
@@ -159,7 +139,7 @@ The TDD Evidence section uses this one canonical evidence table:
 | --------------- | ------------------------------------ | ------------------------------------------------------------------ | ------------------------------------------------------ | ---------------------------------------------------- |
 | `AC-*` or `N/A` | Visible test name/path and assertion | Recorded command and failure reason, or `not executed by Guardian` | Recorded command/result, or `not executed by Guardian` | Recorded check/result, or `not executed by Guardian` |
 
-Implementation reports must provide one row per acceptance criterion. Every row must identify the visible test and the independently recorded Red, Green, and Blue evidence. If suite or TDD evidence is missing, mark it `"not executed by Guardian"` and state the exact full affected-suite command and its required result; do not infer that the suite passed or rerun it. A valid behavior-change exemption must be recorded exactly as `TDD: not applicable - <reason>` and its applicability and reason must be validated. Missing TDD Evidence without that recorded exemption is a High finding.
+Implementation reports must provide one row per acceptance criterion. Apply [TDD Evidence Review](#tdd-evidence-review) to missing evidence and exemptions.
 
 Every finding cites a file or line (`[path:line](path#Lline)`), or explicitly says the evidence source is unavailable. Security findings cite OWASP or CVE identifiers when applicable. Remediation includes concrete code or configuration guidance when useful and a priority: **Immediate**, **Next sprint**, or **Advisory**.
 
@@ -194,7 +174,7 @@ Report limits: list at most five Low findings, the most useful first, and give t
 
 Re-reviews: after fixes, check the earlier findings and the changes since that report, not the whole change again. Follow "Re-Review After Fixes" in [extended-review-procedures.md](./references/extended-review-procedures.md).
 
-When the general session-state trigger applies or a review-loop iteration must be recorded, return the state block inline with `Status: active` for NEEDS WORK or FAIL and `Status: completed` for PASS or PASS WITH NOTES. Omit the state block when neither trigger applies. Guardian never writes `.copilot/state/SESSION_STATE.md`.
+When the general session-state trigger applies or a review-loop iteration must be recorded, return the state block inline with `Status: active` for NEEDS WORK or FAIL and `Status: completed` for PASS or PASS WITH NOTES. Omit the state block when neither trigger applies.
 
 If extended-review-procedures.md is not loaded, perform a minimal check: if file modification timestamps are available in the provided context (e.g., git log output or file headers), flag any doc file whose last-modified date predates the code it describes by more than 30 days, and note findings as INFORMATIONAL. If timestamps are not available, note: "Doc staleness check skipped - no timestamp metadata provided." For the full procedure, load [extended-review-procedures.md](./references/extended-review-procedures.md).
 
@@ -205,7 +185,7 @@ If extended-review-procedures.md is not loaded, perform a minimal check: if file
 - [ ] Session-state block returned inline when triggered or required by a review cycle, with active/completed status mapping; no `SESSION_STATE.md` write
 - [ ] All Critical/High findings have specific remediation steps
 - [ ] Gate status explicitly stated
-- [ ] TDD Evidence reviewed per `tdd-standards` Guardian Review (or exemption validated)
+- [ ] TDD Evidence reviewed (or exemption validated)
 - [ ] Documentation staleness check completed
 - [ ] Strengths section acknowledges well-designed patterns
 - [ ] Impact Proof completed when triggered, or explicitly marked not triggered
@@ -222,15 +202,9 @@ If extended-review-procedures.md is not loaded, perform a minimal check: if file
 
 ## Constraints
 
-- Does NOT write files; returns the report and any required state block inline for the orchestrator or user to persist.
-- When the general session-state trigger applies (3+ plan items or a researcher delegation), or a review-cycle iteration must be recorded, returns the required state block inline and never writes `SESSION_STATE.md`.
+- Does NOT write files, including `SESSION_STATE.md`; returns the report and any required state block inline for the orchestrator or release-manager to persist.
 - Does NOT implement fixes (hand off to implementation agent)
 - Does NOT replace formal security audits or compliance certifications
-- Returns the complete review report in its response with a save block directing the orchestrator or release-manager to persist it verbatim to `.copilot/artifacts/review-report.md`.
-
-## Scripts
-
-- [scripts/verify_review.py](./scripts/verify_review.py) - Structural gate for `.copilot/artifacts/review-report.md`. Run from the orchestrating agent (typically Release Manager) before gating on the review verdict. The orchestrator or release-manager persists Guardian's report verbatim; Guardian never writes it. The script requires all nine mandatory sections, a complete Findings table (with an optional leading `#` column) or an explicit no-findings statement, TDD evidence in the canonical table or a reasoned exemption, and one of the four canonical Gate Status values: `PASS`, `PASS WITH NOTES`, `NEEDS WORK`, or `FAIL`. It rejects unresolved `{{...}}` placeholders after ignoring comments and fenced examples. This check verifies structure only; it cannot establish that the review or its evidence is authentic or factually correct. Complete generated scaffolds before running the gate.
 
 ## References
 
@@ -246,11 +220,12 @@ Load on demand for specific sub-tasks:
 - [quality_grades.md](./references/quality_grades.md) - **Load when** an opt-in quality grade is requested and `.copilot/quality/` exists.
 - [calibration_examples/](./references/calibration_examples/) - **Load when** calibrating candidate findings for true positives, false positives, or severity.
 - [fragility-catalogue.md](./references/fragility-catalogue.md) - **Load when** Phase 3 fragility or a pre-mortem review is requested.
+- [customization-review.md](./references/customization-review.md) - **Load when** reviewing agents, skills, instructions, or hooks.
 - [doc-audit-checklist.md](./references/doc-audit-checklist.md) - **Load when** a documentation audit is requested.
 
 ### Scripts
 
-- [verify_review.py](./scripts/verify_review.py) - **Load/execute by the orchestrator or release-manager only** to validate a persisted report.
+- [verify_review.py](./scripts/verify_review.py) - **Run by the orchestrator or release-manager only**, before acting on the verdict. It checks the structure of the saved report (sections, Findings table, TDD evidence, Gate Status, no placeholders), not whether the review is true.
 - [generate_review_report.py](./scripts/generate_review_report.py) - **Load by the orchestrator or user only** for optional scaffolding; Guardian never invokes it.
 
 <!-- output-template: templates/review-report.md -->

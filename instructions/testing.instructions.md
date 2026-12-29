@@ -2,8 +2,8 @@
 name: "Testing Standards"
 description: "Red/Green/Blue test discipline and framework idioms for pytest, Pester 5, Vitest and node:test. Use when writing, editing or running tests."
 applyTo: "**/test_*.py, **/*_test.py, **/conftest.py, **/tests/**/*.py, **/*.Tests.ps1, **/*.test.ts, **/*.test.tsx, **/*.test.js, **/*.test.jsx, **/*.spec.ts, **/*.spec.tsx, **/*.spec.js, **/*.spec.jsx"
-version: "2.0.2"
-updated: "28-December-2026"
+version: "2.0.3"
+updated: "29-December-2026"
 ---
 
 # Testing Standards

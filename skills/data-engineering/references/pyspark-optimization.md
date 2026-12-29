@@ -83,6 +83,41 @@ result = salted_left.join(exploded_right, on="salted_key", how="inner")
 )
 ```
 
+## Delta Write Patterns
+
+```python
+# MERGE for CDC / upsert
+(
+    delta_table.alias("target")
+    .merge(source_df.alias("source"), "target.id = source.id")
+    .whenMatchedUpdateAll()
+    .whenNotMatchedInsertAll()
+    .execute()
+)
+
+# replaceWhere for idempotent partition refresh
+(
+    df.write.format("delta")
+    .mode("overwrite")
+    .option("replaceWhere", "event_date = '2026-02-20'")
+    .save(target_path)
+)
+```
+
+### Bronze to Silver
+
+```python
+from delta.tables import DeltaTable
+
+target = DeltaTable.forPath(spark, silver_path)
+target.alias("t").merge(
+    bronze_df.alias("s"),
+    "t.business_key = s.business_key"
+).whenMatchedUpdateAll(
+    condition="s._ingested_at > t._ingested_at"
+).whenNotMatchedInsertAll().execute()
+```
+
 ## Memory & Serialization
 
 - Prefer `StructType` schemas over `inferSchema`

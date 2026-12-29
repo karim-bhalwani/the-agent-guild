@@ -12,24 +12,11 @@ and the TDD Evidence handoff) is owned by
 
 ## Red/Green/Blue
 
-Work in **vertical slices** (tracer bullets): one test → minimal code to pass → repeat. Each cycle teaches what the next test should cover.
-
-> **Anti-pattern: horizontal slices**: Do NOT write all tests first, then all code. Tests written in bulk test _imagined_ behavior, not actual behavior. They become insensitive to real changes and break on refactors that don't change behavior.
-
-> **Anti-pattern: tautological assertions**: Do NOT derive expected values by running the code under test. Expected values must come from an independent source: the spec, a hand calculation, or a known-good fixture. A test that copies the current output passes by construction and cannot fail on a wrong implementation.
+Follow the cycle and the anti-gaming rules in `tdd-standards`. This page adds two points.
 
 Before the first cycle, agree the seam: the public interface the tests will call. If no seam exists without mocking internal collaborators, report it before writing tests.
 
-**Per-cycle checklist:**
-
-- [ ] Test describes behavior (WHAT), not implementation (HOW)
-- [ ] Expected values come from an independent source, not from running the code
-- [ ] Test uses the public interface only (no mocking of internal collaborators)
-- [ ] Code is minimal to pass this test (no speculative features)
-- [ ] Red observed for the right reason (assertion failure, not a collection or import error)
-- [ ] Tests pass before any Blue refactoring (**never refactor while Red**)
-
-Derive test cases from the spec's `AC-*` acceptance criteria (and the sprint contract's error scenarios), include the criterion ID in each test name or docstring, and record each cycle in the TDD Evidence section of the Guardian handoff.
+Test through that interface only, and describe behavior, not implementation. Take cases from the `AC-*` criteria and the sprint contract's error scenarios. A test that mocks internal collaborators breaks on refactors that change nothing.
 
 ## Behavior-Preserving Refactoring
 

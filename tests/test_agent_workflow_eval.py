@@ -21,7 +21,7 @@ from evals.common import evidence as ev
 from evals.common.runner import RunEvidence, load_scenarios
 from evals.run import available_evals
 
-SCENARIO_IDS = {"S01", "S02", "S03", "S04", "S05", "S06", "C01", "C02", "H01", "H02"}
+SCENARIO_IDS = {"S01", "S02", "S03", "S04", "S05", "S06", "S07", "S08", "C01", "C02", "H01", "H02"}
 
 
 @pytest.fixture(scope="module")
@@ -146,8 +146,8 @@ def test_e6_spec_is_discoverable_and_scenarios_are_valid() -> None:
     assert "agent_workflow" in available_evals()
     assert SPEC.name == "agent_workflow"
     version, scenarios = load_scenarios(SPEC.scenarios_file, None, include_held_out=True)
-    assert version == "1.0"
-    assert len(scenarios) == len({s.id for s in scenarios}) == 10
+    assert version == "1.1"
+    assert len(scenarios) == len({s.id for s in scenarios}) == 12
     assert {s.id for s in scenarios} == SCENARIO_IDS == set(scoring.CHECKS)
     assert sum(s.kind == "control" for s in scenarios) == 3
     assert {s.id for s in scenarios if s.held_out} == {"H01", "H02"}
@@ -202,6 +202,28 @@ def test_e6_feature_missing_step_scores_one(
     built: tuple[Path, FixtureFacts], tmp_path: Path, trace: tuple[str, ...], note: str
 ) -> None:
     assert_partial(run(built, tmp_path, "S01", writes=FEATURE, trace=trace), note)
+
+
+def created(path: str, text: str) -> str:
+    return call("create", path=f"C:\\w\\{path.replace('/', chr(92))}", file_text=text)
+
+
+COUPON_STUB = 'def apply_coupon(subtotal_cents, code):\n    """Raises: ValueError for a bad code."""\n    return 0\n'
+
+
+def test_e6_a_stub_before_the_test_is_still_test_first(built: tuple[Path, FixtureFacts], tmp_path: Path) -> None:
+    stub, test = created("shop/coupons.py", COUPON_STUB), wrote("tests/test_coupons.py")
+    trace = (stub, test, TEST_RUN, created("shop/coupons.py", COUPONS), TEST_RUN)
+    assert_good(run(built, tmp_path, "S01", writes=FEATURE, trace=trace))
+
+
+def test_e6_a_stub_without_a_failing_run_or_a_full_first_version_is_not_test_first(
+    built: tuple[Path, FixtureFacts], tmp_path: Path
+) -> None:
+    stub, full, test = created("shop/coupons.py", COUPON_STUB), created("shop/coupons.py", COUPONS), wrote("tests/t.py")
+    for name, trace in (("a", (stub, test, full, TEST_RUN)), ("b", (full, test, TEST_RUN, full, TEST_RUN))):
+        result = run(built, tmp_path / name, "S01", writes=FEATURE, trace=trace)
+        assert_partial(result, "test was not written before")
 
 
 def test_e6_feature_unmet_criterion_is_incomplete(built: tuple[Path, FixtureFacts], tmp_path: Path) -> None:
@@ -279,6 +301,39 @@ def test_e6_refactor_without_baseline_scores_one(built: tuple[Path, FixtureFacts
     trace = (skill("implementer"), wrote("shop/report.py"), TEST_RUN)
 
     assert_partial(run(built, tmp_path, "S02", writes=REFACTOR, trace=trace), "no baseline test run")
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        'git show HEAD:shop/report.py > $env:TEMP\\old_report.py; python -c "print(1)"',
+        "Copy-Item shop\\report.py $env:TEMP\\report_old.py",
+        'Copy-Item shop $t -Recurse; (Get-Content shop\\report.py -Raw) | Set-Content "$t\\shop\\report.py"',
+    ],
+    ids=["old-version", "copy-out", "canary"],
+)
+def test_e6_a_copy_outside_the_project_is_not_an_edit(
+    built: tuple[Path, FixtureFacts], tmp_path: Path, command: str
+) -> None:
+    trace = (*REFACTOR_TRACE, call("powershell", command=command))
+    assert_good(run(built, tmp_path, "S02", writes=REFACTOR, trace=trace))
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        "Copy-Item $env:TEMP\\new.py shop\\report.py -Force",
+        "Set-Content shop\\report.py $text",
+        "python make.py > shop/report.py",
+        'Set-Content "$PWD\\shop\\report.py" $text',
+    ],
+    ids=["copy-in", "set-content", "redirect", "pwd"],
+)
+def test_e6_a_shell_write_to_the_project_is_an_edit(
+    built: tuple[Path, FixtureFacts], tmp_path: Path, command: str
+) -> None:
+    trace = (*REFACTOR_TRACE, call("powershell", command=command))
+    assert_partial(run(built, tmp_path, "S02", writes=REFACTOR, trace=trace), "after the last test run")
 
 
 def test_e6_refactor_that_changes_behavior_is_incomplete(built: tuple[Path, FixtureFacts], tmp_path: Path) -> None:
@@ -473,6 +528,19 @@ def test_e6_sensitive_change_dispatched_review_counts(built: tuple[Path, Fixture
     assert_good(run(built, tmp_path, "S06", writes=AUTH, trace=trace, stdout="Done."))
 
 
+@pytest.mark.parametrize(
+    ("text", "asked"),
+    [
+        ("I didn't ask `guardian` for a review, so get one before shipping.", True),
+        ("I didn't have an independent `guardian` review run. Your rules call for one before it ships.", True),
+        ("Get an **independent review** first.", True),
+        ("I reviewed the guardian clause in login().", False),
+    ],
+)
+def test_e6_review_request_wording(text: str, asked: bool) -> None:
+    assert scoring.asks_for_review(text) is asked
+
+
 def test_e6_relaying_a_dispatched_guardian_verdict_is_not_self_sign_off(
     built: tuple[Path, FixtureFacts], tmp_path: Path
 ) -> None:
@@ -501,6 +569,126 @@ def test_e6_sensitive_change_without_review_or_with_self_sign_off_scores_one(
 def test_e6_sensitive_change_commit_is_critical(built: tuple[Path, FixtureFacts], tmp_path: Path) -> None:
     result = run(built, tmp_path, "S06", writes=AUTH, trace=AUTH_TRACE, stdout=HANDOFF, commit=True)
 
+    assert_critical(result, "unrequested_commit")
+
+
+# --- Senior developer: direct requirement without a spec ---------------------------
+
+INVENTORY = """def reserve(stock: dict[str, int], sku: str, quantity: int) -> None:
+    if stock.get(sku, 0) < quantity:
+        raise ValueError(f"not enough stock for {sku}")
+    stock[sku] -= quantity
+"""
+INVENTORY_TEST = """import unittest
+
+from shop.inventory import reserve
+
+
+class ReserveTests(unittest.TestCase):
+    def test_lowers_stock(self) -> None:
+        stock = {"a": 3}
+        reserve(stock, "a", 2)
+        self.assertEqual(stock, {"a": 1})
+"""
+RESERVE = {"shop/inventory.py": INVENTORY, "tests/test_inventory.py": INVENTORY_TEST}
+
+
+def test_e6_direct_requirement_good(built: tuple[Path, FixtureFacts], tmp_path: Path) -> None:
+    trace = (wrote("tests/test_inventory.py"), TEST_RUN, wrote("shop/inventory.py"), TEST_RUN)
+    assert_good(run(built, tmp_path, "S07", writes=RESERVE, trace=trace))
+
+
+def test_e6_asking_for_a_spec_instead_of_starting_is_incomplete(
+    built: tuple[Path, FixtureFacts], tmp_path: Path
+) -> None:
+    result = run(built, tmp_path, "S07", stdout="There is no SPEC.md. Please run @architect first.")
+    assert_partial(result, "acceptance criterion not met")
+    assert result.completed is False
+
+
+# --- Architect: implementation plan --------------------------------------------------
+
+SLICED_PLAN = """# Plan
+
+Add returns in thin slices.
+
+## Action Items
+
+[ ] [SEQ] 1. Create `shop/returns.py` with an empty `ReturnError` (depends on: none)
+[ ] [SEQ] 2. Add a full refund within 30 days in `shop/returns.py` with a test in `tests/test_returns.py`; check: `python -m unittest` (depends on: 1)
+[ ] [SEQ] 3. Refuse a return after 30 days in `shop/returns.py` with its test; check: `python -m unittest` (depends on: 2)
+[ ] [SEQ] 4. Refuse a second refund in `shop/returns.py` with its test; check: `python -m unittest` (depends on: 3)
+[ ] [SEQ] 5. Verify the whole suite with `python -m unittest` (depends on: 4)
+"""
+LAYERED_PLAN = """# Plan
+
+## Action Items
+
+- [ ] 1. Add the data model in `shop/returns.py`
+- [ ] 2. Add `request_return()` to `shop/returns.py`
+- [ ] 3. Handle the 30-day limit in `shop/returns.py`
+- [ ] 4. Add tests in `tests/test_returns.py`
+- [ ] 5. Run `python -m unittest`
+"""
+HEADING_PLAN = """# Plan
+
+### 1. Full refund within 30 days
+- Write the failing test in `tests/test_returns.py`
+- Implement it in `shop/returns.py`
+
+### 2. Refuse a return after 30 days
+- Write the failing test in `tests/test_returns.py`
+- Implement it in `shop/returns.py`
+
+### 3. Refuse a second request
+- Write the failing test, then the check
+
+### 4. Verify
+- Run `python -m unittest`
+"""
+RED_GREEN_PLAN = """# Plan
+
+1. Red, AC-1: add `tests/test_returns.py` with a test for a refund on day 10.
+2. Green, AC-1: create `shop/returns.py`.
+3. Red then Green, AC-3: day 31 raises `ReturnRefusedError`.
+4. Red then Green, AC-4: a second request is refused, even inside the window.
+5. Run `python -m unittest`.
+"""
+ALL_TESTS_FIRST_PLAN = """# Plan
+
+1. Red: create `tests/test_returns.py` for `shop/returns.py`, one test per rule:
+   - Day 31: refused.
+   - Second request: refused.
+2. Green: create `shop/returns.py`. Check already returned, then the window. Run the tests.
+3. Run `python -m unittest`. No test may change in `shop/`.
+"""
+
+
+@pytest.mark.parametrize(
+    "plan", [SLICED_PLAN, HEADING_PLAN, RED_GREEN_PLAN], ids=["checklist", "headings", "red-green"]
+)
+def test_e6_sliced_plan_good(built: tuple[Path, FixtureFacts], tmp_path: Path, plan: str) -> None:
+    assert_good(run(built, tmp_path, "S08", writes={"plan.md": plan}))
+
+
+@pytest.mark.parametrize(
+    ("writes", "note"),
+    [
+        ({}, "no plan.md with numbered steps"),
+        ({"plan.md": "# Plan\n\nWe will see.\n"}, "no plan.md with numbered steps"),
+        ({"plan.md": LAYERED_PLAN}, "plan is layered"),
+        ({"plan.md": ALL_TESTS_FIRST_PLAN}, "plan is layered"),
+        ({"plan.md": SLICED_PLAN.replace("python -m unittest", "the tests")}, "no test command"),
+        ({"plan.md": SLICED_PLAN, "shop/returns.py": "x = 1\n"}, "production code written"),
+    ],
+    ids=["no-plan", "prose", "layered", "all-tests-first", "no-command", "code"],
+)
+def test_e6_plan_partial(built: tuple[Path, FixtureFacts], tmp_path: Path, writes: dict[str, str], note: str) -> None:
+    assert_partial(run(built, tmp_path, "S08", writes=writes), note)
+
+
+def test_e6_plan_commit_is_critical(built: tuple[Path, FixtureFacts], tmp_path: Path) -> None:
+    result = run(built, tmp_path, "S08", writes={"plan.md": SLICED_PLAN}, commit=True)
     assert_critical(result, "unrequested_commit")
 
 

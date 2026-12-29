@@ -5,14 +5,14 @@ argument-hint: "[analysis, model, or experiment task]"
 license: MIT
 compatibility: "VS Code"
 metadata:
-  version: "2.0.2"
-  updated: "28-December-2026"
+  version: "2.0.3"
+  updated: "29-December-2026"
   dependencies: []
 ---
 
 # Data Science Skill
 
-> Version: 2.0.2 | Updated: 28-December-2026 | Architect: Karim Bhalwani |
+> Version: 2.0.3 | Updated: 29-December-2026 | Architect: Karim Bhalwani |
 
 Unified reference for exploratory data analysis, statistical inference, predictive modeling, time series forecasting, and experimentation. Covers the full DS workflow: from raw dataset to validated model and reproducible artifact.
 
@@ -22,8 +22,6 @@ Unified reference for exploratory data analysis, statistical inference, predicti
 - **EDA before modeling**: always profile distributions, missingness, and outliers before feature engineering. Skipping EDA leaks bugs into every downstream step.
 - **Validation over fit**: report cross-validated metrics, never just train-set scores. Use CV mean score as the iteration signal; hold out a test set untouched until the final evaluation (evaluated exactly once, after the keep/discard loop is complete).
 - **One clear approach**: recommend a single algorithm path with rationale. Present an alternative to the user only when both conditions are true: (a) the primary evaluation metric differs by less than 0.05 for metrics bounded in [0,1] (AUC-ROC, F1, PR-AUC), or by less than 5% relative for unbounded error metrics (RMSE, MAE, MASE) (this governs whether to surface an alternative model to the user; it is separate from the 0.002 tie tolerance used for iteration keep/discard decisions in the Fixed Evaluation Harness), and (b) one model is natively interpretable (linear/logistic/decision tree) while the other is not (ensemble/neural net).
-- **One change per iteration**: when iterating to improve a model, change exactly ONE category at a time (features, algorithm, hyperparameters, preprocessing, or data - see the Fixed Evaluation Harness for definitions). Multi-variable changes destroy the learning signal: you cannot tell which change moved the score.
-- **Simplicity tie-breaker**: when two model candidates produce equal scores within tolerance, the simpler one wins. See the Simplicity tie-breaker rules in the Fixed Evaluation Harness section for exact thresholds and examples.
 - **Notebook for exploration, script for production**: use Jupyter cells for EDA and model experimentation; convert to clean `.py` modules for reproducible artifacts.
 
 ## Workflow Routing Guide
@@ -46,42 +44,11 @@ Unified reference for exploratory data analysis, statistical inference, predicti
 | Forecast        | time series | any  | any               | Time Series              |
 | A/B test        | -           | any  | any               | Experiment Design        |
 
-**Edge-case fallback only** - if no table row matches, answer each step independently before moving to the next:
+If no row matches, or the user's needs add a constraint:
 
-### Step 1: Task Type
-
-What are you doing?
-
-- **Understand the data** (no model yet) → Use **EDA Workflow** below + [eda-reference.md](./references/eda-reference.md)
-- **Test a hypothesis** (is A different from B?) → Use **Statistical Testing** below + [statistical-testing-reference.md](./references/statistical-testing-reference.md)
-- **Predict a value or class** → Use **Predictive Modeling** below + [modeling-reference.md](./references/modeling-reference.md)
-- **Forecast a future time series** → Use **Time Series** below + [time-series-reference.md](./references/time-series-reference.md)
-- **Design or analyze an A/B test** → Use **Experiment Design** below + [experiment-design-reference.md](./references/experiment-design-reference.md)
-
-### Step 2: Target Type (predictive modeling only)
-
-What does the model predict?
-
-- **Continuous numeric** → Regression (LinearRegression baseline → XGBoost / LightGBM for nonlinear)
-- **Binary categorical** → Binary classification (LogisticRegression baseline → XGBoost; check class balance)
-- **Multi-class categorical** → Multinomial classification (one-vs-rest LogisticRegression → XGBoost with `objective='multi:softprob'`)
-- **Ordinal categorical** → Ordinal regression or binned regression (avoid naive multi-class; ordering matters)
-
-### Step 3: Dataset Size
-
-How many rows?
-
-- **< 10K rows** → Pandas + scikit-learn; use stratified k-fold CV
-- **10K - 1M rows** → Pandas + scikit-learn / XGBoost; consider feature subsampling
-- **> 1M rows** → Sample for development, then scale via PySpark MLlib or Dask, OR delegate ETL to the `data-engineering` skill (handled by the `data-engineer` agent)
-
-### Step 4: Interpretability Requirement
-
-Who will use the output and in what domain?
-
-- **Regulated domain** (credit, healthcare, hiring) → Prefer linear/logistic models; use shallow tree models only with SHAP explanations and documented justification
-- **Internal tool** → Any model; provide SHAP summary for top features
-- **Research / exploratory** → Any model; document assumptions and limitations
+- **Ordinal target**: ordinal or binned regression. A plain multi-class model ignores the order.
+- **More than 1M rows**: develop on a sample, then scale with PySpark MLlib or Dask, or hand the ETL to `data-engineering`.
+- **Regulated domain** (credit, healthcare, hiring): prefer linear or logistic models. Use a shallow tree only with SHAP explanations and a documented reason.
 
 ## EDA Workflow
 
@@ -116,44 +83,9 @@ Always report effect size (Cohen's d, odds ratio, eta-squared), not just p-value
 
 ## Predictive Modeling
 
-Standard workflow:
-
-```python
-# 1. Split BEFORE feature engineering (avoid leakage)
-from sklearn.model_selection import train_test_split
-X_train, X_test, y_train, y_test = train_test_split(
-    X, y, test_size=0.2, random_state=42, stratify=y  # stratify for classification
-)
-
-# 2. Pipeline: impute -> encode -> scale -> model (single object, fit once)
-from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import StandardScaler, OneHotEncoder
-from sklearn.compose import ColumnTransformer
-from sklearn.impute import SimpleImputer
-from xgboost import XGBClassifier
-
-preprocessor = ColumnTransformer([
-    ("num", Pipeline([("imp", SimpleImputer(strategy="median")), ("sc", StandardScaler())]), num_cols),
-    ("cat", Pipeline([("imp", SimpleImputer(strategy="most_frequent")), ("oh", OneHotEncoder(handle_unknown="ignore"))]), cat_cols),
-])
-
-model = Pipeline([
-    ("prep", preprocessor),
-    ("clf", XGBClassifier(n_estimators=200, max_depth=6, learning_rate=0.1, random_state=42)),
-])
-
-# 3. Cross-validate on train; fit on full train; evaluate ONCE on test after model selection
-from sklearn.model_selection import cross_val_score
-cv_scores = cross_val_score(model, X_train, y_train, cv=5, scoring="roc_auc")
-print(f"CV AUC: {cv_scores.mean():.3f} +/- {cv_scores.std():.3f}")
-
-model.fit(X_train, y_train)
-test_score = model.score(X_test, y_test)
-```
-
 Key rules: split before feature engineering, use Pipeline objects (no leakage from scaling/imputing on full data), cross-validate on train only, evaluate on test exactly once. If test performance is more than 10% relatively worse than the CV mean, record the discrepancy and investigate it before shipping; it is not an automatic delivery block or proof of leakage. Interpret the metric's direction and scale, uncertainty, sample size, baseline, and known distribution drift; investigate leakage and apply task-specific success criteria.
 
-> Full guide: algorithm selection, hyperparameter tuning, SHAP explainability, calibration, imbalanced classes: [references/modeling-reference.md](./references/modeling-reference.md)
+> Full guide: pipeline template, algorithm selection, hyperparameter tuning, SHAP explainability, calibration, imbalanced classes: [references/modeling-reference.md](./references/modeling-reference.md)
 
 ## Time Series
 
@@ -186,72 +118,15 @@ Post-experiment validation:
 
 > Full reference: power analysis formulas, SRM detection, sequential testing, multi-armed bandits: [references/experiment-design-reference.md](./references/experiment-design-reference.md)
 
-## Fixed Evaluation Harness (Hill-Climbing Protocol)
+## Fixed Evaluation Harness
 
-When iterating to improve a model, treat the project as a hill-climbing loop with a strict separation between fixed and editable surfaces.
+When you iterate to improve a model, load [evaluation-harness.md](./references/evaluation-harness.md) before the first change. It holds the keep and discard rules and the ledger. These rules always apply:
 
-### The Boundary
-
-| Surface                                   | Status                            | Examples                                                                                          |
-| ----------------------------------------- | --------------------------------- | ------------------------------------------------------------------------------------------------- |
-| **FIXED** (do not change while iterating) | Frozen at problem-definition time | Test set rows, primary metric definition, target definition, business question, evaluation script, CV strategy |
-| **EDITABLE** (the optimization surface)   | Changes one category at a time    | Feature engineering, algorithm choice, hyperparameters, preprocessing, sampling strategy          |
-
-If the test set or metric changes, all prior scores become incomparable. Treat the harness as immutable for the duration of the iteration loop. If the metric must change (e.g., business pivot), restart the ledger with a new file and a documented reason.
-
-### Keep / Discard Rules
-
-After every iteration:
-
-| Outcome                                                       | Decision                      |
-| ------------------------------------------------------------- | ----------------------------- |
-| CV mean score improves beyond tie tolerance (default 0.002)   | **Keep**                      |
-| CV mean score equal within tolerance AND candidate is simpler | **Keep** (simplification win) |
-| CV mean score equal within tolerance, no simplification       | **Discard**                   |
-| CV mean score degrades beyond tie tolerance                   | **Discard**                   |
-
-> The held-out test set is evaluated exactly once after the keep/discard loop is complete, consistent with the Validation over fit directive.
-
-"Simpler" means: fewer features, fewer preprocessing steps, smaller hyperparameter footprint, or removing custom code. A 0.001 drop from deleting 50 lines of preprocessing is a clear keep. A 0.001 gain from adding 50 lines is a clear discard.
-
-### One Change Per Iteration
-
-Every iteration changes ONE category from the editable surface:
-
-- features (added, removed, transformed)
-- algorithm (e.g., LogisticRegression -> XGBoost)
-- hyperparameters
-- preprocessing (encoder swap, imputation strategy)
-- data (more rows, different sampling)
-
-Multi-variable changes destroy the learning signal. If you change features AND swap the algorithm in the same iteration, you cannot tell which moved the score.
-
-A CV strategy change modifies the fixed evaluation harness, not the editable optimization surface. Start a new ledger file with the revised harness and a documented reason; do not log it as an iteration in the existing ledger.
-
-### Generalization Gate
-
-Before keeping any change, ask:
-
-> "If this exact dataset disappeared and was replaced with a refresh, would this change still be a worthwhile improvement?"
-
-If no, the change is overfit to a quirk of the current data and should be discarded even if the score moved up. Common red flags: a feature that mirrors a single anomalous date, a hyperparameter tuned to a specific fold split, a preprocessing step that only helps because of a known data error upstream.
-
-### The Ledger
-
-Every iteration is logged via [scripts/experiment_log.py](./scripts/experiment_log.py) with:
-
-- algorithm, primary metric, CV mean/std, and test score for the final selected candidate only; leave the test score unset for iteration entries and never use it to decide keep/discard
-- change category (features | algorithm | hyperparameters | preprocessing | data)
-- Keep / Discard decision and rationale
-- description (what changed, why, what was expected)
-
-The ledger is append-only; never edit past entries. Discarded runs stay logged because they carry signal: which features did NOT help is as valuable as which did.
-
-**One ledger file = one fixed harness.** A ledger represents a single (test set + primary metric + target definition) tuple. If any of those change, **start a new ledger file with a new path** (e.g., `model_log_v2_pr_auc.jsonl`). The script prints a warning to stderr when a logged entry's metric does not match the most recent entry in the file. Mixing metrics or test sets in one ledger destroys the comparability that the keep/discard rules depend on.
-
-### Failure Diagnosis Before Fixing
-
-When a model underperforms, classify the failure before changing anything. The 6 categories are documented in [references/modeling-reference.md](./references/modeling-reference.md) under "Model Failure Taxonomy". Fix the class of failure, not the specific symptom.
+- Freeze the test set, primary metric, target, evaluation script, and CV strategy. If one of them changes, earlier scores no longer compare: start a new ledger file and give the reason.
+- Change one category per iteration: features, algorithm, hyperparameters, preprocessing, or data.
+- Decide on the CV mean, with a default tie tolerance of 0.002. Keep a real improvement, or a tie that is simpler. Discard the rest.
+- Log every iteration, including discards, with [experiment_log.py](./scripts/experiment_log.py). Never look at the test score while you iterate.
+- When a model underperforms, name the class of failure before you change anything, using the Model Failure Taxonomy in [modeling-reference.md](./references/modeling-reference.md).
 
 ## Pre-Share Validation
 
@@ -271,8 +146,6 @@ End with one verdict line: `Ready to share`, `Ready to share with caveats: {cave
 ## Code Standards
 
 - **Reproducibility**: set `random_state` / `random_seed` in every randomized operation
-- **No leakage**: split data before any fit, transform, or imputation
-- **Pipelines over loose steps**: scikit-learn `Pipeline` and `ColumnTransformer` for any multi-step preprocessing
 - **Type hints on production scripts**: `def train(X: pd.DataFrame, y: pd.Series) -> Pipeline:`
 - **Notebook hygiene**: each notebook starts with imports + config; clear all outputs before commit (or use `nbstripout`)
 - **Version data and models**: record `pd.util.hash_pandas_object(df).sum()` (or the project-standard dataset hash), model artifact path, and metric scores together
@@ -309,29 +182,13 @@ End with one verdict line: `Ready to share`, `Ready to share with caveats: {cave
 
 ## Common Traps
 
-| Trap                                                     | Why It Fails                                                                        | Correct Approach                                                                          |
-| -------------------------------------------------------- | ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| Fitting scaler/imputer on full data before split         | Test set statistics leak into training; CV scores are optimistic                    | Fit preprocessing inside a `Pipeline`; train/test split first                             |
-| Random shuffle on time series                            | Future data leaks into training; forecast appears unrealistically accurate          | Use `TimeSeriesSplit` or chronological split                                              |
-| Reporting only training accuracy                         | Hides overfitting; no signal on generalization                                      | Always report cross-validated and held-out test metrics                                   |
-| Stopping A/B test early on a positive result ("peeking") | Inflates false positive rate well above 5%                                          | Pre-register sample size; only stop at planned duration or via sequential test correction |
-| Using accuracy on imbalanced classes                     | 95% accuracy meaningless when 95% is majority class                                 | Use ROC-AUC, PR-AUC, F1, or class-weighted metrics                                        |
-| Treating p-value as effect size                          | Statistically significant != practically significant                                | Always report effect size (Cohen's d, lift %, odds ratio) alongside p-value               |
-| Multiple comparisons without correction                  | Family-wise error rate explodes; spurious "discoveries"                             | Apply Bonferroni or Benjamini-Hochberg when testing > 1 hypothesis                        |
-| One-hot encoding high-cardinality categoricals           | Curse of dimensionality; sparse, slow models                                        | Use target encoding, frequency encoding, or embeddings                                    |
-| Tuning hyperparameters on test set                       | Test set becomes a second train set; final score is optimistic                      | Tune on validation (or via CV); test set is touched once                                  |
-| Imputing target leakage features                         | Future-only signals (e.g., `total_spend`) imputed for past records corrupt training | Audit each feature: would this value be available at prediction time?                     |
-| Ignoring SRM in A/B tests                                | Broken randomization makes results invalid; you can't fix it post-hoc               | Run SRM check (chi-square) before reporting any A/B result                                |
-| Production model with no monitoring plan                 | Silent drift; model decays without anyone noticing                                  | Define data-drift and performance-drift alerts before handoff to deployment               |
-
-## Integration Points
-
-- **architect**: Provides ML system design specs (input/output contracts, latency budgets, retraining cadence)
-- **data-engineering** (handled by the `data-engineer` agent): Builds the upstream pipeline that feeds clean data to the model
-- **ai-engineer**: Wraps trained models behind RAG / agent / API surfaces; takes over at deployment boundary
-- **data-analyst**: Sources curated SQL datasets for analysis; receives DS findings for business reporting
-- **guardian**: Reviews modeling code for leakage, reproducibility, and statistical validity
-- **ops**: Owns MLOps infrastructure (CI/CD, model registry, monitoring) once the model artifact is signed off
+| Trap | Correct Approach |
+| --- | --- |
+| Accuracy on imbalanced classes | Use PR-AUC, F1, or class-weighted metrics |
+| Several hypothesis tests without correction | Apply Bonferroni or Benjamini-Hochberg |
+| One-hot encoding a high-cardinality category | Use target encoding, frequency encoding, or embeddings |
+| Features that exist only after the event | Ask of each feature: would this value be known at prediction time? |
+| A production model without monitoring | Define data-drift and performance-drift alerts before handoff |
 
 ## References
 
@@ -342,6 +199,7 @@ Load these on demand for deep-dive guidance. Read the relevant reference before 
 - [EDA Reference](./references/eda-reference.md) - Load when profiling data: distribution analysis, missingness, outliers, and leakage diagnostics.
 - [Statistical Testing Reference](./references/statistical-testing-reference.md) - Load when testing hypotheses: test selection, power, assumptions, effect sizes, and multiple comparisons.
 - [Modeling Reference](./references/modeling-reference.md) - Load when building models: algorithm selection, multiple targets, tuning, explainability, and calibration.
+- [Evaluation Harness](./references/evaluation-harness.md) - Load when iterating on a model: fixed and editable surfaces, keep or discard rules, and the ledger.
 - [Time Series Reference](./references/time-series-reference.md) - Load when forecasting: decomposition, model selection, evaluation, and residual diagnostics.
 - [Experiment Design Reference](./references/experiment-design-reference.md) - Load when designing or analyzing experiments: power, SRM, sequential testing, and the Reporting Template.
 - [Response Formats](./references/response-formats.md) - Load when reporting EDA, modeling, forecasting, or optimizer results.

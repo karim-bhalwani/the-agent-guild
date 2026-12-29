@@ -5,14 +5,14 @@ argument-hint: "[task to plan]"
 license: MIT
 compatibility: "VS Code"
 metadata:
-  version: "2.0.2"
-  updated: "28-December-2026"
+  version: "2.0.3"
+  updated: "29-December-2026"
   dependencies: []
 ---
 
 # Concise Planning
 
-> Version: 2.0.2 | Updated: 28-December-2026 | Architect: Karim Bhalwani | Deps: none
+> Version: 2.0.3 | Updated: 29-December-2026 | Architect: Karim Bhalwani | Deps: none
 
 > **Pipeline position**: **sequence** (3 of 4) - `brainstorming` -> `architect` -> **`concise-planning`** -> `implementer`. This skill produces a verb-first checklist. It runs AFTER design is approved and BEFORE code is written.
 
@@ -32,14 +32,14 @@ Run all phases in this sequence. Do not skip or reorder.
 
 2. **Generate Plan** - produce the plan using the template below.
 3. **Annotate** - label each action item `[SEQ]` or `[PAR]`, assign its step ID, and append `(depends on: <step ids>)`; use `(depends on: none)` for the first step and any other item with no dependencies.
-4. **Plan Self-Review** - verify all four checks before presenting.
+4. **Plan Self-Review** - verify all five checks before presenting.
 
 Use the following plan structure:
 
 - **Approach**: 1-3 sentences on what and why.
 - **Scope**: Bullet points for "In" and "Out".
-- **Action Items**: A list of 6-10 atomic, ordered tasks (Verb-first). The plan template below shows the minimum 6-step structure; expand beyond 6 steps only when a distinct discovery, migration, or rollback step cannot be merged with an existing step, up to a maximum of 10.
-- **Validation**: At least one item for testing.
+- **Action Items**: A list of 6-10 atomic, ordered tasks (Verb-first). The plan template below shows the minimum 6-step structure; expand beyond 6 steps only for a further slice or for a discovery, migration, or rollback step that cannot be merged with an existing step, up to a maximum of 10.
+- **Validation**: Every slice names its own check, and one later item runs the full affected suite.
 
 ## Plan Template
 
@@ -55,12 +55,12 @@ Use the following plan structure:
 
 ## Action Items
 
-[ ] [SEQ] 1. <Step 1: Discovery> (depends on: none)
-[ ] [SEQ] 2. <Step 2: Implementation> (depends on: 1)
-[ ] [SEQ] 3. <Step 3: Implementation> (depends on: 2)
-[ ] [SEQ] 4. <Step 4: Implementation> (depends on: 3)
-[ ] [SEQ] 5. <Step 5: Validation/Testing> (depends on: 4)
-[ ] [SEQ] 6. <Step 6: Rollout/Commit> (depends on: 5)
+[ ] [SEQ] 1. <Prepare: smallest setup the first slice needs> (depends on: none)
+[ ] [SEQ] 2. <Slice 1: thinnest behavior that works end to end> - AC-001; check: <command> (depends on: 1)
+[ ] [PAR] 3. <Slice 2: next behavior> - AC-002; check: <command> (depends on: 2)
+[ ] [PAR] 4. <Slice 3: failure or edge behavior> - AC-003; check: <command> (depends on: 2)
+[ ] [SEQ] 5. <Verify: commands for the affected suite, linter, and type checker> (depends on: 2, 3, 4)
+[ ] [SEQ] 6. <Review and rollout or commit> (depends on: 5)
 
 ## Open Questions
 
@@ -70,6 +70,7 @@ Use the following plan structure:
 ## Checklist Guidelines
 
 - **Atomic**: Each step should be a single logical unit of work.
+- **Vertical slices**: For behavior changes, one step delivers one observable behavior through every layer it touches, together with its test, and names its `AC-*`. Do not plan all models, then all services, then all tests: `tdd-standards` requires slices, and a layered plan shows nothing working until the end. Setup, migration, and rollout steps are the exception.
 - **Verb-first**: "Add...", "Refactor...", "Verify...".
 - **Concrete**: Name specific files or modules when possible.
 
@@ -107,7 +108,8 @@ Before handing off or presenting the plan, verify:
 1. **Spec coverage** - Does every requirement in the spec/request map to at least one action item?
 2. **Placeholder scan** - Re-read every action item against the No Placeholders table above.
 3. **Type consistency** - Do the deliverables of step N match the inputs expected by step N+1?
-4. **Validation present** - Is there at least one testing/verification step?
+4. **Validation present** - Does every slice name its check, and does a later step run the full affected suite?
+5. **Vertical slices** - Does every behavior step work and pass its test on its own when it is done? Merge a step that only adds a layer into the slice that needs it.
 
 If any check fails, fix the plan before presenting it.
 
@@ -120,42 +122,35 @@ When generating action items, classify each step's dependency type:
 
 ### When to Parallelize
 
-- If 3+ items are [PAR], add a note directly after the Action Items section: "Parallel execution recommended: steps [list] can run concurrently via subagents; add an aggregation step at the end."
-- Parallelizable tasks (independent research, separate module implementations, multi-file test writing) benefit from decomposition.
-- Sequential tasks (multi-step reasoning chains, state-dependent pipelines) MUST NOT be parallelized. Splitting sequential context across agents degrades performance by 39-70%.
+- If 3+ items are [PAR], add a note directly after the Action Items section: "Steps [list] can run concurrently; apply `task-routing` before delegating, and add an aggregation step at the end."
+- Parallelizable tasks (independent research, slices that touch separate modules) can be split. `[PAR]` says that steps may run at the same time, not that they should: `<copilot-home>/skills/task-routing/SKILL.md` decides whether to delegate.
+- Sequential tasks (multi-step reasoning chains, state-dependent pipelines) MUST NOT be parallelized.
 
 ### Decomposition Rules
 
 1. **Identify the dependency graph**: which steps produce outputs consumed by later steps?
 2. **Group independent steps**: steps with no shared dependencies can run in parallel.
 3. **Always include an aggregation step**: after parallel work, a single agent reviews and integrates all outputs.
-4. **Never parallelize tool-heavy work**: if a sub-task needs 5+ tool calls, keep it in a single agent to preserve context budget.
+4. **Separate write paths**: mark steps `[PAR]` only when they do not edit the same files.
 
 ### Example
 
 ```markdown
 ## Action Items
 
-[ ] [SEQ] 1. Define API schema and data models (depends on: none)
-[ ] [PAR] 2a. Implement user endpoint (depends on: 1)
-[ ] [PAR] 2b. Implement product endpoint (depends on: 1)
-[ ] [PAR] 2c. Write shared test fixtures (depends on: 1)
-[ ] [SEQ] 3. Integration test all endpoints (depends on: 2a, 2b, 2c)
-[ ] [SEQ] 4. Run linter and type checker (depends on: 3)
+[ ] [SEQ] 1. Add the shared response type and test fixture in `src/api/models.py` (depends on: none)
+[ ] [PAR] 2a. Add `GET /users/{id}` end to end with its test - AC-001; check: `pytest tests/test_users.py` (depends on: 1)
+[ ] [PAR] 2b. Add `GET /products/{id}` end to end with its test - AC-002; check: `pytest tests/test_products.py` (depends on: 1)
+[ ] [SEQ] 3. Verify 2a and 2b together with `pytest`, `ruff check`, and `ty check` (depends on: 2a, 2b)
 ```
 
-## Outputs & Deliverables
+## Outputs
 
-- **Primary Output**: A single `plan.md` following the Plan Template
-- **Secondary Output**: Open questions and assumptions list
-- **Success Criteria**: Plan has atomic action items and at most 3 blocking questions
-- **Quality Gate**: Plan reviewed and approved by requester or `implementer`
+One `plan.md` that follows the Plan Template, with open questions and assumptions.
 
 ## Definition of Done
 
-- [ ] Plan follows the template: Approach, Scope (In/Out), Action Items, Open Questions
-- [ ] Action items are atomic, verb-first, and reference specific files/modules
-- [ ] At least one validation/testing step is included
+- [ ] Plan Self-Review passed
 - [ ] Open questions limited to 3 or fewer blocking items
 - [ ] Plan reviewed and approved by requester
 
@@ -167,21 +162,9 @@ When generating action items, classify each step's dependency type:
 
 ## Common Pitfalls
 
-- **Over-Planning**: Creating 30+ atomic steps when 6-10 suffice. Keep it concise; details emerge during execution.
-- **Vague Action Items**: "Implement feature" isn't actionable. "Add payment processing to checkout flow" is specific.
-- **Missing Validation Steps**: A plan without testing/verification sets up for rework. Always include a validation checkpoint.
-- **Ignoring Dependencies**: Listing steps in random order instead of respecting precedence. Steps must be executable in sequence.
-- **Scope Creep**: Including "nice-to-haves" in the main plan. Use "Out of Scope" section to acknowledge but exclude them.
-- **Assuming All Context**: Not reading existing code/docs leads to redundant or conflicting plans. Always scan context first.
-
-## Integration Points
-
-| Phase        | Input From                 | Output To            | Context                             |
-| ------------ | -------------------------- | -------------------- | ----------------------------------- |
-| Input        | User request + context     | Plan generation      | Scan code, README, and constraints  |
-| Design Specs | `architect` specifications | Implementation steps | Use `SPEC.md` to guide atomic tasks |
-| Execution    | Approved plan              | `implementer`        | Hand off actionable checklist       |
-| Monitoring   | Progress updates           | Status tracking      | Adjust if blockers emerge           |
+- **Over-planning**: 30 steps where 6-10 suffice. Details emerge during execution.
+- **Horizontal plans**: finishing one layer at a time hides integration faults until the last step. Plan slices instead.
+- **Planning without reading**: check the existing code and docs first, or the plan repeats or contradicts them.
 
 ## References
 
@@ -196,7 +179,7 @@ The inline Plan Template in this document is authoritative. [templates/plan-temp
 
 ### Reference Documents
 
-- [plan_template.md](./references/plan_template.md) - Reusable planning checklist template. Load at the start of every planning task to ensure the output follows the correct atomic-step format.
+- [plan_template.md](./references/plan_template.md) - How to cut a request into vertical slices. Load when the split is not obvious.
 - [feature-plan.md](./references/feature-plan.md) - Worked feature plan example. Load when unsure of appropriate granularity or when the user needs a concrete example to validate the plan structure.
 
 <!-- output-template: templates/plan-template.md -->

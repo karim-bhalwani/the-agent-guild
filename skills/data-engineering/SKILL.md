@@ -5,14 +5,14 @@ argument-hint: "[pipeline or data task]"
 license: MIT
 compatibility: "VS Code"
 metadata:
-  version: "2.0.2"
-  updated: "28-December-2026"
+  version: "2.0.3"
+  updated: "29-December-2026"
   dependencies: []
 ---
 
 # Data Engineering Skill
 
-> Version: 2.0.2 | Updated: 28-December-2026 | Architect: Karim Bhalwani |
+> Version: 2.0.3 | Updated: 29-December-2026 | Architect: Karim Bhalwani |
 
 Designs, builds, and loads the warehouse: physical models, pipelines, Spark tuning, dbt, and data quality.
 
@@ -99,42 +99,11 @@ Declare the grain first, then the dimensions, then the facts. Use surrogate keys
 - Business keys as primary identifiers
 - Partition by business date or entity key prefix
 
-### Bronze-to-Silver Pattern (PySpark)
-
-```python
-from delta.tables import DeltaTable
-
-target = DeltaTable.forPath(spark, silver_path)
-target.alias("t").merge(
-    bronze_df.alias("s"),
-    "t.business_key = s.business_key"
-).whenMatchedUpdateAll(
-    condition="s._ingested_at > t._ingested_at"
-).whenNotMatchedInsertAll().execute()
-```
-
 ### Delta Write Patterns
 
-Use `MERGE` for CDC and upserts; use `replaceWhere` for deterministic partition refresh. Never use a bare `.mode("overwrite")` on a full table.
+Use `MERGE` for CDC and upserts, and `replaceWhere` for a deterministic partition refresh. Never use a bare `.mode("overwrite")` on a full table. When Bronze feeds Silver, update a row only when the source row is newer.
 
-```python
-# MERGE for CDC / upsert
-(
-    delta_table.alias("target")
-    .merge(source_df.alias("source"), "target.id = source.id")
-    .whenMatchedUpdateAll()
-    .whenNotMatchedInsertAll()
-    .execute()
-)
-
-# replaceWhere for idempotent partition refresh
-(
-    df.write.format("delta")
-    .mode("overwrite")
-    .option("replaceWhere", "event_date = '2026-02-20'")
-    .save(target_path)
-)
-```
+> Code for both, and for Bronze to Silver: [references/pyspark-optimization.md](./references/pyspark-optimization.md#delta-write-patterns)
 
 ### Schema Validation at the Ingest Boundary
 
@@ -162,28 +131,23 @@ Applies only when the project uses or has approved a Data Vault. Three core tabl
 
 > Full DDL patterns, loading code, and PIT/Bridge tables: [references/data-vault.md](./references/data-vault.md)
 
-## PySpark Optimization
-
-Key rules: target 128-256MB per partition, broadcast tables < 100MB, filter before joins, prefer explicit `StructType` over `inferSchema`, enable AQE (`spark.sql.adaptive.enabled = true`).
-
-- Use `coalesce()` to reduce partition count (no shuffle); use `repartition()` only when changing the hash partitioning of the output.
-- Set `spark.sql.shuffle.partitions` explicitly rather than relying on the default.
-- Apply partition pruning: every filter on a partition key must reference the bare column so the predicate pushes down.
-- Check broadcast join keys for nulls before joining; null keys cause silent data loss.
-
-> Full tuning guide with code examples, skew handling, and config reference: [references/pyspark-optimization.md](./references/pyspark-optimization.md)
-
 ## PySpark Coding Standards
 
-- **DataFrame API over RDD.** Always `import pyspark.sql.functions as F` and use `F.col()` notation.
-- Chain transformations logically; break long chains with `\` or parentheses for readability.
-- Prefer built-in Spark functions over Python UDFs; UDFs bypass Catalyst optimizer and hurt performance.
-- Validate DataFrames at pipeline or stage boundaries before downstream transformations or writes ("fail fast"); validate transformed outputs against their next-stage contract.
-- **Never `.collect()` large DataFrames**: `.collect()` pulls all data to the driver, causing OOM. Use `.limit(n).collect()` for sampling, or write to storage.
-- **Cache strategically**: `.cache()` or `.persist(StorageLevel.MEMORY_AND_DISK)` for DataFrames reused 3+ times. Always `.unpersist()` when done to free memory.
-- **Broadcast small tables in joins**: wrap with `F.broadcast(small_df)` for any join side < ~100 MB to avoid full shuffle.
-- Default write format is `delta`. Use `mergeSchema=True` for additive schema evolution; `overwriteSchema=True` only when intentionally replacing the schema.
-- Prefer `MERGE INTO` (upsert) over full overwrites for incremental loads.
+- DataFrame API over RDDs, with `import pyspark.sql.functions as F`. Prefer built-in functions; Python UDFs bypass the optimizer.
+- Explicit `StructType` instead of `inferSchema`. Default write format is `delta`; use `mergeSchema` for additive changes, and `overwriteSchema` only to replace the schema on purpose.
+- Never `.collect()` a large DataFrame. Use `.limit(n).collect()` for a sample, or write to storage.
+- Cache only what is reused 3 or more times, and `.unpersist()` it afterwards.
+- Cast join keys to the same type, and check them for nulls. Null keys lose rows silently.
+
+## PySpark Optimization
+
+- Target 128-256MB per partition. Enable AQE, and set `spark.sql.shuffle.partitions` on purpose.
+- Filter before joins, and on the bare partition column so that the filter is pushed down.
+- Broadcast small tables (under 100MB).
+- `coalesce(n)` reduces partitions without a shuffle; `repartition(n, col)` is for new partition keys.
+- Run `OPTIMIZE` and `ZORDER` as a scheduled job, not on every write.
+
+> Full tuning guide with code examples, skew handling, and config reference: [references/pyspark-optimization.md](./references/pyspark-optimization.md)
 
 ## dbt Transformation Patterns
 
@@ -237,28 +201,14 @@ Core rules: idempotent tasks (re-runnable without side effects), `execution_date
 
 ## Common Traps
 
-| Trap                                         | Why It Fails                                                       | Correct Approach                                                                                     |
-| -------------------------------------------- | ------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------- |
-| Using `inferSchema` in production            | Non-deterministic across files, slow on large datasets             | Define explicit `StructType` schema. Store as JSON or Python constant                                |
-| `repartition()` before `coalesce()`          | Triggers a full shuffle only to reduce partitions                  | Use `coalesce(n)` to reduce without shuffle. Only `repartition(n, col)` when changing partition keys |
-| Running `OPTIMIZE` + `ZORDER` on every write | Compaction overhead exceeds benefit for small/frequent writes      | Schedule `OPTIMIZE` as a separate maintenance job (daily or after N writes)                          |
-| Aggregation in a streaming table             | Streaming tables are append-only; aggregates require recomputation | Use a Materialized View with batch read for Gold-layer aggregations                                  |
-| `UNION` of streaming sources                 | Non-deterministic ordering, potential data loss on failure         | Use multiple append flows (fan-in), one per source                                                   |
-| `SELECT *` in production queries             | Reads unnecessary columns, breaks on schema changes                | Explicitly name required columns                                                                     |
-| Functions on indexed columns in `WHERE`      | Breaks predicate pushdown (e.g., `WHERE UPPER(name) = 'X'`)        | Use computed/generated columns or functional indexes                                                 |
-| `cache()` without `unpersist()`              | Memory leak across long-running jobs                               | Cache only when reused 3+ times; always `unpersist()` after last use                                 |
-| Implicit type conversions in joins           | Silent mismatches cause wrong results or slow hash joins           | Cast join keys to identical types explicitly before the join                                         |
-| Skipping schema validation in Bronze         | Corrupt upstream data propagates silently to Silver/Gold           | Validate after raw landing; quarantine failures without dropping or mutating Bronze records          |
-| Hardcoded file paths or connection strings   | Breaks across environments (dev/staging/prod)                      | Use parameterized paths and environment-based configs (env vars, Airflow Variables)                  |
-| Non-idempotent pipeline tasks                | Re-runs create duplicates or partial writes                        | Use MERGE or `replaceWhere` overwrite semantics; design for safe re-execution                        |
-
-## Integration Points
-
-- **architect**: Provides data model specs and pipeline architecture decisions
-- **guardian**: Reviews pipeline code for quality, security (secret handling), and performance
-- **ops**: Handles CI/CD pipeline deployment and Airflow DAG scheduling
-- **context-engineer**: Documents data lineage and pipeline decisions in the Construct
-- **data-analyst**: Answers questions from the finished tables. Give it the grain and warehouse conventions; it reports missing tables or slow models back
+| Trap | Correct Approach |
+| --- | --- |
+| Aggregation in a streaming table | Use a materialized view with a batch read for Gold aggregates |
+| `UNION` of streaming sources | Use one append flow per source |
+| `SELECT *` in production queries | Name the columns |
+| A function on an indexed column in `WHERE` | Use a computed column or a functional index |
+| Hardcoded paths or connection strings | Use parameters and environment-based configuration |
+| Validation that drops or changes Bronze rows | Land the raw data first, then send failures to quarantine |
 
 ## References
 

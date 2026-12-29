@@ -4,7 +4,7 @@ Single source of truth for which security taxonomies this skill maps findings to
 
 | Taxonomy | Version | Status | Source | Last Verified |
 | --- | --- | --- | --- | --- |
-| OWASP Top 10 (web applications) | 2025 | Official (supersedes 2021) | [OWASP Top 10 2025][owasp-web-2025] | 13-Aug-2026 |
+| OWASP Top 10 (web applications) | 2025 | Official (supersedes 2021) | [OWASP Top 10 2025][owasp-web-2025] | 28-Dec-2026 |
 | OWASP Top 10 for LLM Applications | 2026 | Official 2026 risk and category pages are published on OWASP GenAI; its downloadable guide still links to the 2025 guide. | [OWASP LLM Top 10 2026][owasp-llm-2026] | 11-Dec-2026 |
 | OWASP Top 10 for Agentic Applications | 2026 (v9.0, Dec 2025 draft baseline) | Community/initiative guidance, not the flagship OWASP Top 10. | [OWASP Agentic Top 10][owasp-agentic] | 13-Aug-2026 |
 | OWASP Agent Skills / Agentic Skills security guidance | N/A | No standalone official OWASP project confirmed; controls here are this skill's synthesis. | N/A | 13-Aug-2026 |
