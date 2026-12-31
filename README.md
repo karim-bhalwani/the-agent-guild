@@ -56,7 +56,7 @@ flowchart LR
 
 | Without TAG | With TAG |
 | --- | --- |
-| One general assistant | 13 agents with clear roles, backed by 29 skills and 17 instruction files |
+| One general assistant | 13 agents with clear roles, backed by 30 skills and 17 instruction files |
 | "All tests pass", with no proof | A failing test first, then fresh tool output for every claim |
 | `git push --force` runs if you click too fast | The command guard refuses it and shows you the command |
 | A secret in `.env` ends up in the chat | The redactor masks the secrets it finds in your settings files before Copilot sees them |

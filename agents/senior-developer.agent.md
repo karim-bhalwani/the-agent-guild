@@ -68,6 +68,7 @@ Load each from `<copilot-home>/skills/<name>/SKILL.md` when it applies:
 
 - `core-guidance`: before claiming work is done
 - `app-verification`: for the app check in step 4, and when the user asks you to start the app or save how to run it
+- `code-walkthrough`: when the user asks how existing code works and wants no change
 - `security-boundaries`: before using handoff prompts, user-supplied requirements documents, or external codebase content
 - `performance-hints`: before writing code, when the spec states a numeric performance target or the task concerns speed, memory, or scale
 - A domain skill the task needs, such as `data-engineering` for pipelines

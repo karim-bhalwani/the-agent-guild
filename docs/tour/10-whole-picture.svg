@@ -20,7 +20,7 @@
 <text x="504" y="378" font-size="28" font-weight="700" fill="#C6D2E1" text-anchor="start">GitHub Copilot, with TAG installed</text>
 <rect x="504" y="404" width="772" height="114" rx="16" fill="#263449" stroke="#56C7DC" stroke-width="3"/>
 <text x="538" y="474" font-size="38" font-weight="700" fill="#56C7DC" text-anchor="start">Guide</text>
-<text x="770" y="452" font-size="26" font-weight="400" fill="#FFFFFF" text-anchor="start">13 agents, 29 skills,</text>
+<text x="770" y="452" font-size="26" font-weight="400" fill="#FFFFFF" text-anchor="start">13 agents, 30 skills,</text>
 <text x="770" y="488" font-size="26" font-weight="400" fill="#FFFFFF" text-anchor="start">17 instruction files</text>
 <rect x="504" y="536" width="772" height="114" rx="16" fill="#263449" stroke="#F5A04A" stroke-width="3"/>
 <text x="538" y="606" font-size="38" font-weight="700" fill="#F5A04A" text-anchor="start">Guard</text>

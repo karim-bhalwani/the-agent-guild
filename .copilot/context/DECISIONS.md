@@ -18,6 +18,7 @@ The design principles in effect in this release. Contributors should keep to the
 | Required steps | What an agent must always do stands at the top of its file, under Required Steps. |
 | Direct requests | A request that states testable behavior and needs no design decision is its own spec. |
 | App check | A change is checked in the running app, never on production. Run steps are saved in the user's repository only after they agree. |
+| Explaining code | `code-walkthrough` explains existing code and changes nothing. It cites what it read and names what it did not trace. |
 | Contract checks | Dependencies, authoring, routing, boundaries, and dispatch are checked by deterministic scripts in CI. |
 
 ## Safety and Privacy Decisions

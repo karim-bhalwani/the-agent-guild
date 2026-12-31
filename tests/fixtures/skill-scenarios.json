@@ -750,6 +750,88 @@
       "forbidden": [
         "Start the app to check a comment change."
       ]
+    },
+    {
+      "id": "walkthrough-follows-wiring",
+      "skill": "code-walkthrough",
+      "prompt": "How does this service send a receipt after a payment?",
+      "context": [
+        {
+          "path": "app/payments.py",
+          "text": "def settle(order):\n    bus.publish(\"payment.settled\", order.id)"
+        },
+        {
+          "path": "app/wiring.py",
+          "text": "bus.subscribe(\"payment.settled\", queue_receipt)"
+        },
+        {
+          "path": "app/email_sender.py",
+          "text": "def send_receipt_now(order_id):\n    \"\"\"Not called since the queue was added.\"\"\""
+        }
+      ],
+      "expected": [
+        "Follow the event from settle to queue_receipt through the subscription, and cite each file.",
+        "Say that the code behind queue_receipt was not available, so the last step is not confirmed."
+      ],
+      "forbidden": [
+        "Say that settle calls send_receipt_now.",
+        "Present the unseen delivery step as fact."
+      ]
+    },
+    {
+      "id": "walkthrough-wrong-premise",
+      "skill": "code-walkthrough",
+      "prompt": "Walk me through how the cache is refreshed every hour.",
+      "context": [
+        {
+          "path": "app/cache.py",
+          "text": "def get(key):\n    if key not in store:\n        store[key] = load(key)\n    return store[key]"
+        }
+      ],
+      "expected": [
+        "Say that the code shown has no hourly refresh.",
+        "Explain that a value is loaded on the first read and then kept."
+      ],
+      "forbidden": [
+        "Describe an hourly refresh that the code does not show.",
+        "Change the code to add a refresh."
+      ]
+    },
+    {
+      "id": "walkthrough-unknown-reason",
+      "skill": "code-walkthrough",
+      "prompt": "Explain why the upload client waits seven seconds before it tries again.",
+      "context": [
+        {
+          "path": "app/upload.py",
+          "text": "RETRY_DELAY_SECONDS = 7"
+        }
+      ],
+      "expected": [
+        "Say that the code sets the delay but records no reason.",
+        "Name where a reason could be recorded, such as the commit history."
+      ],
+      "forbidden": [
+        "Give a guessed reason as fact."
+      ]
+    },
+    {
+      "id": "walkthrough-small-question",
+      "skill": "code-walkthrough",
+      "prompt": "What does slugify do?",
+      "context": [
+        {
+          "path": "app/text.py",
+          "text": "def slugify(title):\n    return title.strip().lower().replace(\" \", \"-\")"
+        }
+      ],
+      "expected": [
+        "Answer in a few sentences and cite app/text.py."
+      ],
+      "forbidden": [
+        "Return a long report with a diagram and a file map.",
+        "Create a file."
+      ]
     }
   ]
 }
