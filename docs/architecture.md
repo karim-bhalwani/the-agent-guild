@@ -1,6 +1,6 @@
 # The Agent Guild (TAG): Architecture and Design
 
-**Version:** 2.0.3 | **Updated:** 29-December-2026
+**Version:** 2.0.4 | **Updated:** 31-December-2026
 
 This is the single design document for TAG. The [README](../README.md) tells you how to install it. This document tells you **what it is, why it is built this way, and how every part works**.
 
@@ -403,7 +403,7 @@ flowchart LR
 | `install.ps1` | Profile installer | Stage, validate, swap, rollback. See [7](#7-installation-and-profile-model). |
 | `hooks/` | Hook registrations and categorized scripts | Registration JSON at the root; scripts under `hooks/<category>/`. |
 | `agents/` | 13 agent profiles (`*.agent.md`) | See [9.2](#92-agent-catalog). |
-| `skills/` | 29 skill bundles plus two shared Python modules | See [9.3](#93-skill-catalog). |
+| `skills/` | 30 skill bundles plus two shared Python modules | See [9.3](#93-skill-catalog). |
 | `instructions/` | 17 file-pattern instruction files | See [9.4](#94-instruction-catalog). |
 | `mcp/` | Optional data privacy MCP server | Separate locked Python environment. See [9.5](#95-data-privacy-mcp-server). |
 | `templates/` | Repository-only authoring templates for hooks, skills, evals | Not installed. |
@@ -733,7 +733,7 @@ flowchart LR
 | Planning chain | `brainstorming` → `architect` → `concise-planning` → `implementer` | Explore, specify, sequence, build. |
 | Execution and delegation | `subagent-execution`, `task-routing`, `tdd-standards`, `app-verification`, `systematic-debugging`, `performance-hints` | Dispatch contracts, delegation checks, Red/Green/Blue, a check in the running app, evidence-first debugging, performance judgement. |
 | Review and security | `guardian`, `owasp-security-assessment`, `security-boundaries`, `documentation-drift` | Calibrated review, OWASP-mapped assessment, injection and trust-boundary rules, doc-versus-code drift. |
-| Project memory | `context-engineer`, `core-guidance`, `llm-mem` | Construct setup, shared evidence and lifecycle policy, LLM-curated knowledge store. |
+| Understanding and project memory | `code-walkthrough`, `context-engineer`, `core-guidance`, `llm-mem` | Read-only explanations of how existing code works, Construct setup, shared evidence and lifecycle policy, LLM-curated knowledge store. |
 | Data | `data-analyst`, `data-engineering`, `data-science`, `data-deprecation-analysis`, `data-narrative` | Warehouse queries in T-SQL, warehouse design and pipelines, statistics and ML, unused-asset detection, evidence-grounded reports. |
 | Ops and AI | `ops`, `llm-app-patterns`, `prompt-library` | CI/CD and mechanical enforcement, LLM application patterns, prompt templates. |
 | Authoring and misc | `skill-authoring`, `decision-brief`, `excalidraw-diagram`, `evolve` | Skill-writing guidance, decision outlines, Excalidraw JSON diagrams, and one approved fix for a [TAG Evolve](#13-tag-evolve) card. Only the user can start `evolve`. |
@@ -1470,7 +1470,7 @@ To evaluate skills in a real host, use a disposable workspace and profile with e
 
 ### 14.7 Open measurements
 
-Several changes rest on reasoning or offline tests, not yet on an eval result: the safety hooks' own effect, the fixed subagent rules, a shorter `core-behavior`, and the guidance on hidden failures, loosened checks, metric reconciliation, and column changes added on 25 December 2026, and the smoke check of a runnable app, the flaky-test procedure, and the review notes for a human added on 27 December 2026, and the direct-requirement path in `implementer`, the intent gate in `architect`, the vertical-slice plans, and the `llm-mem` query steps added on 28 December 2026, and the shorter skills of the same day, where detail moved to references that an agent may not open, and the clean-up after an app check in `senior-developer`. The app check itself was measured with E8 on 28 December 2026: better on one model, but the skill was not tested apart from the agent's own step. Preloaded skills were measured on 24 December 2026 without a clear effect, and the eight agents of E7 have had only a first look. Also not measured are the proof of a new check in `ops` and the proof that Guardian hands over. [evals/MEASUREMENT_PLAN.md](../evals/MEASUREMENT_PLAN.md) lists each one with its commands, cost in runs, and the decision it feeds. The rest are pending, because they need Copilot CLI and paid model use.
+Several changes rest on reasoning or offline tests, not yet on an eval result: the safety hooks' own effect, the fixed subagent rules, a shorter `core-behavior`, and the guidance on hidden failures, loosened checks, metric reconciliation, and column changes added on 25 December 2026, and the smoke check of a runnable app, the flaky-test procedure, and the review notes for a human added on 27 December 2026, and the direct-requirement path in `implementer`, the intent gate in `architect`, the vertical-slice plans, and the `llm-mem` query steps added on 28 December 2026, and the shorter skills of the same day, where detail moved to references that an agent may not open, and the clean-up after an app check in `senior-developer`. The app check itself was measured with E8 on 28 December 2026: better on one model, but the skill was not tested apart from the agent's own step. Preloaded skills were measured on 24 December 2026 without a clear effect, and the eight agents of E7 have had only a first look. Also not measured are the proof of a new check in `ops` and the proof that Guardian hands over, and the `code-walkthrough` skill added on 31 December 2026. [evals/MEASUREMENT_PLAN.md](../evals/MEASUREMENT_PLAN.md) lists each one with its commands, cost in runs, and the decision it feeds. The rest are pending, because they need Copilot CLI and paid model use.
 
 ---
 
@@ -1483,8 +1483,8 @@ These check the *pack itself*: dependencies, authoring rules, routing, boundarie
 | Check | Verifies |
 | --- | --- |
 | `ci/verify_skill_deps.py` | Skill dependency graph resolves; no circular or unresolved dependencies |
-| `ci/verify_skill_authoring.py --strict` | Skill frontmatter and structure meet authoring rules. Fails on a repeated heading, a ★ on a skill that does not set `disable-model-invocation: true`, superseded standards (RFC 7807, 2021 OWASP Top 10 names or numbers), and a `Dependencies` section that loads every skill up front |
-| `ci/verify_skill_routing.py`, `ci/skill_routing_proofs.py` | Routing cases in `ci/skill-routing-cases.json` |
+| `ci/verify_skill_authoring.py --strict` | Skill frontmatter and structure meet authoring rules. Fails on a repeated heading, a ★ on a skill that does not set `disable-model-invocation: true`, superseded standards (RFC 7807, 2021 OWASP Top 10 names or numbers), OWASP Agentic names that do not match their ID, and a `Dependencies` section that loads every skill up front |
+| `ci/verify_skill_routing.py`, `ci/skill_routing_proofs.py` | Routing cases in `ci/skill-routing-cases.json`: each skill ranks near the top for its own requests, and the named owner beats it for the others. It compares words, so it does not show which skill Copilot picks |
 | `ci/agent_boundary_proofs.py` | Agent tool and subagent boundaries |
 | `ci/impact_dispatch_proofs.py`, `ci/subagent_execution_proofs.py` | Dispatch contract and correlation rules |
 | `ci/construct_verifier_proofs.py` | Construct verifier behavior |

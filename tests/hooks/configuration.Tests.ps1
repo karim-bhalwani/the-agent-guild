@@ -126,18 +126,26 @@ Describe 'Hook configuration' {
                 ForEach-Object FullName) | Should -BeNullOrEmpty
     }
 
-    It 'a missing script behind <_> leaves the host unblocked' -ForEach @(
+    It 'a missing or broken script behind <_> leaves the host unblocked' -ForEach @(
         'the-agent-guild-safety.json', 'the-agent-guild-guards.json', 'the-agent-guild-observe.json', 'the-agent-guild-subagents.json'
     ) {
         $config = Get-Content -LiteralPath (Join-Path $script:RepoRoot 'hooks' $_) -Raw | ConvertFrom-Json -AsHashtable
         $emptyProfile = Join-Path $TestDrive 'profile without hooks'
+        $brokenProfile = Join-Path $TestDrive 'profile with broken hooks'
         New-Item -ItemType Directory -Path $emptyProfile -Force | Out-Null
+        foreach ($script in Get-ChildItem -LiteralPath (Join-Path $script:RepoRoot 'hooks') -Recurse -File -Filter '*.ps1') {
+            $folder = New-Item -ItemType Directory -Path (Join-Path $brokenProfile 'hooks' $script.Directory.Name) -Force
+            Set-Content -LiteralPath (Join-Path $folder.FullName $script.Name) -Value 'param( {'
+        }
         foreach ($eventName in $config['hooks'].Keys) {
-            # No payload: the launcher exits without reading stdin here, so a write could hit a closed pipe.
-            $result = Invoke-TestHook -Mode '-Command' -Target $config['hooks'][$eventName][0]['powershell'] -Payload '' `
-                -WorkingDirectory $TestDrive -Environment @{ COPILOT_HOME = $emptyProfile }
-            $result.ExitCode | Should -Be 0 -Because $eventName
-            $result.Stdout.Trim() | Should -BeExactly '{}' -Because $eventName
+            foreach ($hookProfile in $emptyProfile, $brokenProfile) {
+                # No payload: the launcher exits without reading stdin here, so a write could hit a closed pipe.
+                $result = Invoke-TestHook -Mode '-Command' -Target $config['hooks'][$eventName][0]['powershell'] -Payload '' `
+                    -WorkingDirectory $TestDrive -Environment @{ COPILOT_HOME = $hookProfile }
+                $because = "$eventName in the $(Split-Path -Path $hookProfile -Leaf)"
+                $result.ExitCode | Should -Be 0 -Because $because
+                $result.Stdout.Trim() | Should -BeExactly '{}' -Because $because
+            }
         }
     }
 

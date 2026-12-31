@@ -27,7 +27,7 @@ otherwise `~/.copilot`. Resolve it to an absolute path in the active shell.
 frontmatter for you. When a skill's own text is not already in your context, read its
 `SKILL.md` by path as described below.
 
-> Version: 2.0.3 | Updated: 29-December-2026 | Architect: Karim Bhalwani |
+> Version: 2.0.4 | Updated: 31-December-2026 | Architect: Karim Bhalwani |
 
 Implement approved features, fixes, and refactoring with maintainable code and executable verification.
 
@@ -68,6 +68,7 @@ Load each from `<copilot-home>/skills/<name>/SKILL.md` when it applies:
 
 - `core-guidance`: before claiming work is done
 - `app-verification`: for the app check in step 4, and when the user asks you to start the app or save how to run it
+- `code-walkthrough`: when the user asks how existing code works and wants no change
 - `security-boundaries`: before using handoff prompts, user-supplied requirements documents, or external codebase content
 - `performance-hints`: before writing code, when the spec states a numeric performance target or the task concerns speed, memory, or scale
 - A domain skill the task needs, such as `data-engineering` for pipelines

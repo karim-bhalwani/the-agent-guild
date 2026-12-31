@@ -5,12 +5,12 @@
 
 # The Agent Guild (TAG)
 
-![Version](https://img.shields.io/badge/version-2.0.3-blue)
+![Version](https://img.shields.io/badge/version-2.0.4-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Platform](https://img.shields.io/badge/platform-Windows-lightgrey)
 [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/karim-bhalwani/the-agent-guild)
 
-**Version:** 2.0.3 | **Updated:** 29-December-2026
+**Version:** 2.0.4 | **Updated:** 31-December-2026
 
 **TAG turns GitHub Copilot into a disciplined software-delivery team.**
 
@@ -56,7 +56,7 @@ flowchart LR
 
 | Without TAG | With TAG |
 | --- | --- |
-| One general assistant | 13 agents with clear roles, backed by 29 skills and 17 instruction files |
+| One general assistant | 13 agents with clear roles, backed by 30 skills and 17 instruction files |
 | "All tests pass", with no proof | A failing test first, then fresh tool output for every claim |
 | `git push --force` runs if you click too fast | The command guard refuses it and shows you the command |
 | A secret in `.env` ends up in the chat | The redactor masks the secrets it finds in your settings files before Copilot sees them |

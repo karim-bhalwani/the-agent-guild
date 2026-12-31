@@ -17,7 +17,7 @@ This specification describes what TAG 2.0 does. The full design is in [docs/arch
 
 **In scope:**
 
-- 13 agents, 29 skills, and 17 instruction files.
+- 13 agents, 30 skills, and 17 instruction files.
 - Hooks that advise, deny, mask secrets, or hold the agent until a check passes.
 - An optional MCP server for database work without real rows.
 - Local records of hook health, with optional usage and Evolve records.

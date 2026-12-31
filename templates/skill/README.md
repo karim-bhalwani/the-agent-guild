@@ -52,7 +52,8 @@ uv run --locked python ci\verify_skill_routing.py
 ```
 
 Then try it in Copilot: three requests that should start the skill, and two similar ones
-that should not. Write down what happened.
+that should not. Write down what happened. Paste the code into one request that looks easy:
+an agent can answer such a request directly and skip the skill.
 
 ## Learn more
 

@@ -1,6 +1,6 @@
 # TAG Evolve user guide
 
-**Version:** 2.0.3 | **Updated:** 29-December-2026
+**Version:** 2.0.4 | **Updated:** 31-December-2026
 
 Evolve shows problems that keep coming back while you work with Copilot. It is off until
 you turn it on, and nothing is uploaded.

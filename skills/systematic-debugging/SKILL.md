@@ -5,14 +5,14 @@ argument-hint: "[error message, bug description, or failing behavior]"
 license: MIT
 compatibility: "VS Code"
 metadata:
-  version: "2.0.3"
-  updated: "29-December-2026"
+  version: "2.0.4"
+  updated: "31-December-2026"
   dependencies: []
 ---
 
 # Systematic Debugging Skill
 
-> Version: 2.0.3 | Updated: 29-December-2026 | Architect: Karim Bhalwani | Deps: none
+> Version: 2.0.4 | Updated: 31-December-2026 | Architect: Karim Bhalwani | Deps: none
 
 ## Dependencies
 
@@ -59,7 +59,7 @@ Otherwise, if a deterministic reproducer cannot be built after 2 distinct approa
 **Understand whether this is a known pattern with a known fix class:**
 
 1. Find working examples in the codebase.
-2. Compare working vs. failing paths to identify the differentiator.
+2. Compare working vs. failing paths to identify the differentiator. If the same code works from a clean start but fails after a restart or on one machine, compare saved state (caches, lock files, local databases, stored settings) before you suspect the code. Keep a copy of that state as evidence before you clear it.
 3. Classify the failure type (e.g., null access, off-by-one, type mismatch, race condition, schema drift).
 
 If no working example exists in the codebase (new feature, greenfield repo, or third-party code), record "No working comparator" in the Root Cause Report and substitute documentation, library source, or a minimal known-good snippet as the comparison baseline before proceeding to Phase 3.
@@ -79,7 +79,8 @@ If no working example exists in the codebase (new feature, greenfield repo, or t
 1. Formalize the reproducer into a committed test (must fail before fix, pass after). If no test framework exists, create a minimal standalone reproducer script and commit it as the regression check. If no seam allows testing the failure without heavy mocking, record that as a finding in Open Risks.
 2. Apply minimal targeted fix.
 3. Verify failing test now passes and full test suite has no regressions. If the full suite cannot be run, run the largest runnable subset, state exactly which tests were skipped and why in the Root Cause Report, and mark the "No regressions" item as partially verified.
-4. Output a Root Cause Report conforming to [Root Cause Report Template](templates/root-cause-report.md). If the template file is not readable, use these sections: Summary (one sentence), Reproducer, Evidence, Root Cause Chain, Fix, Verification, Open Risks. If [Failure Taxonomy & Strike Counter](references/failure-taxonomy.md) is not readable, "escalate" means stop making changes, summarize all three failed hypotheses with evidence, and ask the user whether to invoke the architect skill.
+4. Search for the same defect elsewhere: the same wrong call, condition, or copied code, not only the same error text. Record the search and each match in the report. Fix a match now only when it is in the requested scope and has the same confirmed cause; give each its own failing test. Report the others and leave them unchanged.
+5. Output a Root Cause Report conforming to [Root Cause Report Template](templates/root-cause-report.md). If the template file is not readable, use these sections: Summary (one sentence), Reproducer, Evidence, Root Cause Chain, Fix, Verification, Open Risks. If [Failure Taxonomy & Strike Counter](references/failure-taxonomy.md) is not readable, "escalate" means stop making changes, summarize all three failed hypotheses with evidence, and ask the user whether to invoke the architect skill.
 
 ## Workflow Friction
 
@@ -150,6 +151,7 @@ After resolution, append these sections to the Root Cause Report: **Impact** (du
 - [ ] Failing test exists that reproduces the bug
 - [ ] Fix applied passes the failing test
 - [ ] No regressions (full test suite passes)
+- [ ] Same defect searched for elsewhere, and each match fixed in scope or reported
 - [ ] Temporary diagnostics removed (search for the debug tag returns no matches)
 - [ ] Original failing scenario re-run manually (not just the test) and observed output included in the report
 - [ ] Root Cause Report written
@@ -164,6 +166,7 @@ For diagnosis without changes, use `@debug-detective`.
 - [ ] Intake and ranked hypotheses are recorded with evidence.
 - [ ] Root cause is marked **Confirmed** or **Unconfirmed**.
 - [ ] A Fix Proposal includes a Verifier status.
+- [ ] A confirmed root cause includes a search for the same defect elsewhere.
 - [ ] Stop after the proposal; do not add a regression test or apply the fix.
 
 ## Constraints

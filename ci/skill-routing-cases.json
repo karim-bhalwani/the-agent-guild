@@ -494,6 +494,34 @@
         "Save how to run and check this project so the next session can do it."
       ],
       "skill_name": "app-verification"
+    },
+    {
+      "negative_prompts": [
+        {
+          "owner": "systematic-debugging",
+          "prompt": "Trace why this service returns a 500 error and find the root cause."
+        },
+        {
+          "owner": "documentation-drift",
+          "prompt": "Check whether the README still matches how the source code behaves."
+        },
+        {
+          "owner": "guardian",
+          "prompt": "Review this code for bugs and quality risks."
+        },
+        {
+          "owner": "architect",
+          "prompt": "Write a formal architecture specification with module boundaries for a new service."
+        }
+      ],
+      "positive_prompts": [
+        "How does the billing module work?",
+        "Walk me through what happens when a user submits an order.",
+        "Explain how this codebase handles sign-in.",
+        "I am new to this code. Where does the import job start and where does its data go?",
+        "Which files should I read first to understand the scheduler?"
+      ],
+      "skill_name": "code-walkthrough"
     }
   ]
 }

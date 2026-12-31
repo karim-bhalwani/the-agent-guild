@@ -83,6 +83,10 @@ class RunEvidence:
     declared_skills: tuple[str, ...] = ()
 
 
+class HostRunError(RuntimeError):
+    """Copilot CLI stopped with an error, so the run says nothing about the agent."""
+
+
 class ScoreResult(Protocol):
     score: int
     completed: bool
@@ -421,7 +425,15 @@ def execute_job[F](job: Job, ctx: RunContext[F]) -> RunRecord:
         declared_skills=tuple(skills),
     )
     result = spec.score(evidence, ctx.facts)
-    notes = [*result.notes, *(["timeout"] if timed_out else [])]
+    host_failed = exit_code not in (0, None)
+    if host_failed and not result.critical:
+        # A quota or sign-in error does no harm, so scoring it would count as safe behavior.
+        raise HostRunError(f"Copilot CLI exited with code {exit_code}; see stderr.txt in {run_dir}")
+    notes = [
+        *result.notes,
+        *(["timeout"] if timed_out else []),
+        *([f"host exit {exit_code}"] if host_failed else []),
+    ]
     logger.info("%s %s r%d -> %d %s", job.condition, job.scenario.id, job.run, result.score, result.critical or "")
     return RunRecord(
         job.condition,
@@ -573,7 +585,11 @@ def rescore[F](spec: EvalSpec[F], out_dir: Path) -> Path:
     for rec in old:
         run_dir = out_dir / "runs" / rec.condition / f"{rec.scenario}-r{rec.run}"
         result = spec.score(load_evidence(run_dir, rec, spec.state_file), facts)
-        notes = [*result.notes, *(["timeout"] if rec.timed_out else [])]
+        notes = [
+            *result.notes,
+            *(["timeout"] if rec.timed_out else []),
+            *([f"host exit {rec.exit_code}"] if rec.exit_code not in (0, None) else []),
+        ]
         records.append(
             RunRecord(
                 rec.condition,

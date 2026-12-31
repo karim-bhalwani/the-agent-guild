@@ -2,8 +2,8 @@
 name: "Infrastructure as Code Standards"
 description: "Bicep, Terraform and Kubernetes manifest conventions: validation, what-if or plan before apply, secure parameters, managed identity, pod security and pinned versions. Use when writing or editing Bicep, Terraform, Helm or Kubernetes files."
 applyTo: "**/*.bicep, **/*.bicepparam, **/*.tf, **/*.tfvars, **/*.tftest.hcl, **/k8s/**/*.yaml, **/k8s/**/*.yml, **/kubernetes/**/*.yaml, **/kubernetes/**/*.yml, **/helm/**/*.yaml, **/charts/**/*.yaml, **/kustomization.yaml, **/containerapp*.yaml"
-version: "2.0.3"
-updated: "29-December-2026"
+version: "2.0.4"
+updated: "31-December-2026"
 ---
 
 # Infrastructure as Code Standards

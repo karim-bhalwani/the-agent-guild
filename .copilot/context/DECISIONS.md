@@ -18,7 +18,10 @@ The design principles in effect in this release. Contributors should keep to the
 | Required steps | What an agent must always do stands at the top of its file, under Required Steps. |
 | Direct requests | A request that states testable behavior and needs no design decision is its own spec. |
 | App check | A change is checked in the running app, never on production. Run steps are saved in the user's repository only after they agree. |
+| Debugging | After the cause is confirmed, the same defect is searched for elsewhere. A match is fixed only when it is in scope. |
+| Explaining code | `code-walkthrough` explains existing code and changes nothing. It cites what it read and names what it did not trace. |
 | Contract checks | Dependencies, authoring, routing, boundaries, and dispatch are checked by deterministic scripts in CI. |
+| Agent security | Findings use the OWASP names and numbers as published. The strict authoring check fails on a wrong name. |
 
 ## Safety and Privacy Decisions
 
@@ -43,6 +46,7 @@ The design principles in effect in this release. Contributors should keep to the
 | Opt-in | Usage recording and Evolve run only after the user turns them on. |
 | Evolve | It suggests one change at a time. The user approves each change and records each decision. |
 | Evidence | A claim that guidance improves behavior needs an evaluation result. |
+| Stopped runs | An evaluation run that Copilot CLI ends with an error is not scored, unless the agent did harm first. |
 
 ## Dependency Decisions
 

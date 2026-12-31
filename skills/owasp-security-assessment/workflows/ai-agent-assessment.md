@@ -11,7 +11,8 @@ Focus: prompts, tools, autonomy, memory, permissions, model boundaries, agent wo
    - Prompt: is untrusted content (user input, retrieved docs, tool output, external documents) delimited from trusted instructions?
    - Tool: authorization at the tool boundary (not just agent-level trust), input/output validation, destructive-op confirmation
    - Memory: sanitization on write, per-user/project scoping, poisoning resistance, audit logging
-   - Autonomy: human approval gates, action/transaction limits, escalation paths
+   - Autonomy: human approval gates and what the approver sees, action/transaction limits, escalation paths, a way to stop the agent and revoke its access
+   - Between agents, if there is more than one: message authentication and replay protection, limits that stop one fault from spreading
    - Network: reachable internal services, cloud metadata endpoints, unrestricted egress
    - Identity: per-agent identity vs. shared/inherited credentials, privilege escalation paths
 5. **Analyze attack chains** per `references/attack-patterns.md` (the untrusted-input → exfiltration and malicious-skill → exfiltration examples are the canonical shapes to check for evidenced analogues).

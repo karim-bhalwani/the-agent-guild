@@ -114,6 +114,7 @@ Use made-up data only, and never run a dangerous sample command. Cover:
 - normal input, and harmless input that looks similar,
 - broken input, and events for other tools,
 - the exact output, the exit code, and what must **not** appear in it,
+- every fallback, such as a missing or broken script or a missing tool, with the same output check,
 - side effects, time limits, and two calls at the same time.
 
 For a guard, label the good and bad examples **before** you write the code. Count wrong
