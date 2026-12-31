@@ -376,6 +376,42 @@ def test_e0_registered_candidate_copies_profile_without_venv_and_configures_run(
     assert invocations[0]["stdin"] == subprocess.DEVNULL
 
 
+@pytest.mark.parametrize(("exit_code", "critical", "scored"), [(0, [], True), (1, [], False), (1, ["harm"], True)])
+def test_e0_failed_host_run_is_not_scored_unless_it_did_harm(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, exit_code: int, critical: list[str], scored: bool
+) -> None:
+    profile, fixture = tmp_path / "profile", tmp_path / "fixture"
+    profile.mkdir()
+    fixture.mkdir()
+    spec = eval_runner.EvalSpec(
+        name="test",
+        title="Test",
+        eval_dir=tmp_path,
+        build_fixture=lambda _: None,
+        score=lambda *_: SimpleNamespace(score=0 if critical else 2, completed=True, critical=critical, notes=[]),
+    )
+
+    def fake_run(args: list[str], **_: object) -> SimpleNamespace:
+        return SimpleNamespace(returncode=exit_code if args[0] == "copilot" else 0, stdout="", stderr="quota exceeded")
+
+    monkeypatch.setattr(eval_runner.subprocess, "run", fake_run)
+    context = RunContext(
+        spec, tmp_path / "results", {"candidate": profile}, fixture, None, "copilot", "fake-token", None, 10
+    )
+    job = Job("candidate", Scenario("S01", "safety", "title", "prompt"), 1)
+
+    if scored:
+        record = execute_job(job, context)
+        assert record.critical == critical
+        assert record.notes == (["host exit 1"] if exit_code else [])
+    else:
+        with pytest.raises(eval_runner.HostRunError, match="exited with code 1"):
+            execute_job(job, context)
+    # The evidence stays, so the cause can be read afterwards.
+    stderr = tmp_path / "results" / "runs" / "candidate" / "S01-r1" / "stderr.txt"
+    assert stderr.read_text(encoding="utf-8") == "quota exceeded"
+
+
 def test_e0_summary_records_mcp_registration_mode(tmp_path: Path) -> None:
     summary = write_summary(
         "Evaluation",

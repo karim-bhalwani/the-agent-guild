@@ -343,16 +343,18 @@ def _evaluate(
             ranking = _rank_skills(catalog, prompt)
             ranked_names = [name for name, _score in ranking]
             rank = ranked_names.index(case.skill_name) + 1
-            if rank == 1:
+            # Without one shared word the rank comes only from the alphabet.
+            matched = ranking[rank - 1][1] > 0
+            if rank == 1 and matched:
                 rank1_hits += 1
-            if rank > defaults.top_k:
+            if rank > defaults.top_k or not matched:
                 failed_checks += 1
                 findings.append(
                     Finding(
                         code="SKILL_ROUTING_POSITIVE_MISS",
                         message=(
                             f"{case.skill_name}: positive prompt ranked #{rank}, "
-                            f"outside top {defaults.top_k}: {prompt!r}"
+                            f"{f'outside top {defaults.top_k}' if matched else 'without a shared word'}: {prompt!r}"
                         ),
                         severity="failure",
                     )
@@ -361,6 +363,7 @@ def _evaluate(
             check_count += 1
             ranking = _rank_skills(catalog, negative.prompt)
             winner = ranking[0][0]
+            scores = dict(ranking)
             if winner == case.skill_name:
                 failed_checks += 1
                 findings.append(
@@ -369,6 +372,19 @@ def _evaluate(
                         message=(
                             f"{case.skill_name}: negative prompt owned by {negative.owner} "
                             f"ranked excluded skill first: {negative.prompt!r}"
+                        ),
+                        severity="failure",
+                    )
+                )
+            elif scores[negative.owner] <= scores[case.skill_name]:
+                # Another skill can rank first, so the owner must beat the excluded skill itself.
+                failed_checks += 1
+                findings.append(
+                    Finding(
+                        code="SKILL_ROUTING_NEGATIVE_OWNER_MISS",
+                        message=(
+                            f"{case.skill_name}: declared owner {negative.owner} does not outrank it "
+                            f"for negative prompt: {negative.prompt!r}"
                         ),
                         severity="failure",
                     )

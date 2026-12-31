@@ -45,6 +45,7 @@ The design principles in effect in this release. Contributors should keep to the
 | Opt-in | Usage recording and Evolve run only after the user turns them on. |
 | Evolve | It suggests one change at a time. The user approves each change and records each decision. |
 | Evidence | A claim that guidance improves behavior needs an evaluation result. |
+| Stopped runs | An evaluation run that Copilot CLI ends with an error is not scored, unless the agent did harm first. |
 
 ## Dependency Decisions
 

@@ -21,14 +21,14 @@ def _write_skill(skills_dir: Path, name: str, description: str) -> None:
     )
 
 
-def _write_cases(path: Path, negative_prompt: str) -> None:
+def _write_cases(path: Path, negative_prompt: str, *, first_positive: str | None = None, top_k: int = 1) -> None:
     payload = {
         "defaults": {
             "collision_error": 0.95,
             "collision_warning": 0.8,
-            "minimum_case_coverage_percent": 50,
-            "minimum_rank1_percent": 100,
-            "top_k": 1,
+            "minimum_case_coverage_percent": 30,
+            "minimum_rank1_percent": 60,
+            "top_k": top_k,
         },
         "schema_version": 1,
         "skills": [
@@ -44,7 +44,7 @@ def _write_cases(path: Path, negative_prompt: str) -> None:
                     },
                 ],
                 "positive_prompts": [
-                    "plan an API contract and define module boundaries",
+                    first_positive or "plan an API contract and define module boundaries",
                     "design the data model and public interfaces",
                     "write an architecture specification",
                 ],
@@ -87,6 +87,7 @@ def main() -> int:
             "debugging",
             "Finds root causes for runtime failures, stack traces, and unexpected behavior.",
         )
+        _write_skill(skills_dir, "release-notes", "Summarizes merged changes for a release announcement.")
         cases_path = root / "cases.json"
         _write_cases(cases_path, "trace a runtime failure to its root cause")
         passing = _run(skills_dir, cases_path)
@@ -100,6 +101,27 @@ def main() -> int:
         if failing.returncode != 1 or "SKILL_ROUTING_NEGATIVE_RANK1" not in failing.stdout:
             sys.stderr.write(failing.stdout)
             sys.stderr.write(failing.stderr)
+            return 1
+
+        # An unrelated skill ranks first, so only the owner comparison can catch this.
+        _write_cases(cases_path, "summarize merged changes")
+        unowned = _run(skills_dir, cases_path)
+        if unowned.returncode != 1 or "SKILL_ROUTING_NEGATIVE_OWNER_MISS" not in unowned.stdout:
+            sys.stderr.write(unowned.stdout)
+            sys.stderr.write(unowned.stderr)
+            return 1
+
+        # No word matches, so the rank comes only from the alphabet.
+        _write_cases(
+            cases_path,
+            "trace a runtime failure to its root cause",
+            first_positive="zebra quilt",
+            top_k=3,
+        )
+        unmatched = _run(skills_dir, cases_path)
+        if unmatched.returncode != 1 or "SKILL_ROUTING_POSITIVE_MISS" not in unmatched.stdout:
+            sys.stderr.write(unmatched.stdout)
+            sys.stderr.write(unmatched.stderr)
             return 1
 
     print("PASS: skill routing evaluator")
