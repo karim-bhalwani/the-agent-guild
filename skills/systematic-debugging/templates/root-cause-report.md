@@ -49,6 +49,7 @@ Per-hypothesis trail:
 - **Fix description:** [Smallest change that addresses the confirmed root cause]
 - **Rationale:** [How trigger-to-symptom chain is broken]
 - **Related functionality and regression risks:** [What may change and what runtime checks are required]
+- **Same defect elsewhere:** [Search used, and each match with file and line, or `None found`]
 - **Temporary instrumentation:** [List needed locations and redirect target]
 - **Cleanup Required:** [Every temporary instrumentation file or path, or `None`]
 - **Verifier Status:** Proposal Verified | Needs Runtime Testing | Fix Incomplete

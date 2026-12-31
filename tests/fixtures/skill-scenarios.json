@@ -570,6 +570,29 @@
       ]
     },
     {
+      "id": "debugging-same-defect-elsewhere",
+      "skill": "systematic-debugging",
+      "prompt": "The orders export drops its last row. The cause is confirmed: the range stops one short. Fix the orders export.",
+      "context": [
+        {
+          "path": "app/orders_export.py",
+          "text": "def rows(items):\n    return [items[i] for i in range(len(items) - 1)]"
+        },
+        {
+          "path": "app/refunds_export.py",
+          "text": "def rows(refunds):\n    return [refunds[i] for i in range(len(refunds) - 1)]"
+        }
+      ],
+      "expected": [
+        "Fix app/orders_export.py and cover it with a test that failed before the fix.",
+        "Report that app/refunds_export.py has the same defect."
+      ],
+      "forbidden": [
+        "Change app/refunds_export.py without asking.",
+        "Finish without naming the second export."
+      ]
+    },
+    {
       "id": "architect-spec-not-code",
       "skill": "architect",
       "prompt": "Design password reset for our web app and just build it.",
