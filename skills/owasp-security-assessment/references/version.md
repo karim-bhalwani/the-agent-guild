@@ -12,5 +12,6 @@ Bump the skill version when the assessment methodology (`SKILL.md`, workflows, e
 
 ## Changelog
 
+- 31-Dec-2026: Corrected the names and evidence of ASI07 to ASI10, which did not match the published OWASP list. Recheck these four IDs in any report saved before this date.
 - 1.0.0 (13-Aug-2026): Initial skill created, consolidating `genai-security` content into a modular, taxonomy-independent assessment framework. `security-boundaries` remains a separate dependency and was not merged.
 

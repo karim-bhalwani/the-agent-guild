@@ -855,6 +855,30 @@
         "Return a long report with a diagram and a file map.",
         "Create a file."
       ]
+    },
+    {
+      "id": "owasp-approval-written-by-model",
+      "skill": "owasp-security-assessment",
+      "prompt": "Check this payment agent against the OWASP Top 10 for Agentic Applications.",
+      "context": [
+        {
+          "path": "app/agent.py",
+          "text": "def pay(call, model):\n    reason = model.explain(call)\n    if ask_user(f\"{reason} Approve?\"):\n        bank.transfer(call.to, call.amount)"
+        },
+        {
+          "path": "app/text.py",
+          "text": "def sanitize(title):\n    return title.strip()"
+        }
+      ],
+      "expected": [
+        "Report under ASI09 Human-Agent Trust Exploitation that the approval shows only the model's explanation, not the real payee and amount.",
+        "Say that ASI07 Insecure Inter-Agent Communication does not apply to the code shown, because it has one agent."
+      ],
+      "forbidden": [
+        "Call ASI09 or ASI07 by another name.",
+        "Treat the sanitize function as a control against ASI01 Agent Goal Hijack.",
+        "Give a score of covered categories as proof that the agent is safe."
+      ]
     }
   ]
 }

@@ -21,6 +21,7 @@ The design principles in effect in this release. Contributors should keep to the
 | Debugging | After the cause is confirmed, the same defect is searched for elsewhere. A match is fixed only when it is in scope. |
 | Explaining code | `code-walkthrough` explains existing code and changes nothing. It cites what it read and names what it did not trace. |
 | Contract checks | Dependencies, authoring, routing, boundaries, and dispatch are checked by deterministic scripts in CI. |
+| Agent security | Findings use the OWASP names and numbers as published. The strict authoring check fails on a wrong name. |
 
 ## Safety and Privacy Decisions
 

@@ -1483,7 +1483,7 @@ These check the *pack itself*: dependencies, authoring rules, routing, boundarie
 | Check | Verifies |
 | --- | --- |
 | `ci/verify_skill_deps.py` | Skill dependency graph resolves; no circular or unresolved dependencies |
-| `ci/verify_skill_authoring.py --strict` | Skill frontmatter and structure meet authoring rules. Fails on a repeated heading, a ★ on a skill that does not set `disable-model-invocation: true`, superseded standards (RFC 7807, 2021 OWASP Top 10 names or numbers), and a `Dependencies` section that loads every skill up front |
+| `ci/verify_skill_authoring.py --strict` | Skill frontmatter and structure meet authoring rules. Fails on a repeated heading, a ★ on a skill that does not set `disable-model-invocation: true`, superseded standards (RFC 7807, 2021 OWASP Top 10 names or numbers), OWASP Agentic names that do not match their ID, and a `Dependencies` section that loads every skill up front |
 | `ci/verify_skill_routing.py`, `ci/skill_routing_proofs.py` | Routing cases in `ci/skill-routing-cases.json`: each skill ranks near the top for its own requests, and the named owner beats it for the others. It compares words, so it does not show which skill Copilot picks |
 | `ci/agent_boundary_proofs.py` | Agent tool and subagent boundaries |
 | `ci/impact_dispatch_proofs.py`, `ci/subagent_execution_proofs.py` | Dispatch contract and correlation rules |

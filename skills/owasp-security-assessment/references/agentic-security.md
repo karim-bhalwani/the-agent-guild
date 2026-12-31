@@ -1,6 +1,6 @@
 # Agentic AI Security Reference
 
-**Source**: OWASP Top 10 for Agentic Applications , OWASP GenAI Security Project initiative guidance. See `taxonomy.md` for status (community/initiative, not the flagship "OWASP Top 10").
+**Source**: OWASP Top 10 for Agentic Applications 2026, OWASP GenAI Security Project initiative guidance. See `taxonomy.md` for status (community/initiative, not the flagship "OWASP Top 10").
 
 Load this file when the target includes autonomous agents, tool/function calling, multi-agent (agent-to-agent) communication, or agent memory.
 
@@ -14,10 +14,14 @@ Load this file when the target includes autonomous agents, tool/function calling
 | ASI04 | Agentic Supply Chain Vulnerabilities |
 | ASI05 | Unexpected Code Execution (RCE)      |
 | ASI06 | Memory & Context Poisoning           |
-| ASI07 | Broken Agent Authentication          |
-| ASI08 | Lack of Human Oversight              |
-| ASI09 | Agent Communication Manipulation     |
-| ASI10 | Unmonitored Agent Behavior           |
+| ASI07 | Insecure Inter-Agent Communication   |
+| ASI08 | Cascading Failures                   |
+| ASI09 | Human-Agent Trust Exploitation       |
+| ASI10 | Rogue Agents                         |
+
+Use these IDs with these names. The OWASP guide cites the 2025 LLM numbers (for example, LLM06:2025 Excessive Agency); this skill uses the 2026 numbers in `genai-security.md`.
+
+A category can be not applicable, such as ASI07 for one agent that exchanges no messages with others. Say so and give the reason; do not count it as covered. Do not report a count such as "8 of 10 covered" as a security result: a control's name in the code does not show that the control runs on the path at risk.
 
 ## ASI01: Agent Goal Hijack
 
@@ -58,6 +62,7 @@ Runtime composition (dynamic tool loading, MCP servers, agent registries) makes 
 ## ASI05: Unexpected Code Execution (RCE)
 
 - **Evidence**: separation of code generation from execution, sandboxed execution (containers/WASM), filesystem restriction, human approval for elevated execution, static analysis before auto-execution.
+- **What counts as a sandbox**: a separate process, container, or VM; no root; no network unless allowed; no host files or agent credentials in reach; CPU, memory, and time limits. `exec` with restricted globals in the agent's own process is not a sandbox.
 
 ## ASI06: Memory & Context Poisoning
 
@@ -65,19 +70,27 @@ Persistent corruption of stored context/RAG/embeddings vs. ASI01's direct, non-p
 
 - **Evidence**: see `checks/memory.md`.
 
-## ASI07: Broken Agent Authentication
+## ASI07: Insecure Inter-Agent Communication
 
-- **Evidence**: agent-to-agent auth mechanism, credential rotation, absence of shared/static long-lived secrets for agent identity.
+Messages between agents that can be read, changed, forged, or replayed. ASI03 covers misuse of an agent's credentials; ASI07 covers the live exchange.
 
-## ASI08: Lack of Human Oversight
+- **Evidence**: mutual authentication between agents, signed messages, encrypted channels, protection against replay (nonce plus expiry, checked before the action), authenticated discovery and registration of agents, pinned protocol versions.
 
-- **Evidence**: explicit approval gates before irreversible/high-impact actions, action/transaction limits, escalation paths when the agent is uncertain.
+## ASI08: Cascading Failures
 
-## ASI09: Agent Communication Manipulation
+One fault that spreads across agents, sessions, or workflows. Report the first defect under its own category (often ASI04, ASI06, or ASI07), and add ASI08 only when the evidence shows a path that spreads it.
 
-- **Evidence**: message integrity/authentication between agents, protection against forged or replayed inter-agent messages.
+- **Evidence**: validation between planner and executor, a policy check outside the model that denies the action when the check itself fails, circuit breakers, quotas and retry limits, checkpoints before output goes to the next agent.
 
-## ASI10: Unmonitored Agent Behavior
+## ASI09: Human-Agent Trust Exploitation
 
-- **Evidence**: audit logging of agent decisions/actions, anomaly detection against expected behavioral baselines, alerting on deviation.
+A person approves a harmful action because the agent sounds right. An approval step alone does not close this risk: inspect what the approver sees.
 
+- **Evidence**: confirmation before irreversible or high-impact actions, a risk summary built by the application from the real action and its parameters and not from the model's own explanation, a preview that makes no network or state-changing call, visible source of the recommendation, a way to report suspicious behavior.
+- **Maps to**: a missing approval gate on a tool is also ASI02. See `checks/tools.md`.
+
+## ASI10: Rogue Agents
+
+An agent that leaves its intended function or scope. ASI10 covers the drift and the missing containment, not the intrusion that started it.
+
+- **Evidence**: audit log of actions and tool calls that the agent cannot change, comparison with an expected baseline and an alert on deviation, a tested way to stop the agent and revoke its credentials, limits on creating new agents.

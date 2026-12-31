@@ -119,6 +119,27 @@ _OWASP_2025_NUMBERS: dict[str, int | None] = {
     "server-side request": None,
     "ssrf": None,
 }
+_OWASP_AGENTIC_LABEL_RE = re.compile(r"\bASI(?P<number>0[1-9]|10)(?::2026)?[:*|\s-]+(?P<title>[A-Za-z][A-Za-z &-]*)")
+# OWASP Agentic Top 10 (2026) number for the start of each category name. None marks a name OWASP never published.
+_OWASP_AGENTIC_NUMBERS: dict[str, int | None] = {
+    "agent goal hijack": 1,
+    "tool misuse": 2,
+    "identity & privilege": 3,
+    "identity and privilege": 3,
+    "agentic supply chain": 4,
+    "supply chain": 4,
+    "unexpected code": 5,
+    "memory & context": 6,
+    "memory and context": 6,
+    "insecure inter-agent": 7,
+    "cascading failures": 8,
+    "human-agent trust": 9,
+    "rogue agents": 10,
+    "broken agent authentication": None,
+    "lack of human oversight": None,
+    "agent communication manipulation": None,
+    "unmonitored agent": None,
+}
 _OWASP_2021_NAMES = (
     "vulnerable and outdated components",
     "identification and authentication failures",
@@ -285,7 +306,7 @@ def _false_flag_claims(body: str, skills_dir: Path) -> list[str]:
 
 
 def _superseded_standard(line: str) -> str | None:
-    """Return a correction when a line cites a replaced standard without dating it."""
+    """Return a correction when a line cites a replaced standard without dating it, or a wrong category name."""
     if _OLD_PROBLEM_DETAILS_RE.search(line) and "9457" not in line:
         return "RFC 7807 is obsolete; cite RFC 9457"
     if "2021" in line:
@@ -299,6 +320,12 @@ def _superseded_standard(line: str) -> str | None:
         expected = next((value for name, value in _OWASP_2025_NUMBERS.items() if title.startswith(name)), number)
         if number > 10 or expected != number:
             return f"'{label.group().strip()}' does not match OWASP Top 10:2025"
+    for label in _OWASP_AGENTIC_LABEL_RE.finditer(line):
+        number = int(label["number"])
+        title = label["title"].casefold()
+        expected = next((value for name, value in _OWASP_AGENTIC_NUMBERS.items() if title.startswith(name)), number)
+        if expected != number:
+            return f"'{label.group().strip()}' does not match the OWASP Agentic Top 10 (2026)"
     return None
 
 

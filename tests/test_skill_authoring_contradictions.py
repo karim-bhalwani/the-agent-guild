@@ -121,6 +121,12 @@ def test_a_plain_reference_needs_no_flag(tmp_path: Path) -> None:
         "Vulnerable and Outdated Components (Top 10)",
         "Identification and authentication failures",
         "Security logging and monitoring failures",
+        "| ASI07 | Broken Agent Authentication |",
+        "## ASI08: Lack of Human Oversight",
+        "ASI09 Agent Communication Manipulation",
+        "**ASI10**: Unmonitored Agent Behavior",
+        "ASI09: Rogue Agents",
+        "ASI08:2026 Insecure Inter-Agent Communication",
     ],
 )
 def test_superseded_standard_is_reported(tmp_path: Path, text: str) -> None:
@@ -141,6 +147,12 @@ def test_superseded_standard_is_reported(tmp_path: Path, text: str) -> None:
         "A10: Mishandling of Exceptional Conditions",
         "A06:2021 Vulnerable and Outdated Components",
         "A03:2021 Injection",
+        "| ASI07 | Insecure Inter-Agent Communication |",
+        "## ASI08: Cascading Failures",
+        "ASI09 Human-Agent Trust Exploitation",
+        "**ASI10**: Rogue Agents",
+        "ASI02 Tool Misuse; ASI04 supply chain",
+        "ASI06 covers stored context, and ASI03/ASI07 cover agent identity.",
     ],
 )
 def test_current_or_dated_standard_is_accepted(tmp_path: Path, text: str) -> None:

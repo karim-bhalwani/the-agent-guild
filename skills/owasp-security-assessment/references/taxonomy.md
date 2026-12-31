@@ -6,7 +6,7 @@ Single source of truth for which security taxonomies this skill maps findings to
 | --- | --- | --- | --- | --- |
 | OWASP Top 10 (web applications) | 2025 | Official (supersedes 2021) | [OWASP Top 10 2025][owasp-web-2025] | 28-Dec-2026 |
 | OWASP Top 10 for LLM Applications | 2026 | Official 2026 risk and category pages are published on OWASP GenAI; its downloadable guide still links to the 2025 guide. | [OWASP LLM Top 10 2026][owasp-llm-2026] | 11-Dec-2026 |
-| OWASP Top 10 for Agentic Applications | 2026 (v9.0, Dec 2025 draft baseline) | Community/initiative guidance, not the flagship OWASP Top 10. | [OWASP Agentic Top 10][owasp-agentic] | 13-Aug-2026 |
+| OWASP Top 10 for Agentic Applications | 2026 (published December 2025) | Community/initiative guidance, not the flagship OWASP Top 10. | [OWASP Agentic Top 10][owasp-agentic] | 31-Dec-2026 |
 | OWASP Agent Skills / Agentic Skills security guidance | N/A | No standalone official OWASP project confirmed; controls here are this skill's synthesis. | N/A | 13-Aug-2026 |
 | CWE (Common Weakness Enumeration) | Current | Official (MITRE) | [CWE][cwe] | 13-Aug-2026 |
 | MITRE ATLAS | Current | Official (MITRE) | [MITRE ATLAS][mitre-atlas] | 13-Aug-2026 |
@@ -23,7 +23,7 @@ Single source of truth for which security taxonomies this skill maps findings to
 1. Check official OWASP sources (owasp.org, genai.owasp.org) for releases/changes.
 2. Identify which row(s) in this table changed.
 3. Update this table (version, status, source, last_verified) first.
-4. Update only the affected reference file(s) (`genai-security.md`, `agentic-security.md`, `agent-skills-security.md`, `web-application-security.md`).
+4. Copy category IDs and names from the published page, not from memory or from another project. Update only the affected reference file(s) (`genai-security.md`, `agentic-security.md`, `agent-skills-security.md`, `web-application-security.md`).
 5. Review `checks/*.md` OWASP mappings for continued validity.
 6. Re-run any regression/self-assessment tests for this skill.
 7. Record the change (date and summary) informally in this file's Last Verified column. Do not rewrite `SKILL.md` unless the methodology itself changed.
@@ -36,6 +36,6 @@ Single source of truth for which security taxonomies this skill maps findings to
 
 [owasp-web-2025]: https://owasp.org/Top10/2025/
 [owasp-llm-2026]: https://genai.owasp.org/top-10-for-llm-applications-2026/
-[owasp-agentic]: https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications/
+[owasp-agentic]: https://genai.owasp.org/top-10-for-agentic-applications-2026/
 [cwe]: https://cwe.mitre.org/
 [mitre-atlas]: https://atlas.mitre.org/
