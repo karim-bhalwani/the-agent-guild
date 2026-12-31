@@ -61,7 +61,7 @@ Use a disposable profile for development. `CONTRIBUTING.md` shows how to set one
 
 ## Current State
 
-- [CONFIRMED] Release 2.0 contains 13 agents, 29 skills, 17 instruction files, the hook categories, and the `tag-data-privacy` MCP server.
+- [CONFIRMED] Release 2.0 contains 13 agents, 30 skills, 17 instruction files, the hook categories, and the `tag-data-privacy` MCP server.
 - [CONFIRMED] On by default: startup facts, file advisors, command guard, database guard, secret redactor, subagent rules, and local hook-health records.
 - [CONFIRMED] Off by default: stop gate, usage recording, Evolve, and the MCP server with its privacy mode.
 - [CONFIRMED] Known limits are listed in [ARCHITECTURE.md](ARCHITECTURE.md#known-limits).

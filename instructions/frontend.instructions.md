@@ -2,8 +2,8 @@
 name: "Frontend Standards"
 description: "React components, accessible markup to WCAG 2.2 AA, and responsive CSS. Use when writing or editing TSX, JSX, CSS, SCSS or HTML."
 applyTo: "**/*.tsx, **/*.jsx, **/*.css, **/*.scss, **/*.html"
-version: "2.0.3"
-updated: "29-December-2026"
+version: "2.0.4"
+updated: "31-December-2026"
 ---
 
 # Frontend Standards

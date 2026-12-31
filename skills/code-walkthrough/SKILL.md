@@ -5,7 +5,7 @@ argument-hint: "[feature, flow, or file to explain]"
 license: MIT
 compatibility: "VS Code"
 metadata:
-  version: "2.0.3"
+  version: "2.0.4"
   updated: "31-December-2026"
   dependencies: []
 ---

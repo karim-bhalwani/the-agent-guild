@@ -5,7 +5,7 @@ argument-hint: "[system, code, agent, or skill to assess]"
 license: MIT
 compatibility: "VS Code"
 metadata:
-  version: "2.0.3"
+  version: "2.0.4"
   updated: "31-December-2026"
   dependencies: ["security-boundaries"]
 ---
@@ -15,7 +15,7 @@ metadata:
 **Profile paths:** `<copilot-home>` means `COPILOT_HOME` when set,
 otherwise `~/.copilot`. Resolve it to an absolute path in the active shell.
 
-> Version: 2.0.3 | Updated: 31-December-2026 | Tiered: core orchestration + on-demand references/checks/workflows
+> Version: 2.0.4 | Updated: 31-December-2026 | Tiered: core orchestration + on-demand references/checks/workflows
 
 An extensible, evidence-driven security-assessment framework, not a static OWASP checklist. Assesses traditional apps, APIs, cloud/microservices, AI/ML systems, GenAI apps, AI agents, agentic workflows, MCP/tool integrations, and agent skills, mapping findings to whichever OWASP (or other) taxonomy the evidence actually supports.
 
