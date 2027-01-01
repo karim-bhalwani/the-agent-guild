@@ -122,7 +122,7 @@ Load [session_state_schema.md](./references/session_state_schema.md) for the ful
 All write operations to context files follow this ordered priority list:
 
 1. **Read before write**: always read existing context before any update; never overwrite blindly
-2. **Mark changes**: annotate changes with date and reason
+2. **Date decisions only**: give each new or changed entry in `DECISIONS.md` a date and reason. Do not add "Updated" lines to context files; Git history records those changes.
 3. **Confidence override hierarchy**: look up the existing marker (row) against the incoming marker (column):
 
    | Existing \ Incoming | `[CONFIRMED]` | `[DECLARED]` | `[INFERRED]` | `[UNKNOWN]` |
@@ -133,7 +133,7 @@ All write operations to context files follow this ordered priority list:
    | `[UNKNOWN]`         | Replace       | Replace      | Replace      | No-op       |
 
 4. **Supersede, don't delete**: move deprecated decisions to `[SUPERSEDED]` with a link to the replacement
-   Rule 4 applies to entries in `DECISIONS.md` only. For all other context files, "Replace" in the table means overwrite in place, annotated per rule 2.
+   Rule 4 applies to entries in `DECISIONS.md` only. For all other context files, "Replace" in the table means overwrite in place.
 5. **Surface unknowns**: `[UNKNOWN]` items are always surfaced to the user
 
 ## Definition of Done
