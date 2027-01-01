@@ -5,8 +5,8 @@ argument-hint: "[source to ingest, question to query, or 'lint']"
 license: MIT
 compatibility: "VS Code"
 metadata:
-  version: "2.0.4"
-  updated: "31-December-2026"
+  version: "2.0.5"
+  updated: "1-January-2027"
   dependencies: []
 ---
 
@@ -15,7 +15,7 @@ metadata:
 **Profile paths:** `<copilot-home>` means `COPILOT_HOME` when set,
 otherwise `~/.copilot`. Resolve it to an absolute path in the active shell.
 
-> Version: 2.0.4 | Updated: 31-December-2026 | Architect: Karim Bhalwani |
+> Version: 2.0.5 | Updated: 1-January-2027 | Architect: Karim Bhalwani |
 
 Build and maintain a persistent, compounding knowledge mem for any project. Raw sources go in, interlinked mem articles come out. The mem grows richer with every source ingested and every question asked.
 

@@ -5,8 +5,8 @@ argument-hint: "[LLM pattern to apply]"
 license: MIT
 compatibility: "VS Code"
 metadata:
-  version: "2.0.4"
-  updated: "31-December-2026"
+  version: "2.0.5"
+  updated: "1-January-2027"
   dependencies: ["architect", "data-engineering", "ops"]
 ---
 
@@ -15,7 +15,7 @@ metadata:
 **Profile paths:** `<copilot-home>` means `COPILOT_HOME` when set,
 otherwise `~/.copilot`. Resolve it to an absolute path in the active shell.
 
-> Version: 2.0.4 | Updated: 31-December-2026 | Architect: Karim Bhalwani | Deps: architect, data-engineering, ops
+> Version: 2.0.5 | Updated: 1-January-2027 | Architect: Karim Bhalwani | Deps: architect, data-engineering, ops
 
 ## Dependencies
 

@@ -2,8 +2,8 @@
 name: "Dockerfile and Compose Standards"
 description: "Container image and Compose conventions: multi-stage builds, pinned bases, non-root users and no secrets in layers. Use when writing or editing Dockerfiles or Compose files."
 applyTo: "**/Dockerfile, **/Dockerfile.*, **/*.dockerfile, **/compose.yaml, **/compose.yml, **/docker-compose*.yml, **/docker-compose*.yaml"
-version: "2.0.4"
-updated: "31-December-2026"
+version: "2.0.5"
+updated: "1-January-2027"
 ---
 
 # Dockerfile and Compose Standards

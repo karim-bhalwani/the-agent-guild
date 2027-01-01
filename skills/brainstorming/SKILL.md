@@ -5,13 +5,13 @@ argument-hint: "[idea or feature to explore]"
 license: MIT
 compatibility: "VS Code"
 metadata:
-  version: "2.0.4"
-  updated: "31-December-2026"
+  version: "2.0.5"
+  updated: "1-January-2027"
 ---
 
 # Brainstorming Ideas Into Designs
 
-> Version: 2.0.4 | Updated: 31-December-2026 | Architect: Karim Bhalwani
+> Version: 2.0.5 | Updated: 1-January-2027 | Architect: Karim Bhalwani
 
 > **Pipeline position**: **explore** (1 of 4) - `brainstorming` -> `architect` -> `concise-planning` -> `implementer`. This skill produces aligned understanding and a validated design direction, NOT a formal spec, NOT a plan, NOT code.
 

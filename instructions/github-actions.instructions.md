@@ -2,8 +2,8 @@
 name: "GitHub Actions Standards"
 description: "Secure, reliable GitHub Actions workflows and composite actions. Use when writing or editing files under .github/workflows or .github/actions."
 applyTo: ".github/workflows/**/*.yml, .github/workflows/**/*.yaml, .github/actions/**/action.yml, .github/actions/**/action.yaml"
-version: "2.0.4"
-updated: "31-December-2026"
+version: "2.0.5"
+updated: "1-January-2027"
 ---
 
 # GitHub Actions Standards

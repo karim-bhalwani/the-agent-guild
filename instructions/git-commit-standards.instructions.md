@@ -2,13 +2,13 @@
 name: "Git Commit Standards"
 description: "Git commit message conventions: conventional commits, imperative mood, body wrapping, trailers, and subject discipline. Loads when editing COMMIT_EDITMSG."
 applyTo: "**/COMMIT_EDITMSG"
-version: "2.0.4"
-updated: "31-December-2026"
+version: "2.0.5"
+updated: "1-January-2027"
 ---
 
 # Git Commit Standards
 
-**Version:** 2.0.4 | **Updated:** 31-December-2026
+**Version:** 2.0.5 | **Updated:** 1-January-2027
 
 ## Commit Message Format
 

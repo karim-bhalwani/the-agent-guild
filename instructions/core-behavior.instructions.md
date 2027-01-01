@@ -11,7 +11,7 @@ otherwise `~/.copilot`. Resolve it to an absolute path in the active shell.
 If a referenced `SKILL.md` cannot be found or read, state this in one line, apply any relevant digest in this file, and do not invent the missing policy.
 
 **Scope**: All workspaces & projects
-**Version**: 2.0.4 | **Updated**: 31-December-2026
+**Version**: 2.0.5 | **Updated**: 1-January-2027
 
 ## 1. Response Style
 

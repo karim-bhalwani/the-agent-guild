@@ -2,8 +2,8 @@
 name: "Markdown Standards"
 description: "Markdown conventions for docs, skills, and agent files: frontmatter discipline, link hygiene, image alt text, markdownlint usage, and instruction voice."
 applyTo: "**/*.md"
-version: "2.0.4"
-updated: "31-December-2026"
+version: "2.0.5"
+updated: "1-January-2027"
 ---
 
 # Markdown Standards

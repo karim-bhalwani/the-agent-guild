@@ -1,6 +1,6 @@
 # The Agent Guild (TAG): Architecture and Design
 
-**Version:** 2.0.4 | **Updated:** 31-December-2026
+**Version:** 2.0.5 | **Updated:** 1-January-2027
 
 This is the single design document for TAG. The [README](../README.md) tells you how to install it. This document tells you **what it is, why it is built this way, and how every part works**.
 

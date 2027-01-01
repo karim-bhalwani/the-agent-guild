@@ -1,6 +1,6 @@
 # TAG Observe user guide
 
-**Version:** 2.0.4 | **Updated:** 31-December-2026
+**Version:** 2.0.5 | **Updated:** 1-January-2027
 
 Observe records whether TAG's hooks run and stay healthy. Everything stays on your
 computer.
