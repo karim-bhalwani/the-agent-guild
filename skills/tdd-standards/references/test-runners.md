@@ -105,6 +105,9 @@ def test_ac_007_new_pricing_matches_the_old_engine(order):
     assert new_pricing(order) == old_pricing(order)
 ```
 
+- Use recorded or generated inputs without real personal data.
+- When the old behavior was a defect, list that input as an explicit exception with its criterion. Do not loosen the comparison.
+
 An exhaustive test runs every combination of a small, finite set of inputs. It needs no library. List what the criterion allows; everything else must be refused:
 
 ```python
@@ -128,5 +131,3 @@ def test_ac_009_only_listed_combinations_are_allowed(role, action, status):
 
 - Build the combinations from the full enums or lists, so that a new role or status is tested without a change to the test.
 - When there are too many combinations to run in the normal suite, use a property test instead.
-- Use recorded or generated inputs without real personal data.
-- When the old behavior was a defect, list that input as an explicit exception with its criterion. Do not loosen the comparison.
