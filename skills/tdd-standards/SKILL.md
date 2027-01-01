@@ -95,8 +95,9 @@ Example tests are the default. Add one of these when a few examples cannot repre
 
 - **Property test** - when a rule must hold for many inputs: round trips (`parse(format(x)) == x`), ordering, totals that must balance, limits, idempotence. State the rule in the criterion and let the tool generate the inputs.
 - **Differential test** - when a trusted second answer exists: the old implementation during a rewrite or migration, a reference library, or a slower but obvious version. Run both on the same inputs and compare.
+- **Exhaustive test** - when the possible inputs are few and finite, such as role × action × status in permissions, approvals, or status changes. Test every combination, not a sample. Take each expected answer from the criterion, and ask when the criterion does not cover a combination.
 
-Both kinds follow Red, Green, Blue. For a differential test on behavior that must not change, Red is replaced by the deliberate-change check in the implementer's `references/tdd-discipline.md`. Keep each failing input as a normal example test. Fix the random seed, or log it, so a failure can be repeated. See [test-runners.md](./references/test-runners.md#property-and-differential-tests) for tools.
+All three kinds follow Red, Green, Blue. For a differential test on behavior that must not change, Red is replaced by the deliberate-change check in the implementer's `references/tdd-discipline.md`. Keep each failing input as a normal example test. Fix the random seed, or log it, so a failure can be repeated. See [test-runners.md](./references/test-runners.md#property-differential-and-exhaustive-tests) for tools and examples.
 
 ## Anti-Gaming Rules
 

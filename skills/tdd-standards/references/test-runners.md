@@ -71,7 +71,7 @@ Tests live next to the code or in a `tests/` folder as `*.Tests.ps1`.
 - Move logic under test out of notebooks into importable modules, then test with pytest.
 - For model quality criteria, assert against fixed seeds and an agreed threshold from the spec (for example, `AC-004: F1 >= 0.80 on fixtures/eval_v1.parquet`).
 
-## Property and Differential Tests
+## Property, Differential, and Exhaustive Tests
 
 Use the library the project already has. Adding one is a new dependency and needs the usual justification.
 
@@ -105,5 +105,28 @@ def test_ac_007_new_pricing_matches_the_old_engine(order):
     assert new_pricing(order) == old_pricing(order)
 ```
 
+An exhaustive test runs every combination of a small, finite set of inputs. It needs no library. List what the criterion allows; everything else must be refused:
+
+```python
+from itertools import product
+
+from shop.orders import Action, Role, Status, is_allowed
+
+# Copied from AC-009, not from the code.
+ALLOWED = {
+    (Role.CLERK, Action.EDIT, Status.DRAFT),
+    (Role.MANAGER, Action.EDIT, Status.DRAFT),
+    (Role.MANAGER, Action.APPROVE, Status.SUBMITTED),
+}
+
+
+@pytest.mark.parametrize(("role", "action", "status"), product(Role, Action, Status))
+def test_ac_009_only_listed_combinations_are_allowed(role, action, status):
+    """AC-009: Only the listed combinations are allowed."""
+    assert is_allowed(role, action, status) == ((role, action, status) in ALLOWED)
+```
+
+- Build the combinations from the full enums or lists, so that a new role or status is tested without a change to the test.
+- When there are too many combinations to run in the normal suite, use a property test instead.
 - Use recorded or generated inputs without real personal data.
 - When the old behavior was a defect, list that input as an explicit exception with its criterion. Do not loosen the comparison.
