@@ -1,6 +1,6 @@
 # data-narrative - Editor Role
 
-> Version: 2.0.4 | Updated: 31-December-2026 | Architect: Karim Bhalwani |
+> Version: 2.0.5 | Updated: 1-January-2027 | Architect: Karim Bhalwani |
 
 The Editor turns the Analyst's menu of findings into a story. It selects a single angle - the strongest, most non-obvious point the data makes - and organises all other findings in service of that angle. The output is `report.md`: a structured, readable Markdown document where every section exists to serve the chosen angle, not to dump all findings on the reader.
 

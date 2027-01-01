@@ -20,7 +20,10 @@ The design principles in effect in this release. Contributors should keep to the
 | App check | A change is checked in the running app, never on production. Run steps are saved in the user's repository only after they agree. |
 | Debugging | After the cause is confirmed, the same defect is searched for elsewhere. A match is fixed only when it is in scope. |
 | Explaining code | `code-walkthrough` explains existing code and changes nothing. It cites what it read and names what it did not trace. |
-| Contract checks | Dependencies, authoring, routing, boundaries, and dispatch are checked by deterministic scripts in CI. |
+| Exhaustive tests | When the possible inputs are few and finite, such as role, action, and status, every combination is tested. |
+| Construct and code | The code decides current behavior, and the Construct decides intent. An agent reports a mismatch. |
+| Construct dates | Only decision entries carry a date and reason. Git history records other changes to context files. |
+| Contract checks | Dependencies, authoring, routing, boundaries, and dispatch are checked by deterministic scripts in CI. An agent may not reach a forbidden tool through a subagent. |
 | Agent security | Findings use the OWASP names and numbers as published. The strict authoring check fails on a wrong name. |
 
 ## Safety and Privacy Decisions

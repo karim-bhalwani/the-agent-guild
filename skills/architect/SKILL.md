@@ -5,8 +5,8 @@ argument-hint: "[system component to design]"
 license: MIT
 compatibility: "VS Code"
 metadata:
-  version: "2.0.4"
-  updated: "31-December-2026"
+  version: "2.0.5"
+  updated: "1-January-2027"
   dependencies: ["brainstorming", "tdd-standards"]
 ---
 
@@ -15,7 +15,7 @@ metadata:
 **Profile paths:** `<copilot-home>` means `COPILOT_HOME` when set,
 otherwise `~/.copilot`. Resolve it to an absolute path in the active shell.
 
-> Version: 2.0.4 | Updated: 31-December-2026 | Architect: Karim Bhalwani | Deps: brainstorming, tdd-standards
+> Version: 2.0.5 | Updated: 1-January-2027 | Architect: Karim Bhalwani | Deps: brainstorming, tdd-standards
 
 > **Pipeline position**: **specify** (2 of 4) - `brainstorming` -> **`architect`** -> `concise-planning` -> `implementer`. This skill produces `.copilot/specs/SPEC.md`. It runs AFTER intent is aligned, through `brainstorming` or the intent gate below, and BEFORE `concise-planning` sequences execution.
 

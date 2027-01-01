@@ -5,14 +5,14 @@ argument-hint: "[code, design, or performance question]"
 license: MIT
 compatibility: "VS Code"
 metadata:
-  version: "2.0.4"
-  updated: "31-December-2026"
+  version: "2.0.5"
+  updated: "1-January-2027"
   dependencies: []
 ---
 
 # Performance Hints Skill
 
-> Version: 2.0.4 | Updated: 31-December-2026 | Architect: Karim Bhalwani | Tiered: core + on-demand references
+> Version: 2.0.5 | Updated: 1-January-2027 | Architect: Karim Bhalwani | Tiered: core + on-demand references
 
 Performance judgement applies **while code is being written** and to targeted optimization of existing code when requested. Existing review paths (Guardian Phase 3, data-engineer Optimizer, data-analyst Query Optimizer) are reactive by design; this skill covers write-time decisions and requested performance work, not general reactive review.
 

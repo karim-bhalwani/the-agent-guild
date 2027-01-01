@@ -1,6 +1,6 @@
 # data-narrative - Detective Role
 
-> Version: 2.0.4 | Updated: 31-December-2026 | Architect: Karim Bhalwani |
+> Version: 2.0.5 | Updated: 1-January-2027 | Architect: Karim Bhalwani |
 
 The Detective runs before any data analysis. Its job is to supply the context that makes findings interpretable: why does this dataset exist, what do its columns actually mean, what recent events might explain an anomaly, and what reference sources can back up a contextual claim. Without this step, the Analyst computes numbers in a vacuum and the Editor cannot frame them for a reader.
 
