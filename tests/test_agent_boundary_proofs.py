@@ -281,6 +281,60 @@ def test_editing_the_boundary_file_cannot_lift_an_invariant(
     assert f"FAIL: {message}" in capsys.readouterr().err
 
 
+@pytest.mark.parametrize(
+    ("subagents", "failures"),
+    [
+        (
+            {"debug-detective": ["senior-developer"]},
+            ["debug-detective: must not reach edit through senior-developer"],
+        ),
+        (
+            {"debug-detective": ["architect"], "architect": ["debug-detective"]},
+            ["debug-detective: must not reach edit through architect"],
+        ),
+        (
+            {"debug-detective": ["no-such-agent"]},
+            ["debug-detective: reaches no-such-agent, which has no profile, so its tools are unknown"],
+        ),
+    ],
+)
+def test_a_subagent_cannot_lend_a_forbidden_tool(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    subagents: dict[str, list[str]],
+    failures: list[str],
+) -> None:
+    _copy_profiles(tmp_path)
+    boundaries = tmp_path / "agent-boundaries.json"
+
+    def allow(agents: dict[str, dict[str, list[str]]]) -> None:
+        for name, values in subagents.items():
+            agents[name]["agents"] = values
+
+    _write_boundaries(boundaries, allow)
+    for name, values in subagents.items():
+        _set_frontmatter_list(tmp_path / f"{name}.agent.md", "agents", values)
+    monkeypatch.setattr(agent_boundary_proofs, "AGENTS_DIR", tmp_path)
+    monkeypatch.setattr(agent_boundary_proofs, "BOUNDARIES_PATH", boundaries)
+
+    assert agent_boundary_proofs.main() == 1
+    assert capsys.readouterr().err.splitlines() == [f"FAIL: {failure}" for failure in failures]
+
+
+def test_a_forbidden_tool_is_found_at_any_depth() -> None:
+    profiles: dict[str, dict[str, object]] = {
+        "data-analyst": {"tools": ["read", "agent"], "agents": ["planner"]},
+        "planner": {"tools": ["read", "agent"], "agents": ["data-analyst", "runner"]},
+        "runner": {"tools": ["read", "execute"]},
+    }
+
+    assert agent_boundary_proofs._reach_failures("data-analyst", profiles) == [
+        "data-analyst: must not reach execute through planner > runner"
+    ]
+    assert agent_boundary_proofs._reach_failures("planner", profiles) == []
+
+
 def test_every_profile_is_listed_once(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:

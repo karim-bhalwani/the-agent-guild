@@ -2,7 +2,7 @@
 
 `ci/agent-boundaries.json` lists the tools, subagents, and preloaded skills each
 agent may declare, so a boundary change and its proof are one reviewed diff. The
-rules in `_invariant_failures` hold whatever that file says.
+rules in `_invariant_failures` and `_reach_failures` hold whatever that file says.
 """
 
 from __future__ import annotations
@@ -21,7 +21,8 @@ BOUNDARIES_PATH = Path(__file__).resolve().parent / "agent-boundaries.json"
 FRONTMATTER_PATTERN = re.compile(r"^---\s*\n(.*?)\n---\s*(?:\n|$)", re.DOTALL)
 BOUNDARY_FIELDS = ("tools", "agents", "skills")
 
-# Tools an agent must never get, even if agent-boundaries.json lists them.
+# Tools an agent must never get, even if agent-boundaries.json lists them. It must
+# not reach them through a subagent either.
 FORBIDDEN_TOOLS = {
     "guardian": {"edit", "execute", "agent"},
     "prompt-builder": {"edit", "execute", "agent"},
@@ -88,6 +89,29 @@ def _invariant_failures(name: str, profile: dict[str, object]) -> list[str]:
     return failures
 
 
+def _reach_failures(name: str, profiles: dict[str, dict[str, object]]) -> list[str]:
+    """A subagent's declared tools count as the caller's own, at any depth. Each tool is reported once."""
+    missing = FORBIDDEN_TOOLS.get(name, set())
+    if not missing:
+        return []
+    failures: list[str] = []
+    visited = {name}
+    queue = [[subagent] for subagent in _names(profiles[name].get("agents"))]
+    for route in queue:  # The queue grows while it is read, so the shortest route comes first.
+        subagent = route[-1]
+        if subagent in visited:
+            continue
+        visited.add(subagent)
+        if subagent not in profiles:
+            failures.append(f"{name}: reaches {subagent}, which has no profile, so its tools are unknown")
+            continue
+        reached = missing & set(_names(profiles[subagent].get("tools")))
+        failures.extend(f"{name}: must not reach {tool} through {' > '.join(route)}" for tool in sorted(reached))
+        missing = missing - reached  # Not -=, which would change FORBIDDEN_TOOLS.
+        queue.extend([*route, following] for following in _names(profiles[subagent].get("agents")))
+    return failures
+
+
 def _skill_failures(name: str, profile: dict[str, object], body: str) -> list[str]:
     """A preloaded skill must exist, be enabled, and keep a by-path fallback for hosts that ignore `skills`."""
     failures: list[str] = []
@@ -106,7 +130,7 @@ def _skill_failures(name: str, profile: dict[str, object], body: str) -> list[st
 
 def main() -> int:
     failures: list[str] = []
-    seen: set[str] = set()
+    profiles: dict[str, dict[str, object]] = {}
     boundaries = _load_boundaries(BOUNDARIES_PATH)
 
     for path in sorted(AGENTS_DIR.glob("*.agent.md")):
@@ -119,20 +143,24 @@ def main() -> int:
         if not isinstance(name, str) or not name:
             failures.append(f"{path.name}: frontmatter name must be a non-empty string")
             continue
-        seen.add(name)
+        profiles[name] = metadata
         failures.extend(_invariant_failures(name, metadata))
         failures.extend(_skill_failures(name, metadata, path.read_text(encoding="utf-8")))
         if name in boundaries:
             failures.extend(_boundary_failures(name, metadata, boundaries[name]))
         else:
             failures.append(f"{name}: not listed in {BOUNDARIES_PATH.name}")
-    failures.extend(f"{name}: listed in {BOUNDARIES_PATH.name} but has no profile" for name in boundaries.keys() - seen)
+    for name in profiles:
+        failures.extend(_reach_failures(name, profiles))
+    failures.extend(
+        f"{name}: listed in {BOUNDARIES_PATH.name} but has no profile" for name in boundaries.keys() - profiles.keys()
+    )
 
     if failures:
         for failure in sorted(failures):
             print(f"FAIL: {failure}", file=sys.stderr)
         return 1
-    print(f"PASS: agent profile configuration ({len(seen)} agents)")
+    print(f"PASS: agent profile configuration ({len(profiles)} agents)")
     return 0
 
 

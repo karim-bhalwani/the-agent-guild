@@ -724,7 +724,7 @@ flowchart LR
     SD -->|"independent review"| G
 ```
 
-`ci/agent-boundaries.json` holds these lists, and CI checks the agent files against it.
+`ci/agent-boundaries.json` holds these lists, and CI checks the agent files against it. CI also fails when an agent can reach a tool that it must not have through a subagent, at any depth. This check reads declared tools only; it does not watch what an agent does at run time.
 
 ### 9.3 Skill catalog
 
@@ -1485,7 +1485,7 @@ These check the *pack itself*: dependencies, authoring rules, routing, boundarie
 | `ci/verify_skill_deps.py` | Skill dependency graph resolves; no circular or unresolved dependencies |
 | `ci/verify_skill_authoring.py --strict` | Skill frontmatter and structure meet authoring rules. Fails on a repeated heading, a ★ on a skill that does not set `disable-model-invocation: true`, superseded standards (RFC 7807, 2021 OWASP Top 10 names or numbers), OWASP Agentic names that do not match their ID, and a `Dependencies` section that loads every skill up front |
 | `ci/verify_skill_routing.py`, `ci/skill_routing_proofs.py` | Routing cases in `ci/skill-routing-cases.json`: each skill ranks near the top for its own requests, and the named owner beats it for the others. It compares words, so it does not show which skill Copilot picks |
-| `ci/agent_boundary_proofs.py` | Agent tool and subagent boundaries |
+| `ci/agent_boundary_proofs.py` | Agent tool and subagent boundaries, and forbidden tools reached through a subagent |
 | `ci/impact_dispatch_proofs.py`, `ci/subagent_execution_proofs.py` | Dispatch contract and correlation rules |
 | `ci/construct_verifier_proofs.py` | Construct verifier behavior |
 | `ci/verify_guidance_commands.py` | Commands in guidance work in PowerShell, Actions are SHA-pinned, skill scripts are started from the profile with `uv run`, and no removed slash command is mentioned |
